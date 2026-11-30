@@ -33,6 +33,529 @@ class PrometheusClient(NamespacedClient):
 
     @_rewrite_parameters()
     @_availability_warning(Stability.EXPERIMENTAL)
+    async def label_values(
+        self,
+        *,
+        name: str,
+        index: t.Optional[str] = None,
+        end: t.Optional[str] = None,
+        error_trace: t.Optional[bool] = None,
+        filter_path: t.Optional[t.Union[str, t.Sequence[str]]] = None,
+        human: t.Optional[bool] = None,
+        limit: t.Optional[int] = None,
+        match: t.Optional[t.Sequence[str]] = None,
+        pretty: t.Optional[bool] = None,
+        start: t.Optional[str] = None,
+    ) -> ObjectApiResponse[t.Any]:
+        """
+        .. raw:: html
+
+          <p>Get Prometheus label values.</p>
+          <p>Get the sorted deduplicated values of one label on the matching time series.
+          Label names can use the OpenMetrics <code>U__</code> encoding for characters that are not valid in Prometheus label names.
+          An unknown label returns an empty list.
+          The endpoint mirrors the Prometheus <code>/api/v1/label/{name}/values</code> endpoint.</p>
+
+
+        `<https://www.elastic.co/docs/api/doc/elasticsearch#TODO>`_
+
+        :param name: The name of the label.
+        :param index: An index expression that restricts which indices are considered,
+            for example `metrics-generic.prometheus-*`. If you omit it, the default expression
+            `metrics-*` is used. Only indices with `index.mode: time_series` are considered.
+        :param end: The end of the time range, as an RFC 3339 timestamp or Unix time
+            in seconds. Defaults to the current time.
+        :param limit: The maximum number of label values to return. `0` means no limit
+            from the request.
+        :param match: Repeated series selectors, for example `up{job="prometheus"}`.
+            If you omit all of them, every series in the time range is considered.
+        :param start: The start of the time range, as an RFC 3339 timestamp or Unix time
+            in seconds. Defaults to 24 hours before `end`.
+        """
+        if name in SKIP_IN_PATH:
+            raise ValueError("Empty value passed for parameter 'name'")
+        __path_parts: t.Dict[str, str]
+        if index not in SKIP_IN_PATH and name not in SKIP_IN_PATH:
+            __path_parts = {"index": _quote(index), "name": _quote(name)}
+            __path = f'/_prometheus/{__path_parts["index"]}/api/v1/label/{__path_parts["name"]}/values'
+        elif name not in SKIP_IN_PATH:
+            __path_parts = {"name": _quote(name)}
+            __path = f'/_prometheus/api/v1/label/{__path_parts["name"]}/values'
+        else:
+            raise ValueError("Couldn't find a path for the given parameters")
+        __query: t.Dict[str, t.Any] = {}
+        if end is not None:
+            __query["end"] = end
+        if error_trace is not None:
+            __query["error_trace"] = error_trace
+        if filter_path is not None:
+            __query["filter_path"] = filter_path
+        if human is not None:
+            __query["human"] = human
+        if limit is not None:
+            __query["limit"] = limit
+        if match is not None:
+            __query["match[]"] = match
+        if pretty is not None:
+            __query["pretty"] = pretty
+        if start is not None:
+            __query["start"] = start
+        __headers = {"accept": "application/json"}
+        return await self.perform_request(  # type: ignore[return-value]
+            "GET",
+            __path,
+            params=__query,
+            headers=__headers,
+            endpoint_id="prometheus.label_values",
+            path_parts=__path_parts,
+        )
+
+    @_rewrite_parameters()
+    @_availability_warning(Stability.EXPERIMENTAL)
+    async def labels(
+        self,
+        *,
+        index: t.Optional[str] = None,
+        end: t.Optional[str] = None,
+        error_trace: t.Optional[bool] = None,
+        filter_path: t.Optional[t.Union[str, t.Sequence[str]]] = None,
+        human: t.Optional[bool] = None,
+        limit: t.Optional[int] = None,
+        match: t.Optional[t.Sequence[str]] = None,
+        pretty: t.Optional[bool] = None,
+        start: t.Optional[str] = None,
+    ) -> ObjectApiResponse[t.Any]:
+        """
+        .. raw:: html
+
+          <p>Get Prometheus label names.</p>
+          <p>Get the sorted names of the labels present on the matching time series.
+          The endpoint mirrors the Prometheus <code>/api/v1/labels</code> endpoint.</p>
+
+
+        `<https://www.elastic.co/docs/api/doc/elasticsearch#TODO>`_
+
+        :param index: An index expression that restricts which indices are considered,
+            for example `metrics-generic.prometheus-*`. If you omit it, the default expression
+            `metrics-*` is used. Only indices with `index.mode: time_series` are considered.
+        :param end: The end of the time range, as an RFC 3339 timestamp or Unix time
+            in seconds. Defaults to the current time.
+        :param limit: The maximum number of label names to return. `0` means no limit
+            from the request.
+        :param match: Repeated series selectors, for example `up{job="prometheus"}`.
+            If you omit all of them, every series in the time range is considered.
+        :param start: The start of the time range, as an RFC 3339 timestamp or Unix time
+            in seconds. Defaults to 24 hours before `end`.
+        """
+        __path_parts: t.Dict[str, str]
+        if index not in SKIP_IN_PATH:
+            __path_parts = {"index": _quote(index)}
+            __path = f'/_prometheus/{__path_parts["index"]}/api/v1/labels'
+        else:
+            __path_parts = {}
+            __path = "/_prometheus/api/v1/labels"
+        __query: t.Dict[str, t.Any] = {}
+        if end is not None:
+            __query["end"] = end
+        if error_trace is not None:
+            __query["error_trace"] = error_trace
+        if filter_path is not None:
+            __query["filter_path"] = filter_path
+        if human is not None:
+            __query["human"] = human
+        if limit is not None:
+            __query["limit"] = limit
+        if match is not None:
+            __query["match[]"] = match
+        if pretty is not None:
+            __query["pretty"] = pretty
+        if start is not None:
+            __query["start"] = start
+        __headers = {"accept": "application/json"}
+        return await self.perform_request(  # type: ignore[return-value]
+            "POST",
+            __path,
+            params=__query,
+            headers=__headers,
+            endpoint_id="prometheus.labels",
+            path_parts=__path_parts,
+        )
+
+    @_rewrite_parameters()
+    @_availability_warning(Stability.EXPERIMENTAL)
+    async def metadata(
+        self,
+        *,
+        index: t.Optional[str] = None,
+        error_trace: t.Optional[bool] = None,
+        filter_path: t.Optional[t.Union[str, t.Sequence[str]]] = None,
+        human: t.Optional[bool] = None,
+        limit: t.Optional[int] = None,
+        limit_per_metric: t.Optional[int] = None,
+        metric: t.Optional[str] = None,
+        pretty: t.Optional[bool] = None,
+    ) -> ObjectApiResponse[t.Any]:
+        """
+        .. raw:: html
+
+          <p>Get Prometheus metric metadata.</p>
+          <p>Get the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.
+          The <code>help</code> field is always an empty string.
+          The endpoint mirrors the Prometheus <code>/api/v1/metadata</code> endpoint, without <code>match[]</code>, <code>start</code> and <code>end</code>.</p>
+
+
+        `<https://www.elastic.co/docs/api/doc/elasticsearch#TODO>`_
+
+        :param index: An index expression that restricts which indices are considered,
+            for example `metrics-generic.prometheus-*`. If you omit it, the default expression
+            `metrics-*` is used. Only indices with `index.mode: time_series` are considered.
+        :param limit: The maximum number of distinct metrics to return. `0` means no
+            limit from the request.
+        :param limit_per_metric: The maximum number of metadata entries to return for
+            each metric. `0` means no limit from the request.
+        :param metric: Restricts the response to one metric name.
+        """
+        __path_parts: t.Dict[str, str]
+        if index not in SKIP_IN_PATH:
+            __path_parts = {"index": _quote(index)}
+            __path = f'/_prometheus/{__path_parts["index"]}/api/v1/metadata'
+        else:
+            __path_parts = {}
+            __path = "/_prometheus/api/v1/metadata"
+        __query: t.Dict[str, t.Any] = {}
+        if error_trace is not None:
+            __query["error_trace"] = error_trace
+        if filter_path is not None:
+            __query["filter_path"] = filter_path
+        if human is not None:
+            __query["human"] = human
+        if limit is not None:
+            __query["limit"] = limit
+        if limit_per_metric is not None:
+            __query["limit_per_metric"] = limit_per_metric
+        if metric is not None:
+            __query["metric"] = metric
+        if pretty is not None:
+            __query["pretty"] = pretty
+        __headers = {"accept": "application/json"}
+        return await self.perform_request(  # type: ignore[return-value]
+            "GET",
+            __path,
+            params=__query,
+            headers=__headers,
+            endpoint_id="prometheus.metadata",
+            path_parts=__path_parts,
+        )
+
+    @_rewrite_parameters()
+    @_availability_warning(Stability.EXPERIMENTAL)
+    async def query(
+        self,
+        *,
+        query: str,
+        index: t.Optional[str] = None,
+        error_trace: t.Optional[bool] = None,
+        filter_path: t.Optional[t.Union[str, t.Sequence[str]]] = None,
+        human: t.Optional[bool] = None,
+        limit: t.Optional[int] = None,
+        pretty: t.Optional[bool] = None,
+        time: t.Optional[str] = None,
+        timeout: t.Optional[str] = None,
+    ) -> ObjectApiResponse[t.Any]:
+        """
+        .. raw:: html
+
+          <p>Run a PromQL instant query.</p>
+          <p>Evaluate a PromQL expression at a single instant and return vector data.
+          The endpoint mirrors the Prometheus <code>/api/v1/query</code> endpoint.
+          POST requests carry the parameters as an <code>application/x-www-form-urlencoded</code> body and are accepted only on authenticated TLS connections.</p>
+
+
+        `<https://www.elastic.co/docs/api/doc/elasticsearch#TODO>`_
+
+        :param query: The PromQL expression to evaluate.
+        :param index: An index expression that restricts which indices are considered,
+            for example `metrics-generic.prometheus-*`. If you omit it, the default expression
+            `metrics-*` is used. Only indices with `index.mode: time_series` are considered.
+        :param limit: The maximum number of series to return. `0` means no limit from
+            the request.
+        :param time: The evaluation instant, as an RFC 3339 timestamp or Unix time in
+            seconds. Defaults to the current time.
+        :param timeout: The evaluation timeout, as a number of seconds or a duration
+            such as `30s`. It must be positive and is capped by the `xpack.prometheus.query.timeout`
+            cluster setting.
+        """
+        if query is None:
+            raise ValueError("Empty value passed for parameter 'query'")
+        __path_parts: t.Dict[str, str]
+        if index not in SKIP_IN_PATH:
+            __path_parts = {"index": _quote(index)}
+            __path = f'/_prometheus/{__path_parts["index"]}/api/v1/query'
+        else:
+            __path_parts = {}
+            __path = "/_prometheus/api/v1/query"
+        __query: t.Dict[str, t.Any] = {}
+        if query is not None:
+            __query["query"] = query
+        if error_trace is not None:
+            __query["error_trace"] = error_trace
+        if filter_path is not None:
+            __query["filter_path"] = filter_path
+        if human is not None:
+            __query["human"] = human
+        if limit is not None:
+            __query["limit"] = limit
+        if pretty is not None:
+            __query["pretty"] = pretty
+        if time is not None:
+            __query["time"] = time
+        if timeout is not None:
+            __query["timeout"] = timeout
+        __headers = {"accept": "application/json"}
+        return await self.perform_request(  # type: ignore[return-value]
+            "POST",
+            __path,
+            params=__query,
+            headers=__headers,
+            endpoint_id="prometheus.query",
+            path_parts=__path_parts,
+        )
+
+    @_rewrite_parameters()
+    @_availability_warning(Stability.EXPERIMENTAL)
+    async def query_range(
+        self,
+        *,
+        end: str,
+        query: str,
+        start: str,
+        step: str,
+        index: t.Optional[str] = None,
+        error_trace: t.Optional[bool] = None,
+        filter_path: t.Optional[t.Union[str, t.Sequence[str]]] = None,
+        human: t.Optional[bool] = None,
+        limit: t.Optional[int] = None,
+        pretty: t.Optional[bool] = None,
+        timeout: t.Optional[str] = None,
+    ) -> ObjectApiResponse[t.Any]:
+        """
+        .. raw:: html
+
+          <p>Run a PromQL range query.</p>
+          <p>Evaluate a PromQL expression over a time range and return matrix data.
+          The endpoint mirrors the Prometheus <code>/api/v1/query_range</code> endpoint.</p>
+
+
+        `<https://www.elastic.co/docs/api/doc/elasticsearch#TODO>`_
+
+        :param end: The end of the range, as an RFC 3339 timestamp or Unix time in seconds.
+        :param query: The PromQL expression to evaluate.
+        :param start: The start of the range, as an RFC 3339 timestamp or Unix time in
+            seconds.
+        :param step: The resolution between samples, as a number of seconds or a duration
+            such as `30s` or `1h30m`.
+        :param index: An index expression that restricts which indices are considered,
+            for example `metrics-generic.prometheus-*`. If you omit it, the default expression
+            `metrics-*` is used. Only indices with `index.mode: time_series` are considered.
+        :param limit: The maximum number of series to return. `0` means no limit from
+            the request.
+        :param timeout: The evaluation timeout, as a number of seconds or a duration
+            such as `30s`. It must be positive and is capped by the `xpack.prometheus.query.timeout`
+            cluster setting.
+        """
+        if end is None:
+            raise ValueError("Empty value passed for parameter 'end'")
+        if query is None:
+            raise ValueError("Empty value passed for parameter 'query'")
+        if start is None:
+            raise ValueError("Empty value passed for parameter 'start'")
+        if step is None:
+            raise ValueError("Empty value passed for parameter 'step'")
+        __path_parts: t.Dict[str, str]
+        if index not in SKIP_IN_PATH:
+            __path_parts = {"index": _quote(index)}
+            __path = f'/_prometheus/{__path_parts["index"]}/api/v1/query_range'
+        else:
+            __path_parts = {}
+            __path = "/_prometheus/api/v1/query_range"
+        __query: t.Dict[str, t.Any] = {}
+        if end is not None:
+            __query["end"] = end
+        if query is not None:
+            __query["query"] = query
+        if start is not None:
+            __query["start"] = start
+        if step is not None:
+            __query["step"] = step
+        if error_trace is not None:
+            __query["error_trace"] = error_trace
+        if filter_path is not None:
+            __query["filter_path"] = filter_path
+        if human is not None:
+            __query["human"] = human
+        if limit is not None:
+            __query["limit"] = limit
+        if pretty is not None:
+            __query["pretty"] = pretty
+        if timeout is not None:
+            __query["timeout"] = timeout
+        __headers = {"accept": "application/json"}
+        return await self.perform_request(  # type: ignore[return-value]
+            "POST",
+            __path,
+            params=__query,
+            headers=__headers,
+            endpoint_id="prometheus.query_range",
+            path_parts=__path_parts,
+        )
+
+    @_rewrite_parameters(
+        body_name="write_message",
+    )
+    @_availability_warning(Stability.EXPERIMENTAL)
+    async def remote_write(
+        self,
+        *,
+        write_message: t.Optional[bytes] = None,
+        body: t.Optional[bytes] = None,
+        dataset: t.Optional[str] = None,
+        namespace: t.Optional[str] = None,
+        error_trace: t.Optional[bool] = None,
+        filter_path: t.Optional[t.Union[str, t.Sequence[str]]] = None,
+        human: t.Optional[bool] = None,
+        pretty: t.Optional[bool] = None,
+    ) -> TextApiResponse:
+        """
+        .. raw:: html
+
+          <p>Ingest Prometheus remote write data.</p>
+          <p>Index Prometheus time series into metrics data streams.
+          The request body is a Prometheus remote write 1.0 message: a protobuf <code>WriteRequest</code> sent with the content type <code>application/x-protobuf</code>, usually snappy-compressed (<code>Content-Encoding: snappy</code>).
+          A message that declares another <code>proto</code> parameter in its content type is rejected with <code>415 Unsupported Media Type</code>, so that Prometheus can fall back to remote write 1.0.
+          Samples go to the <code>metrics-{dataset}.prometheus-{namespace}</code> data stream.
+          In 9.6 and later, exemplars go to the <code>exemplars-{dataset}.prometheus-{namespace}</code> data stream.
+          The <code>data_stream_dataset</code> and <code>data_stream_namespace</code> labels of a time series override the dataset and namespace from the path.</p>
+
+
+        `<https://www.elastic.co/docs/api/doc/elasticsearch#TODO>`_
+
+        :param write_message:
+        :param dataset: The data stream dataset. The value is sanitized rather than rejected.
+        :param namespace: The data stream namespace. The value is sanitized rather than
+            rejected.
+        """
+        if write_message is None and body is None:
+            raise ValueError(
+                "Empty value passed for parameters 'write_message' and 'body', one of them should be set."
+            )
+        elif write_message is not None and body is not None:
+            raise ValueError("Cannot set both 'write_message' and 'body'")
+        __path_parts: t.Dict[str, str]
+        if dataset not in SKIP_IN_PATH and namespace not in SKIP_IN_PATH:
+            __path_parts = {"dataset": _quote(dataset), "namespace": _quote(namespace)}
+            __path = f'/_prometheus/metrics/{__path_parts["dataset"]}/{__path_parts["namespace"]}/api/v1/write'
+        elif dataset not in SKIP_IN_PATH:
+            __path_parts = {"dataset": _quote(dataset)}
+            __path = f'/_prometheus/metrics/{__path_parts["dataset"]}/api/v1/write'
+        else:
+            __path_parts = {}
+            __path = "/_prometheus/api/v1/write"
+        __query: t.Dict[str, t.Any] = {}
+        if error_trace is not None:
+            __query["error_trace"] = error_trace
+        if filter_path is not None:
+            __query["filter_path"] = filter_path
+        if human is not None:
+            __query["human"] = human
+        if pretty is not None:
+            __query["pretty"] = pretty
+        __body = write_message if write_message is not None else body
+        __headers = {"accept": "text/plain", "content-type": "application/x-protobuf"}
+        return await self.perform_request(  # type: ignore[return-value]
+            "POST",
+            __path,
+            params=__query,
+            headers=__headers,
+            body=__body,
+            endpoint_id="prometheus.remote_write",
+            path_parts=__path_parts,
+        )
+
+    @_rewrite_parameters()
+    @_availability_warning(Stability.EXPERIMENTAL)
+    async def series(
+        self,
+        *,
+        match: t.Sequence[str],
+        index: t.Optional[str] = None,
+        end: t.Optional[str] = None,
+        error_trace: t.Optional[bool] = None,
+        filter_path: t.Optional[t.Union[str, t.Sequence[str]]] = None,
+        human: t.Optional[bool] = None,
+        limit: t.Optional[int] = None,
+        pretty: t.Optional[bool] = None,
+        start: t.Optional[str] = None,
+    ) -> ObjectApiResponse[t.Any]:
+        """
+        .. raw:: html
+
+          <p>Find Prometheus series.</p>
+          <p>Get the time series that match the given selectors.
+          The endpoint mirrors the Prometheus <code>/api/v1/series</code> endpoint.</p>
+
+
+        `<https://www.elastic.co/docs/api/doc/elasticsearch#TODO>`_
+
+        :param match: Repeated series selectors, for example `up{job="prometheus"}`.
+            At least one is required.
+        :param index: An index expression that restricts which indices are considered,
+            for example `metrics-generic.prometheus-*`. If you omit it, the default expression
+            `metrics-*` is used. Only indices with `index.mode: time_series` are considered.
+        :param end: The end of the time range, as an RFC 3339 timestamp or Unix time
+            in seconds. Defaults to the current time.
+        :param limit: The maximum number of series to return. `0` means no limit from
+            the request.
+        :param start: The start of the time range, as an RFC 3339 timestamp or Unix time
+            in seconds. Defaults to 24 hours before `end`.
+        """
+        if match is None:
+            raise ValueError("Empty value passed for parameter 'match'")
+        __path_parts: t.Dict[str, str]
+        if index not in SKIP_IN_PATH:
+            __path_parts = {"index": _quote(index)}
+            __path = f'/_prometheus/{__path_parts["index"]}/api/v1/series'
+        else:
+            __path_parts = {}
+            __path = "/_prometheus/api/v1/series"
+        __query: t.Dict[str, t.Any] = {}
+        if match is not None:
+            __query["match[]"] = match
+        if end is not None:
+            __query["end"] = end
+        if error_trace is not None:
+            __query["error_trace"] = error_trace
+        if filter_path is not None:
+            __query["filter_path"] = filter_path
+        if human is not None:
+            __query["human"] = human
+        if limit is not None:
+            __query["limit"] = limit
+        if pretty is not None:
+            __query["pretty"] = pretty
+        if start is not None:
+            __query["start"] = start
+        __headers = {"accept": "application/json"}
+        return await self.perform_request(  # type: ignore[return-value]
+            "POST",
+            __path,
+            params=__query,
+            headers=__headers,
+            endpoint_id="prometheus.series",
+            path_parts=__path_parts,
+        )
+
+    @_rewrite_parameters()
+    @_availability_warning(Stability.EXPERIMENTAL)
     async def status_buildinfo(
         self,
         *,
