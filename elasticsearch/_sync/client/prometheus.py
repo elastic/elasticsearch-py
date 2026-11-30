@@ -17,7 +17,7 @@
 
 import typing as t
 
-from elastic_transport import ObjectApiResponse
+from elastic_transport import ObjectApiResponse, TextApiResponse
 
 from ._base import NamespacedClient
 from .utils import (
