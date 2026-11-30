@@ -16,5 +16,5 @@
 #  under the License.
 
 __versionstr__ = "9.4.1"
-__es_specification_commit__ = "c20dd2ab2589479650a2e0bdfa8c21cd60a570fb"
+__es_specification_commit__ = "e1ec1b2da20f2653218acd9cfa7001b8bee7023e"
 _SERVERLESS_API_VERSION = "2023-10-31"
