@@ -16,6 +16,12 @@
 #  under the License.
 
 import datetime
+import os
+import sys
+
+# Allow building the docs straight from the source tree (e.g. via
+# `sphinx-build`) without first installing the `elasticsearch` package.
+sys.path.insert(0, os.path.abspath("../.."))
 
 import elasticsearch
 
