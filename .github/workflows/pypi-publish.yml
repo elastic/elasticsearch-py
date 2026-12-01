@@ -36,13 +36,23 @@ jobs:
     steps:
       - name: Derive release tag
         id: tag
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            version="${{ github.event.inputs.version }}"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            version="$INPUT_VERSION"
           else
-            version="${{ github.event.release.tag_name }}"
+            version="$RELEASE_TAG"
           fi
           version="${version#v}"
+          case "$version" in
+            ""|-*|*..*|*[!0-9A-Za-z._-]*)
+              echo "invalid version" >&2
+              exit 1
+              ;;
+          esac
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "name=v$version" >> "$GITHUB_OUTPUT"
 
@@ -51,11 +61,12 @@ jobs:
           ref: ${{ steps.tag.outputs.name }}
 
       - name: Verify package version matches tag
+        env:
+          EXPECTED: ${{ steps.tag.outputs.version }}
         run: |
           actual=$(sed -n 's/^__versionstr__ = "\(.*\)"/\1/p' elasticsearch/_version.py)
-          expected="${{ steps.tag.outputs.version }}"
-          if [ "$actual" != "$expected" ]; then
-            echo "elasticsearch/_version.py is $actual, tag is $expected"
+          if [ "$actual" != "$EXPECTED" ]; then
+            echo "elasticsearch/_version.py is $actual, tag is $EXPECTED"
             exit 1
           fi
 
