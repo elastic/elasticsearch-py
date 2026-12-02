@@ -131,6 +131,17 @@ def test_change_point():
 | CHANGE_POINT value ON key
 | WHERE type IS NOT NULL"""
     )
+    query = (
+        ESQL.from_("metrics")
+        .change_point("cpu-usage")
+        .on("@timestamp")
+        .as_("change-type", "p-value")
+    )
+    assert (
+        query.render()
+        == """FROM metrics
+| CHANGE_POINT `cpu-usage` ON @timestamp AS `change-type`, `p-value`"""
+    )
 
 
 def test_completion():

@@ -1091,7 +1091,7 @@ class ChangePoint(ESQLBase):
             if not self._type_name and not self._pvalue_name
             else f' AS {self._format_id(self._type_name or "type")}, {self._format_id(self._pvalue_name or "pvalue")}'
         )
-        return f"CHANGE_POINT {self._value}{key}{names}"
+        return f"CHANGE_POINT {self._format_id(self._value)}{key}{names}"
 
 
 class Completion(ESQLBase):
