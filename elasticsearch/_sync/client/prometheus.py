@@ -57,7 +57,7 @@ class PrometheusClient(NamespacedClient):
           The endpoint mirrors the Prometheus <code>/api/v1/label/{name}/values</code> endpoint.</p>
 
 
-        `<https://www.elastic.co/docs/api/doc/elasticsearch#TODO>`_
+        `<https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-label-values>`_
 
         :param name: The name of the label.
         :param index: An index expression that restricts which indices are considered,
@@ -133,7 +133,7 @@ class PrometheusClient(NamespacedClient):
           The endpoint mirrors the Prometheus <code>/api/v1/labels</code> endpoint.</p>
 
 
-        `<https://www.elastic.co/docs/api/doc/elasticsearch#TODO>`_
+        `<https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-labels>`_
 
         :param index: An index expression that restricts which indices are considered,
             for example `metrics-generic.prometheus-*`. If you omit it, the default expression
@@ -205,7 +205,7 @@ class PrometheusClient(NamespacedClient):
           POST requests carry the parameters as an <code>application/x-www-form-urlencoded</code> body and are accepted only on authenticated TLS connections.</p>
 
 
-        `<https://www.elastic.co/docs/api/doc/elasticsearch#TODO>`_
+        `<https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-query>`_
 
         :param query: The PromQL expression to evaluate.
         :param index: An index expression that restricts which indices are considered,
@@ -280,7 +280,7 @@ class PrometheusClient(NamespacedClient):
           The endpoint mirrors the Prometheus <code>/api/v1/query_range</code> endpoint.</p>
 
 
-        `<https://www.elastic.co/docs/api/doc/elasticsearch#TODO>`_
+        `<https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-query-range>`_
 
         :param end: The end of the range, as an RFC 3339 timestamp or Unix time in seconds.
         :param query: The PromQL expression to evaluate.
@@ -371,7 +371,7 @@ class PrometheusClient(NamespacedClient):
           The <code>data_stream_dataset</code> and <code>data_stream_namespace</code> labels of a time series override the dataset and namespace from the path.</p>
 
 
-        `<https://www.elastic.co/docs/api/doc/elasticsearch#TODO>`_
+        `<https://www.elastic.co/docs/api/elasticsearch/operation/operation-prometheus-remote-write>`_
 
         :param write_message:
         :param dataset: The data stream dataset. The value is sanitized rather than rejected.
@@ -438,7 +438,7 @@ class PrometheusClient(NamespacedClient):
           The endpoint mirrors the Prometheus <code>/api/v1/series</code> endpoint.</p>
 
 
-        `<https://www.elastic.co/docs/api/doc/elasticsearch#TODO>`_
+        `<https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-series>`_
 
         :param match: Repeated series selectors, for example `up{job="prometheus"}`.
             At least one is required.
