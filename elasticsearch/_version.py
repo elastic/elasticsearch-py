@@ -15,6 +15,6 @@
 #  specific language governing permissions and limitations
 #  under the License.
 
-__versionstr__ = "9.5.0"
+__versionstr__ = "9.6.0"
 __es_specification_commit__ = "77b944bc02a14a644ebcc6799a6f8c1b70cb3e1c"
 _SERVERLESS_API_VERSION = "2023-10-31"
