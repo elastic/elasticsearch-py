@@ -2506,7 +2506,7 @@ class LikeDocument(AttrDict[Any]):
     _id: Union[str, DefaultType]
     _index: Union[str, DefaultType]
     per_field_analyzer: Union[Mapping[Union[str, InstrumentedField], str], DefaultType]
-    routing: Union[str, Sequence[str], DefaultType]
+    routing: Union[str, DefaultType]
     version: Union[int, DefaultType]
     version_type: Union[Literal["internal", "external", "external_gte"], DefaultType]
 
@@ -2520,7 +2520,7 @@ class LikeDocument(AttrDict[Any]):
         per_field_analyzer: Union[
             Mapping[Union[str, InstrumentedField], str], DefaultType
         ] = DEFAULT,
-        routing: Union[str, Sequence[str], DefaultType] = DEFAULT,
+        routing: Union[str, DefaultType] = DEFAULT,
         version: Union[int, DefaultType] = DEFAULT,
         version_type: Union[
             Literal["internal", "external", "external_gte"], DefaultType
