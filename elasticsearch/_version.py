@@ -16,4 +16,4 @@
 #  under the License.
 
 __versionstr__ = "8.19.3"
-__es_specification_commit__ = "c0ded07b8dc87f5feace23e257a0aacd5ffb14dd"
+__es_specification_commit__ = "bbce3b72987d809eac840eed9c17d0ff96e2d78d"
