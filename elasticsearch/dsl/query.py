@@ -1509,7 +1509,8 @@ class MoreLikeThis(Query):
     :arg min_word_length: The minimum word length below which the terms
         are ignored.
     :arg stop_words: An array of stop words. Any word in this set is
-        ignored.
+        ignored. Predefined stop word lists such as `_english_` aren't
+        expanded.
     :arg unlike: Used in combination with `like` to exclude documents that
         match a set of terms.
     :arg boost: Floating point number used to decrease or increase the
@@ -1545,49 +1546,7 @@ class MoreLikeThis(Query):
         minimum_should_match: Union[int, str, "DefaultType"] = DEFAULT,
         min_term_freq: Union[int, "DefaultType"] = DEFAULT,
         min_word_length: Union[int, "DefaultType"] = DEFAULT,
-        stop_words: Union[
-            Literal[
-                "_arabic_",
-                "_armenian_",
-                "_basque_",
-                "_bengali_",
-                "_brazilian_",
-                "_bulgarian_",
-                "_catalan_",
-                "_cjk_",
-                "_czech_",
-                "_danish_",
-                "_dutch_",
-                "_english_",
-                "_estonian_",
-                "_finnish_",
-                "_french_",
-                "_galician_",
-                "_german_",
-                "_greek_",
-                "_hindi_",
-                "_hungarian_",
-                "_indonesian_",
-                "_irish_",
-                "_italian_",
-                "_latvian_",
-                "_lithuanian_",
-                "_norwegian_",
-                "_persian_",
-                "_portuguese_",
-                "_romanian_",
-                "_russian_",
-                "_serbian_",
-                "_sorani_",
-                "_spanish_",
-                "_swedish_",
-                "_thai_",
-                "_turkish_",
-                "_none_",
-            ],
-            Sequence[str],
-            "DefaultType",
-        ] = DEFAULT,
+        stop_words: Union[Sequence[str], "DefaultType"] = DEFAULT,
         unlike: Union[
             Union[str, "types.LikeDocument"],
             Sequence[Union[str, "types.LikeDocument"]],

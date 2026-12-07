@@ -63,10 +63,13 @@ class PrometheusClient(NamespacedClient):
         :param index: An index expression that restricts which indices are considered,
             for example `metrics-generic.prometheus-*`. If you omit it, the default expression
             `metrics-*` is used. Only indices with `index.mode: time_series` are considered.
+            An alias is accepted and index privileges are checked against that alias
+            name.
         :param end: The end of the time range, as an RFC 3339 timestamp or Unix time
             in seconds. Defaults to the current time.
         :param limit: The maximum number of label values to return. `0` means no limit
-            from the request.
+            from the request. The cluster can still truncate the response with the `esql.query.result_truncation_max_size`
+            setting.
         :param match: Repeated series selectors, for example `up{job="prometheus"}`.
             If you omit all of them, every series in the time range is considered.
         :param start: The start of the time range, as an RFC 3339 timestamp or Unix time
@@ -131,6 +134,10 @@ class PrometheusClient(NamespacedClient):
           <p>Get Prometheus label names.</p>
           <p>Get the sorted names of the labels present on the matching time series.
           The endpoint mirrors the Prometheus <code>/api/v1/labels</code> endpoint.</p>
+          <p>GET requests send parameters in the query string.
+          On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+          Form-encoded POST requests are accepted only on authenticated TLS connections.
+          If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.</p>
 
 
         `<https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-labels>`_
@@ -138,10 +145,13 @@ class PrometheusClient(NamespacedClient):
         :param index: An index expression that restricts which indices are considered,
             for example `metrics-generic.prometheus-*`. If you omit it, the default expression
             `metrics-*` is used. Only indices with `index.mode: time_series` are considered.
+            An alias is accepted and index privileges are checked against that alias
+            name.
         :param end: The end of the time range, as an RFC 3339 timestamp or Unix time
             in seconds. Defaults to the current time.
         :param limit: The maximum number of label names to return. `0` means no limit
-            from the request.
+            from the request. The cluster can still truncate the response with the `esql.query.result_truncation_max_size`
+            setting.
         :param match: Repeated series selectors, for example `up{job="prometheus"}`.
             If you omit all of them, every series in the time range is considered.
         :param start: The start of the time range, as an RFC 3339 timestamp or Unix time
@@ -209,10 +219,14 @@ class PrometheusClient(NamespacedClient):
         :param index: An index expression that restricts which indices are considered,
             for example `metrics-generic.prometheus-*`. If you omit it, the default expression
             `metrics-*` is used. Only indices with `index.mode: time_series` are considered.
+            An alias is accepted and index privileges are checked against that alias
+            name.
         :param limit: The maximum number of distinct metrics to return. `0` means no
-            limit from the request.
+            limit from the request. The cluster can still truncate the response with
+            the `esql.query.result_truncation_max_size` setting.
         :param limit_per_metric: The maximum number of metadata entries to return for
-            each metric. `0` means no limit from the request.
+            each metric. `0` means no limit from the request. The cluster can still truncate
+            the response with the `esql.query.result_truncation_max_size` setting.
         :param metric: Restricts the response to one metric name.
         """
         __path_parts: t.Dict[str, str]
@@ -267,8 +281,11 @@ class PrometheusClient(NamespacedClient):
 
           <p>Run a PromQL instant query.</p>
           <p>Evaluate a PromQL expression at a single instant and return vector data.
-          The endpoint mirrors the Prometheus <code>/api/v1/query</code> endpoint.
-          POST requests carry the parameters as an <code>application/x-www-form-urlencoded</code> body and are accepted only on authenticated TLS connections.</p>
+          The endpoint mirrors the Prometheus <code>/api/v1/query</code> endpoint.</p>
+          <p>GET requests send parameters in the query string.
+          On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+          Form-encoded POST requests are accepted only on authenticated TLS connections.
+          If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.</p>
 
 
         `<https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-query>`_
@@ -277,13 +294,18 @@ class PrometheusClient(NamespacedClient):
         :param index: An index expression that restricts which indices are considered,
             for example `metrics-generic.prometheus-*`. If you omit it, the default expression
             `metrics-*` is used. Only indices with `index.mode: time_series` are considered.
+            An alias is accepted and index privileges are checked against that alias
+            name.
         :param limit: The maximum number of series to return. `0` means no limit from
-            the request.
+            the request. The cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.
         :param time: The evaluation instant, as an RFC 3339 timestamp or Unix time in
             seconds. Defaults to the current time.
         :param timeout: The evaluation timeout, as a number of seconds or a duration
-            such as `30s`. It must be positive and is capped by the `xpack.prometheus.query.timeout`
-            cluster setting.
+            such as `30s`. It must be positive: `0` is rejected with status code `400`.
+            The default and the maximum are the `xpack.prometheus.query.timeout` cluster
+            setting. A request can only lower that cap. Set the cluster setting to `-1`
+            to remove the default and the maximum; a positive `timeout` is then uncapped.
+            When the timeout elapses, the response is `503` with `errorType` `timeout`.
         """
         if query is None:
             raise ValueError("Empty value passed for parameter 'query'")
@@ -342,6 +364,10 @@ class PrometheusClient(NamespacedClient):
           <p>Query Prometheus exemplars.</p>
           <p>Get the exemplars of the series selected by a PromQL expression over a time range.
           The endpoint mirrors the Prometheus <code>/api/v1/query_exemplars</code> endpoint.</p>
+          <p>GET requests send parameters in the query string.
+          POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+          Form-encoded POST requests are accepted only on authenticated TLS connections.
+          If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.</p>
 
 
         `<https://www.elastic.co/docs/api/doc/elasticsearch#TODO>`_
@@ -350,12 +376,21 @@ class PrometheusClient(NamespacedClient):
         :param query: The PromQL expression that selects the series.
         :param start: The start of the range, as an RFC 3339 timestamp or Unix time in
             seconds.
-        :param index: An index expression that restricts which indices are considered,
+        :param index: An index expression that restricts which metrics indices are considered,
             for example `metrics-generic.prometheus-*`. If you omit it, the default expression
             `metrics-*` is used. Only indices with `index.mode: time_series` are considered.
+            An alias is accepted and index privileges are checked against that alias
+            name. The call also reads `exemplars-*` data streams derived from metrics
+            data streams in that scope: for each `metrics-<name>` data stream, it reads
+            `exemplars-<name>`. A standalone time-series index, such as `metrics-prod`,
+            has no matching exemplars data stream. Privileges must cover those exemplars
+            streams as well.
         :param timeout: The evaluation timeout, as a number of seconds or a duration
-            such as `30s`. It must be positive and is capped by the `xpack.prometheus.query.timeout`
-            cluster setting.
+            such as `30s`. It must be positive: `0` is rejected with status code `400`.
+            The default and the maximum are the `xpack.prometheus.query.timeout` cluster
+            setting. A request can only lower that cap. Set the cluster setting to `-1`
+            to remove the default and the maximum; a positive `timeout` is then uncapped.
+            When the timeout elapses, the response is `503` with `errorType` `timeout`.
         """
         if end is None:
             raise ValueError("Empty value passed for parameter 'end'")
@@ -420,6 +455,10 @@ class PrometheusClient(NamespacedClient):
           <p>Run a PromQL range query.</p>
           <p>Evaluate a PromQL expression over a time range and return matrix data.
           The endpoint mirrors the Prometheus <code>/api/v1/query_range</code> endpoint.</p>
+          <p>GET requests send parameters in the query string.
+          On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+          Form-encoded POST requests are accepted only on authenticated TLS connections.
+          If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.</p>
 
 
         `<https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-query-range>`_
@@ -429,15 +468,21 @@ class PrometheusClient(NamespacedClient):
         :param start: The start of the range, as an RFC 3339 timestamp or Unix time in
             seconds.
         :param step: The resolution between samples, as a number of seconds or a duration
-            such as `30s` or `1h30m`.
+            such as `30s` or `1h30m`. If `(end - start) / step` is greater than 11,000,
+            or the division overflows, the response is `400` with `errorType` `bad_data`.
         :param index: An index expression that restricts which indices are considered,
             for example `metrics-generic.prometheus-*`. If you omit it, the default expression
             `metrics-*` is used. Only indices with `index.mode: time_series` are considered.
+            An alias is accepted and index privileges are checked against that alias
+            name.
         :param limit: The maximum number of series to return. `0` means no limit from
-            the request.
+            the request. The cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.
         :param timeout: The evaluation timeout, as a number of seconds or a duration
-            such as `30s`. It must be positive and is capped by the `xpack.prometheus.query.timeout`
-            cluster setting.
+            such as `30s`. It must be positive: `0` is rejected with status code `400`.
+            The default and the maximum are the `xpack.prometheus.query.timeout` cluster
+            setting. A request can only lower that cap. Set the cluster setting to `-1`
+            to remove the default and the maximum; a positive `timeout` is then uncapped.
+            When the timeout elapses, the response is `503` with `errorType` `timeout`.
         """
         if end is None:
             raise ValueError("Empty value passed for parameter 'end'")
@@ -578,6 +623,10 @@ class PrometheusClient(NamespacedClient):
           <p>Find Prometheus series.</p>
           <p>Get the time series that match the given selectors.
           The endpoint mirrors the Prometheus <code>/api/v1/series</code> endpoint.</p>
+          <p>GET requests send parameters in the query string.
+          On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an <code>application/x-www-form-urlencoded</code> body.
+          Form-encoded POST requests are accepted only on authenticated TLS connections.
+          If you send the same parameter in both the query string and the form body, the API returns <code>400</code> with the standard Elasticsearch error body.</p>
 
 
         `<https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-prometheus-series>`_
@@ -587,10 +636,13 @@ class PrometheusClient(NamespacedClient):
         :param index: An index expression that restricts which indices are considered,
             for example `metrics-generic.prometheus-*`. If you omit it, the default expression
             `metrics-*` is used. Only indices with `index.mode: time_series` are considered.
+            An alias is accepted and index privileges are checked against that alias
+            name.
         :param end: The end of the time range, as an RFC 3339 timestamp or Unix time
             in seconds. Defaults to the current time.
         :param limit: The maximum number of series to return. `0` means no limit from
-            the request.
+            the request. The cluster can still truncate the response with the `esql.query.result_truncation_max_size`
+            setting.
         :param start: The start of the time range, as an RFC 3339 timestamp or Unix time
             in seconds. Defaults to 24 hours before `end`.
         """

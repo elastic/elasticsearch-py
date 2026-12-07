@@ -32,13 +32,13 @@ from .utils import (
 class InferenceClient(NamespacedClient):
 
     @_rewrite_parameters(
-        body_name="chat_completion_request",
+        body_name="chat_completion",
     )
     async def chat_completion(
         self,
         *,
         inference_id: str,
-        chat_completion_request: t.Optional[t.Mapping[str, t.Any]] = None,
+        chat_completion: t.Optional[t.Mapping[str, t.Any]] = None,
         body: t.Optional[t.Mapping[str, t.Any]] = None,
         error_trace: t.Optional[bool] = None,
         filter_path: t.Optional[t.Union[str, t.Sequence[str]]] = None,
@@ -77,18 +77,18 @@ class InferenceClient(NamespacedClient):
         `<https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-inference-chat-completion>`_
 
         :param inference_id: The inference Id
-        :param chat_completion_request:
+        :param chat_completion:
         :param timeout: Specifies the amount of time to wait for the inference request
             to complete.
         """
         if inference_id in SKIP_IN_PATH:
             raise ValueError("Empty value passed for parameter 'inference_id'")
-        if chat_completion_request is None and body is None:
+        if chat_completion is None and body is None:
             raise ValueError(
-                "Empty value passed for parameters 'chat_completion_request' and 'body', one of them should be set."
+                "Empty value passed for parameters 'chat_completion' and 'body', one of them should be set."
             )
-        elif chat_completion_request is not None and body is not None:
-            raise ValueError("Cannot set both 'chat_completion_request' and 'body'")
+        elif chat_completion is not None and body is not None:
+            raise ValueError("Cannot set both 'chat_completion' and 'body'")
         __path_parts: t.Dict[str, str] = {"inference_id": _quote(inference_id)}
         __path = f'/_inference/chat_completion/{__path_parts["inference_id"]}'
         __query: t.Dict[str, t.Any] = {}
@@ -102,9 +102,7 @@ class InferenceClient(NamespacedClient):
             __query["pretty"] = pretty
         if timeout is not None:
             __query["timeout"] = timeout
-        __body = (
-            chat_completion_request if chat_completion_request is not None else body
-        )
+        __body = chat_completion if chat_completion is not None else body
         __headers = {"accept": "application/json", "content-type": "application/json"}
         return await self.perform_request(  # type: ignore[return-value]
             "POST",
