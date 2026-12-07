@@ -18,6 +18,44 @@ To check for security updates, go to [Security announcements for the Elastic sta
 % *
 
 % ### Fixes [elasticsearch-python-client-next-fixes]
+## 9.6.0 (2026-12-07)
+
+API
+
+* Added `inference.decision`, `inference.document_extraction`, and `inference.non_streaming_chat_completion` APIs
+* Added `knn_eval` API
+* Added `prometheus.label_values`, `prometheus.labels`, `prometheus.metadata`, `prometheus.query`, `prometheus.query_range`, `prometheus.remote_write`, `prometheus.series`, and `prometheus.status_buildinfo` APIs
+* Added `security.delete_user_managed_service_account` and `security.put_user_managed_service_account` APIs
+* Added `route_slice` parameter to `create`, `exists`, `fleet.search`, `open_point_in_time`, and `search_template` APIs
+* Added `runtime_mappings` parameter to `delete_by_query` and `update_by_query` APIs
+* Added `description` and `validate` parameters to `esql.put_view` API
+* Added `wait_for_checkpoints_timeout` parameter to `fleet.search` API
+* Added `expand_wildcards` parameter to `ilm.explain_lifecycle` API
+* Added `include_managed_fields` parameter to `indices.get_index_template` API
+* Added `include_auto_calibration` and `vector_formats` parameters to `indices.segments` API
+* Added `include_auto_calibration` parameter to `indices.stats` API
+* Added `max_consecutive_extraction_failures` and `project_routing` parameters to `ml.put_datafeed` and `ml.update_datafeed` APIs
+* Added `force_rekeying` parameter to `ml.update_datafeed` and `transform.update_transform` APIs
+* Added `templates` parameter to `rank_eval` API
+* Added `type` and `with_profile_uid` parameters to `security.get_service_accounts` API
+* Added `service_account_token` parameter to `security.get_token` and `security.grant_api_key` APIs
+* Added `client_authentication` parameter to `security.grant_api_key` API
+* Added `restore_over_existing` parameter to `snapshot.restore` API
+* Added `initial_delay` parameter to `transform.start_transform` API
+
+DSL
+
+* Added `BitmapTerms`, `DenseVector`, and `Kql` query classes
+* Added `RoaringBitmap` aggregation and `RoaringBitmapAggregate` type
+* Added `index_terms` attribute to `Integer` and `Long` fields
+* Added `on_disk_merge` attribute to `DenseVectorIndexOptions`
+* Added `slice` attribute to `Hit` and `missing` attribute to `TopMetricsValue`
+* Added rescore and bit set profiling types (`LearningToRankRescoreProfile`, `LearningToRankRescoreProfileBreakdown`, `QueryRescoreProfile`, `ScriptRescoreProfile`, `ShardProfile.rescore`, `QueryProfile.debug`, `into_bit_set`, `into_bit_set_count`)
+
+Fixes
+
+* Fixed optional DSL fields under `from __future__ import annotations` ([#3575](https://github.com/elastic/elasticsearch-py/pull/3575))
+
 ## 9.5.1 (2026-08-31)
 
 API
