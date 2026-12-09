@@ -24,6 +24,14 @@ Breaking changes can impact your Elastic applications, potentially disrupting no
 **Action**<br> Pin the CA fingerprint Elasticsearch prints at startup. Restart the client when a pinned leaf rotates. Pass client certificates with `client_cert` and `client_key`, and the TLS version with `ssl_version`.
 ::::
 
+::::{dropdown} Requests no longer time out after 10 seconds by default
+`elastic-transport` 9.6.0 changes the default `request_timeout` from 10 seconds to `None`, so the client waits for as long as Elasticsearch takes to respond. Connecting to a node is still limited to 10 seconds. A `request_timeout` set on the client or through `.options()` behaves as before. The change applies as soon as `elastic-transport` 9.6.0 or later is installed. For more information, check [elastic-transport-python#323](https://github.com/elastic/elastic-transport-python/pull/323).
+
+**Impact**<br> A request to a node that accepts the connection but never responds waits indefinitely instead of raising `ConnectionTimeout` after 10 seconds. With `retry_on_timeout=True`, such a request is no longer retried on another node, because it doesn't time out.
+
+**Action**<br> Set `request_timeout` on the client or on the requests that need a limit. `Elasticsearch(..., request_timeout=10)` restores the previous behavior.
+::::
+
 ## 9.2.0 [elasticsearch-python-client-920-breaking-changes]
 
 ::::{dropdown} DSL module is incompatible with Elasticsearch 9.0

@@ -239,12 +239,47 @@ client = AsyncElasticsearch(
 
 HTTP compression is recommended to be enabled when requests are traversing the network. Compression is automatically enabled when connecting to Elastic Cloud.
 
+Request bodies are compressed at gzip's default level, 9. Set `http_compress_level` to an integer from 0 to 9 to change it: lower levels use less CPU but produce larger bodies. It only applies when `http_compress` is enabled.
+
+::::{tab-set}
+:group: sync_or_async
+
+:::{tab-item} Standard Python
+:sync: sync
+```python
+client = Elasticsearch(
+    ...,
+    http_compress=True,
+    http_compress_level=1  # Fastest compression
+)
+```
+:::
+
+:::{tab-item} Async Python
+:sync: async
+```python
+client = AsyncElasticsearch(
+    ...,
+    http_compress=True,
+    http_compress_level=1  # Fastest compression
+)
+```
+:::
+
+::::
+
 
 ## Request timeouts [timeouts]
 
-Requests can be configured to timeout if taking too long to be serviced. The `request_timeout` parameter can be passed via the client constructor or the client `.options()` method. When the request times out the node will raise a `ConnectionTimeout` exception which can trigger retries.
+By default, requests don't time out: the client waits for as long as {{es}} takes to respond. Connecting to a node is still limited to 10 seconds, so an unreachable node fails fast instead of waiting on the operating system.
 
-Setting `request_timeout` to `None` will disable timeouts.
+To limit how long a request can take, set the `request_timeout` parameter to a number of seconds. It can be passed via the client constructor or the client `.options()` method. When the request times out the node will raise a `ConnectionTimeout` exception which can trigger retries.
+
+Setting `request_timeout` to `None` restores the default behavior.
+
+::::{note}
+Before `elastic-transport` 9.6.0, requests timed out after 10 seconds by default.
+::::
 
 ::::{tab-set}
 :group: sync_or_async
@@ -370,7 +405,9 @@ async def example():
 
 ### Retrying on connection errors and timeouts [_retrying_on_connection_errors_and_timeouts]
 
-Connection errors are automatically retried if retries are enabled. Retrying requests on connection timeouts can be enabled or disabled via the `retry_on_timeout` parameter. This parameter can be set on the client constructor or via the client `.options()` method:
+Connection errors are automatically retried if retries are enabled. Retrying requests on connection timeouts can be enabled or disabled via the `retry_on_timeout` parameter. A request only times out if a [request timeout](#timeouts) is set, or if connecting to the node takes more than 10 seconds.
+
+The `retry_on_timeout` parameter can be set on the client constructor or via the client `.options()` method:
 
 ::::{tab-set}
 :group: sync_or_async
