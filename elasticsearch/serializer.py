@@ -134,8 +134,12 @@ if pa is not None:
                 with pa.ipc.open_stream(data) as reader:
                     return reader.read_all()
             except pa.ArrowException as e:
+                # Arrow streams can be huge: only show the first bytes.
+                excerpt = repr(data[:100])
+                if len(data) > 100:
+                    excerpt += f"... ({len(data)} bytes in total)"
                 raise SerializationError(
-                    message=f"Unable to deserialize as Arrow stream: {data!r}",
+                    message=f"Unable to deserialize as Arrow stream: {excerpt}",
                     errors=(e,),
                 )
 
