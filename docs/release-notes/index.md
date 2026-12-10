@@ -18,6 +18,13 @@ To check for security updates, go to [Security announcements for the Elastic sta
 % *
 
 % ### Fixes [elasticsearch-python-client-next-fixes]
+## 9.6.1 (2026-12-10)
+
+Enhancements
+
+* Added `http_compress_level` parameter to `Elasticsearch` and `AsyncElasticsearch` to configure the gzip compression level (0-9) for request bodies ([#3632](https://github.com/elastic/elasticsearch-py/pull/3632))
+* Raised the minimum `elastic-transport` version to `9.6.0`, which defaults `request_timeout` to `None` (no read timeout, 10 second connect timeout) and includes `ssl_assert_fingerprint` CA pinning from `9.4.3` ([#3632](https://github.com/elastic/elasticsearch-py/pull/3632))
+
 ## 9.6.0 (2026-12-07)
 
 API
