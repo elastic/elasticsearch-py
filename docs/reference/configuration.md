@@ -45,9 +45,7 @@ client = AsyncElasticsearch(
 
 ::::
 
-If using a generated certificate or certificate with a known fingerprint you can use the `ssl_assert_fingerprint` to specify the fingerprint which tries to match the server’s leaf certificate during the TLS handshake. If there is any matching certificate the connection is verified, otherwise a `TlsError` is raised.
-
-In Python 3.9 and earlier only the leaf certificate will be verified but in Python 3.10+ private APIs are used to verify any certificate in the certificate chain. This helps when using certificates that are generated on a multi-node cluster.
+`ssl_assert_fingerprint` pins the matching certificate as the only trust anchor. Signature and expiry stay checked. Hostname checks stay off unless `ssl_assert_hostname` is set. `Urllib3HttpNode` and `RequestsHttpNode` accept `True` or a hostname. `AiohttpHttpNode`, the default for `AsyncElasticsearch`, accepts `True` or `False`, and a hostname string raises `ValueError`. Pin the CA fingerprint Elasticsearch prints at startup. The pin is taken on the first request and kept, so restart the client when a pinned leaf rotates. `verify_certs=False` and `ca_certs` raise `ValueError` with this option. `HttpxHttpNode` and `HttpxAsyncHttpNode` refuse the option.
 
 ::::{tab-set}
 :group: sync_or_async
@@ -78,7 +76,7 @@ client = AsyncElasticsearch(
 
 ::::
 
-To disable certificate verification use the `verify_certs=False` parameter. This option should be avoided in production, instead use the other options to verify the clusters' certificate.
+To disable certificate verification use the `verify_certs=False` parameter. This option should be avoided in production, instead use the other options to verify the clusters' certificate. It raises `ValueError` when combined with `ssl_assert_fingerprint`.
 
 ::::{tab-set}
 :group: sync_or_async
@@ -171,7 +169,7 @@ client = AsyncElasticsearch(
 
 ### Using an SSLContext [_using_an_sslcontext]
 
-For advanced users an `ssl.SSLContext` object can be used for configuring TLS via the `ssl_context` parameter. The `ssl_context` parameter can’t be combined with any other TLS options except for the `ssl_assert_fingerprint` parameter.
+For advanced users an `ssl.SSLContext` object can be used for configuring TLS via the `ssl_context` parameter. The `ssl_context` parameter can’t be combined with any other TLS options. With `ssl_assert_fingerprint`, pass `client_cert`, `client_key`, and `ssl_version` instead.
 
 ::::{tab-set}
 :group: sync_or_async
@@ -241,12 +239,47 @@ client = AsyncElasticsearch(
 
 HTTP compression is recommended to be enabled when requests are traversing the network. Compression is automatically enabled when connecting to Elastic Cloud.
 
+Request bodies are compressed at gzip's default level, 9. Set `http_compress_level` to an integer from 0 to 9 to change it: lower levels use less CPU but produce larger bodies. It only applies when `http_compress` is enabled.
+
+::::{tab-set}
+:group: sync_or_async
+
+:::{tab-item} Standard Python
+:sync: sync
+```python
+client = Elasticsearch(
+    ...,
+    http_compress=True,
+    http_compress_level=1  # Fastest compression
+)
+```
+:::
+
+:::{tab-item} Async Python
+:sync: async
+```python
+client = AsyncElasticsearch(
+    ...,
+    http_compress=True,
+    http_compress_level=1  # Fastest compression
+)
+```
+:::
+
+::::
+
 
 ## Request timeouts [timeouts]
 
-Requests can be configured to timeout if taking too long to be serviced. The `request_timeout` parameter can be passed via the client constructor or the client `.options()` method. When the request times out the node will raise a `ConnectionTimeout` exception which can trigger retries.
+By default, requests don't time out: the client waits for as long as {{es}} takes to respond. Connecting to a node is still limited to 10 seconds, so an unreachable node fails fast instead of waiting on the operating system.
 
-Setting `request_timeout` to `None` will disable timeouts.
+To limit how long a request can take, set the `request_timeout` parameter to a number of seconds. It can be passed via the client constructor or the client `.options()` method. When the request times out the node will raise a `ConnectionTimeout` exception which can trigger retries.
+
+Setting `request_timeout` to `None` restores the default behavior.
+
+::::{note}
+Before `elastic-transport` 9.6.0, requests timed out after 10 seconds by default.
+::::
 
 ::::{tab-set}
 :group: sync_or_async
@@ -372,7 +405,9 @@ async def example():
 
 ### Retrying on connection errors and timeouts [_retrying_on_connection_errors_and_timeouts]
 
-Connection errors are automatically retried if retries are enabled. Retrying requests on connection timeouts can be enabled or disabled via the `retry_on_timeout` parameter. This parameter can be set on the client constructor or via the client `.options()` method:
+Connection errors are automatically retried if retries are enabled. Retrying requests on connection timeouts can be enabled or disabled via the `retry_on_timeout` parameter. A request only times out if a [request timeout](#timeouts) is set, or if connecting to the node takes more than 10 seconds.
+
+The `retry_on_timeout` parameter can be set on the client constructor or via the client `.options()` method:
 
 ::::{tab-set}
 :group: sync_or_async
