@@ -23,7 +23,6 @@ import time
 
 import numpy as np
 
-from elasticsearch import OrjsonSerializer
 from elasticsearch.dsl import (
     AsyncDocument,
     Keyword,
@@ -150,7 +149,7 @@ async def main():
     )
     args = parser.parse_args()
 
-    async_connections.create_connection(hosts=[args.url], serializer=OrjsonSerializer())
+    async_connections.create_connection(hosts=[args.url])
 
     results = []
     for chunk_size in args.chunk_sizes:

@@ -834,43 +834,6 @@ client = AsyncElasticsearch(
 
 ::::
 
-If the `orjson` package is installed, you can use the faster ``OrjsonSerializer`` for the default mimetype (``application/json``):
-
-::::{tab-set}
-:group: sync_or_async
-
-:::{tab-item} Standard Python
-:sync: sync
-```python
-from elasticsearch import Elasticsearch, OrjsonSerializer
-
-es = Elasticsearch(
-    ...,
-    serializer=OrjsonSerializer()
-)
-```
-:::
-
-:::{tab-item} Async Python
-:sync: async
-```python
-from elasticsearch import AsyncElasticsearch, OrjsonSerializer
-
-es = AsyncElasticsearch(
-    ...,
-    serializer=OrjsonSerializer()
-)
-```
-:::
-
-::::
-
-orjson is particularly fast when serializing vectors as it has native numpy support. This will be the default in a future release. You can install orjson with the `orjson` extra:
-
-```sh
-$ python -m pip install elasticsearch[orjson]
-```
-
 
 ## Nodes [nodes]
 

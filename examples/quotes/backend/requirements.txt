@@ -76,8 +76,6 @@ numpy==2.3.3
     #   scikit-learn
     #   scipy
     #   transformers
-orjson==3.11.3
-    # via quotes (pyproject.toml)
 packaging==25.0
     # via
     #   huggingface-hub

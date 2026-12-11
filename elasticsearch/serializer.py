@@ -42,14 +42,6 @@ __all__ = [
 ]
 
 try:
-    from elastic_transport import OrjsonSerializer as _OrjsonSerializer
-
-    __all__.append("OrjsonSerializer")
-except ImportError:
-    _OrjsonSerializer = None  # type: ignore[assignment,misc]
-
-
-try:
     import pyarrow as pa
 
     __all__.append("PyArrowSerializer")
@@ -86,13 +78,6 @@ class JsonSerializer(_JsonSerializer):
             return value
 
         raise TypeError(f"Unable to serialize {data!r} (type: {type(data)})")
-
-
-if _OrjsonSerializer is not None:
-
-    class OrjsonSerializer(JsonSerializer, _OrjsonSerializer):
-        def default(self, data: Any) -> Any:
-            return JsonSerializer.default(self, data)
 
 
 class NdjsonSerializer(JsonSerializer, _NdjsonSerializer):

@@ -38,16 +38,24 @@ import re
 
 from elasticsearch import Elasticsearch
 from elasticsearch.exceptions import SerializationError
-from elasticsearch.serializer import JSONSerializer, OrjsonSerializer, TextSerializer
+from elasticsearch.serializer import JSONSerializer, TextSerializer
 
 requires_numpy_and_pandas = pytest.mark.skipif(
     np is None or pd is None, reason="Test requires numpy and pandas to be available"
 )
 
 
-@pytest.fixture(params=[JSONSerializer, OrjsonSerializer])
-def json_serializer(request: pytest.FixtureRequest):
-    yield request.param()
+@pytest.fixture
+def json_serializer():
+    yield JSONSerializer()
+
+
+def test_orjson_serializer_removed():
+    import elasticsearch
+    from elasticsearch import serializer
+
+    assert not hasattr(elasticsearch, "OrjsonSerializer")
+    assert not hasattr(serializer, "OrjsonSerializer")
 
 
 def test_datetime_serialization(json_serializer):
@@ -124,8 +132,6 @@ def test_serializes_numpy_ndarray(json_serializer):
 @requires_numpy_and_pandas
 def test_serializes_numpy_nan_to_nan():
     assert b'{"d":NaN}' == JSONSerializer().dumps({"d": float("NaN")})
-    # NaN is invalid JSON, and orjson silently converts it to null
-    assert b'{"d":null}' == OrjsonSerializer().dumps({"d": float("NaN")})
 
 
 @requires_numpy_and_pandas

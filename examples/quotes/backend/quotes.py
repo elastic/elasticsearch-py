@@ -9,13 +9,13 @@ import numpy as np
 from pydantic import BaseModel, Field, PlainSerializer
 from sentence_transformers import SentenceTransformer
 
-from elasticsearch import NotFoundError, OrjsonSerializer
+from elasticsearch import NotFoundError
 from elasticsearch.dsl.pydantic import AsyncBaseESModel
 from elasticsearch import dsl
 from elasticsearch.helpers import pack_dense_vector
 
 model = SentenceTransformer("all-MiniLM-L6-v2")
-dsl.async_connections.create_connection(hosts=[os.environ['ELASTICSEARCH_URL']], serializer=OrjsonSerializer())
+dsl.async_connections.create_connection(hosts=[os.environ['ELASTICSEARCH_URL']])
 
 
 class Quote(AsyncBaseESModel):
