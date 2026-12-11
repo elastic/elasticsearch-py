@@ -16,4 +16,4 @@ nox -rs lint
 
 Do not add tests by editing `elasticsearch/_sync/client/` or `elasticsearch/_async/client/`. Test public client behavior from `test_elasticsearch/`. After changing sync DSL code, run `nox -rs format` so unasync and the DSL generator refresh async counterparts, then `nox -rs test`.
 
-Optional extras (async, requests, orjson, pyarrow, vectorstore_mmr) have their own tests; a change that breaks the no-extras import is a lint failure.
+Optional extras (async, requests, pyarrow, vectorstore_mmr) have their own tests; a change that breaks the no-extras import is a lint failure.

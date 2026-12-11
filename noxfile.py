@@ -103,7 +103,7 @@ def lint(session):
     session.run("flake8", *SOURCE_FILES)
     session.run("python", "utils/license-headers.py", "check", *SOURCE_FILES)
 
-    session.install(".[async,requests,orjson,pyarrow,vectorstore_mmr]", env=INSTALL_ENV)
+    session.install(".[async,requests,pyarrow,vectorstore_mmr]", env=INSTALL_ENV)
 
     # Run mypy on the package, the type examples and the DSL examples
     session.run(

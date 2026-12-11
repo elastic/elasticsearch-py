@@ -4,7 +4,6 @@ version = "0.1"
 dependencies = [
     "elasticsearch[async]>=9,<10",
     "fastapi",
-    "orjson",
     "sentence-transformers",
     "uvicorn",
 ]
