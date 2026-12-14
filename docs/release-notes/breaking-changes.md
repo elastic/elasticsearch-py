@@ -8,9 +8,9 @@ Breaking changes can impact your Elastic applications, potentially disrupting no
 % ## Next version [elasticsearch-python-client-nextversion-breaking-changes]
 
 % ::::{dropdown} `OrjsonSerializer` was removed
-% `OrjsonSerializer` and the `orjson` extra are removed. orjson has no upstream fix. Confirmed affected releases are 3.13.0, 3.12.x, 3.11.x, and back to at least 3.10.6. The default serializer is still `JsonSerializer`.
+% `OrjsonSerializer` and the `orjson` extra are removed. orjson has no upstream fix. Confirmed affected releases are 3.13.0, 3.12.x, 3.11.x, and back to at least 3.10.6. The default serializer is still `JsonSerializer`. `MeteorjsonSerializer` is the optional fast serializer.
 % **Impact**<br> Code that imports `OrjsonSerializer`, or installs `elasticsearch[orjson]`, fails. Requests that used the default serializer are unchanged.
-% **Action**<br> Drop the `orjson` extra and use `JsonSerializer`. Numpy and pandas values still serialize through it.
+% **Action**<br> Drop the `orjson` extra. Use `JsonSerializer`, or install `elasticsearch[meteorjson]` and pass `MeteorjsonSerializer()`.
 % ::::
 
 ## 9.6.1 [elasticsearch-python-client-961-breaking-changes]

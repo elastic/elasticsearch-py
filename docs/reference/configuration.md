@@ -834,6 +834,41 @@ client = AsyncElasticsearch(
 
 ::::
 
+`MeteorjsonSerializer` is optional. It is faster on large JSON, especially numpy vectors, and stricter than `JsonSerializer`. Install it with the `meteorjson` extra:
+
+```sh
+$ python -m pip install elasticsearch[meteorjson]
+```
+
+::::{tab-set}
+:group: sync_or_async
+
+:::{tab-item} Standard Python
+:sync: sync
+```python
+from elasticsearch import Elasticsearch, MeteorjsonSerializer
+
+es = Elasticsearch(
+    ...,
+    serializer=MeteorjsonSerializer()
+)
+```
+:::
+
+:::{tab-item} Async Python
+:sync: async
+```python
+from elasticsearch import AsyncElasticsearch, MeteorjsonSerializer
+
+es = AsyncElasticsearch(
+    ...,
+    serializer=MeteorjsonSerializer()
+)
+```
+:::
+
+::::
+
 
 ## Nodes [nodes]
 
