@@ -23,6 +23,7 @@ import time
 
 import numpy as np
 
+from elasticsearch import MeteorjsonSerializer
 from elasticsearch.dsl import (
     AsyncDocument,
     Keyword,
@@ -149,7 +150,9 @@ async def main():
     )
     args = parser.parse_args()
 
-    async_connections.create_connection(hosts=[args.url])
+    async_connections.create_connection(
+        hosts=[args.url], serializer=MeteorjsonSerializer()
+    )
 
     results = []
     for chunk_size in args.chunk_sizes:

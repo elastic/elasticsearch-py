@@ -4,6 +4,7 @@ version = "0.1"
 dependencies = [
     "elasticsearch[async]>=9,<10",
     "fastapi",
+    "meteorjson>=3.13,<4",
     "sentence-transformers",
     "uvicorn",
 ]

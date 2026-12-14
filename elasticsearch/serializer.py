@@ -48,6 +48,14 @@ try:
 except ImportError:
     pa = None  # type: ignore[assignment]
 
+try:
+    import meteorjson
+except ModuleNotFoundError:
+    meteorjson = None  # type: ignore[assignment]
+
+if meteorjson is not None:
+    __all__.append("MeteorjsonSerializer")
+
 
 class JsonSerializer(_JsonSerializer):
     mimetype: ClassVar[str] = "application/json"
@@ -78,6 +86,18 @@ class JsonSerializer(_JsonSerializer):
             return value
 
         raise TypeError(f"Unable to serialize {data!r} (type: {type(data)})")
+
+
+if meteorjson is not None:
+
+    class MeteorjsonSerializer(JsonSerializer):
+        def json_dumps(self, data: Any) -> bytes:
+            return meteorjson.dumps(
+                data, default=self.default, option=meteorjson.OPT_SERIALIZE_NUMPY
+            )
+
+        def json_loads(self, data: bytes) -> Any:
+            return meteorjson.loads(data)
 
 
 class NdjsonSerializer(JsonSerializer, _NdjsonSerializer):
