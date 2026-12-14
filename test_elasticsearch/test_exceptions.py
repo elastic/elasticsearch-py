@@ -47,6 +47,32 @@ class TestTransformError:
             str(e) == "ApiError(500, 'InternalServerError', 'something error message')"
         )
 
+    def test_transform_error_parse_with_list_resource_id(self):
+        # Searching several missing indices returns ``resource.id`` as a
+        # list; ``str()`` must not raise for it.
+        e = ApiError(
+            message="NotFoundError",
+            meta=error_meta,
+            body={
+                "error": {
+                    "root_cause": [
+                        {
+                            "type": "index_not_found_exception",
+                            "reason": "no such index [a, b]",
+                            "resource.id": ["a", "b"],
+                            "resource.type": "index_expression",
+                        }
+                    ]
+                },
+                "status": 404,
+            },
+        )
+
+        assert str(e) == (
+            "ApiError(500, 'NotFoundError', 'no such index [a, b]', "
+            "['a', 'b'], index_expression)"
+        )
+
     def test_transform_invalid_media_type_error(self):
         e = ApiError(
             message="InvalidMediaType",
