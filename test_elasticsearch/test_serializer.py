@@ -15,10 +15,13 @@
 #  specific language governing permissions and limitations
 #  under the License.
 
+import subprocess
+import sys
 import uuid
 from datetime import datetime
 from decimal import Decimal
 
+import meteorjson
 import pytest
 
 try:
@@ -38,16 +41,20 @@ import re
 
 from elasticsearch import Elasticsearch
 from elasticsearch.exceptions import SerializationError
-from elasticsearch.serializer import JSONSerializer, TextSerializer
+from elasticsearch.serializer import (
+    JSONSerializer,
+    MeteorjsonSerializer,
+    TextSerializer,
+)
 
 requires_numpy_and_pandas = pytest.mark.skipif(
     np is None or pd is None, reason="Test requires numpy and pandas to be available"
 )
 
 
-@pytest.fixture
-def json_serializer():
-    yield JSONSerializer()
+@pytest.fixture(params=[JSONSerializer, MeteorjsonSerializer])
+def json_serializer(request: pytest.FixtureRequest):
+    yield request.param()
 
 
 def test_orjson_serializer_removed():
@@ -56,6 +63,72 @@ def test_orjson_serializer_removed():
 
     assert not hasattr(elasticsearch, "OrjsonSerializer")
     assert not hasattr(serializer, "OrjsonSerializer")
+
+
+def test_meteorjson_serializer_exported():
+    import elasticsearch
+    from elasticsearch import serializer
+
+    assert elasticsearch.MeteorjsonSerializer is serializer.MeteorjsonSerializer
+
+
+def test_meteorjson_passes_numpy_option(monkeypatch: pytest.MonkeyPatch):
+    seen = {}
+
+    def dumps(data, default=None, option=None):
+        seen["option"] = option
+        seen["default"] = default
+        return b"{}"
+
+    monkeypatch.setattr(meteorjson, "dumps", dumps)
+    assert MeteorjsonSerializer().dumps({"a": 1}) == b"{}"
+    assert seen["option"] == meteorjson.OPT_SERIALIZE_NUMPY
+    assert seen["default"].__func__ is JSONSerializer.default
+
+
+@pytest.mark.parametrize("value", ["", "../", "?#", "a/b", "hello\n"])
+def test_meteorjson_roundtrip_strings(value: str):
+    serializer = MeteorjsonSerializer()
+    assert serializer.loads(serializer.dumps({"q": value})) == {"q": value}
+
+
+def test_meteorjson_empty_body_is_none():
+    assert MeteorjsonSerializer().loads(b"") is None
+
+
+def test_import_without_meteorjson():
+    script = """
+import builtins
+real = builtins.__import__
+
+def blocked(name, globals=None, locals=None, fromlist=(), level=0):
+    if name == "meteorjson":
+        raise ModuleNotFoundError(name)
+    return real(name, globals, locals, fromlist, level)
+
+builtins.__import__ = blocked
+import elasticsearch
+from elasticsearch import serializer
+from elasticsearch import JsonSerializer
+assert elasticsearch.MeteorjsonSerializer is None
+assert not hasattr(serializer, "MeteorjsonSerializer")
+assert JsonSerializer().dumps({"a": 1}) == b'{"a":1}'
+"""
+    subprocess.check_call([sys.executable, "-c", script])
+
+
+def test_meteorjson_does_not_import_orjson():
+    sys.modules.pop("orjson", None)
+    MeteorjsonSerializer().dumps({"q": "../?#"})
+    MeteorjsonSerializer().loads(b'{"q":"x"}')
+    assert "orjson" not in sys.modules
+
+
+def test_meteorjson_rejects_surrogates():
+    with pytest.raises(SerializationError):
+        MeteorjsonSerializer().dumps({"key": "你好\uda6a"})
+    with pytest.raises(SerializationError):
+        MeteorjsonSerializer().loads(b'{"key":"\xe4\xbd\xa0\xe5\xa5\xbd\xed\xa9\xaa"}')
 
 
 def test_datetime_serialization(json_serializer):
@@ -132,6 +205,8 @@ def test_serializes_numpy_ndarray(json_serializer):
 @requires_numpy_and_pandas
 def test_serializes_numpy_nan_to_nan():
     assert b'{"d":NaN}' == JSONSerializer().dumps({"d": float("NaN")})
+    # NaN is invalid JSON, and meteorjson converts it to null
+    assert b'{"d":null}' == MeteorjsonSerializer().dumps({"d": float("NaN")})
 
 
 @requires_numpy_and_pandas
