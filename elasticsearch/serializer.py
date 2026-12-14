@@ -50,7 +50,7 @@ except ImportError:
 
 try:
     import meteorjson
-except ModuleNotFoundError:
+except ImportError:
     meteorjson = None  # type: ignore[assignment]
 
 if meteorjson is not None:
