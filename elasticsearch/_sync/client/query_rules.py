@@ -314,7 +314,11 @@ class QueryRulesClient(NamespacedClient):
             multiple criteria are specified for a rule, all criteria must be met for
             the rule to be applied.
         :param type: The type of rule.
-        :param priority:
+        :param priority: The priority of the rule. Rules with a priority are applied
+            first, in ascending order of priority. Rules without a priority are applied
+            next, in the order they appear in the ruleset. The value must be between
+            0 and 1000000. If the rule has no priority, updating it with this API moves
+            it to the end of the ruleset.
         """
         if ruleset_id in SKIP_IN_PATH:
             raise ValueError("Empty value passed for parameter 'ruleset_id'")
@@ -381,6 +385,8 @@ class QueryRulesClient(NamespacedClient):
         .. raw:: html
 
           <p>Create or update a query ruleset.</p>
+          <p>If the ruleset already exists, this request replaces the whole ruleset and deletes any rules that are not in the request body.
+          To add or update one rule without changing the others, use the create or update query rule API.</p>
           <p>There is a limit of 100 rules per ruleset.
           This limit can be increased by using the <code>xpack.applications.rules.max_rules_per_ruleset</code> cluster setting.</p>
           <p>IMPORTANT: Due to limitations within pinned queries, you can only select documents using <code>ids</code> or <code>docs</code>, but cannot use both in single rule.
