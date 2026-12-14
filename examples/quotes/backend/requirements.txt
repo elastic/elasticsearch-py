@@ -24,9 +24,9 @@ charset-normalizer==3.4.3
     # via requests
 click==8.3.0
     # via uvicorn
-elastic-transport==8.17.1
+elastic-transport==9.6.0
     # via elasticsearch
-elasticsearch[async]==8.19.1
+-e ../../../[async]
     # via quotes (pyproject.toml)
 fastapi==0.117.1
     # via quotes (pyproject.toml)
