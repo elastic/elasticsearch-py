@@ -103,7 +103,7 @@ real = builtins.__import__
 
 def blocked(name, globals=None, locals=None, fromlist=(), level=0):
     if name == "meteorjson":
-        raise ModuleNotFoundError(name)
+        raise ImportError("meteorjson failed to load")
     return real(name, globals, locals, fromlist, level)
 
 builtins.__import__ = blocked
