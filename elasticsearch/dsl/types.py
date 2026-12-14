@@ -26,6 +26,150 @@ from .utils import AttrDict
 PipeSeparatedFlags = str
 
 
+class ApostropheTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class ArabicNormalizationTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class ArabicStemTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class AsciiFoldingTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg preserve_original: If `true`, emit both original tokens and
+        folded tokens. Defaults to `false`.
+    :arg version:
+    """
+
+    type: Any
+    preserve_original: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        preserve_original: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if preserve_original is not DEFAULT:
+            kwargs["preserve_original"] = preserve_original
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class BengaliNormalizationTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class BrazilianStemTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
 class BucketCorrelationFunction(AttrDict[Any]):
     """
     :arg count_correlation: (required) The configuration to calculate a
@@ -112,6 +256,39 @@ class BucketCorrelationFunctionCountCorrelationIndicator(AttrDict[Any]):
             kwargs["expectations"] = expectations
         if fractions is not DEFAULT:
             kwargs["fractions"] = fractions
+        super().__init__(kwargs)
+
+
+class CharGroupTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg tokenize_on_chars: (required)
+    :arg max_token_length:
+    :arg version:
+    """
+
+    type: Any
+    tokenize_on_chars: Union[Sequence[str], DefaultType]
+    max_token_length: Union[int, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        tokenize_on_chars: Union[Sequence[str], DefaultType] = DEFAULT,
+        max_token_length: Union[int, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if tokenize_on_chars is not DEFAULT:
+            kwargs["tokenize_on_chars"] = tokenize_on_chars
+        if max_token_length is not DEFAULT:
+            kwargs["max_token_length"] = max_token_length
+        if version is not DEFAULT:
+            kwargs["version"] = version
         super().__init__(kwargs)
 
 
@@ -210,6 +387,120 @@ class ChunkingSettings(AttrDict[Any]):
         super().__init__(kwargs)
 
 
+class CjkBigramTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg ignored_scripts: Array of character scripts for which to disable
+        bigrams.
+    :arg output_unigrams: If `true`, emit tokens in both bigram and
+        unigram form. If `false`, a CJK character is output in unigram
+        form when it has no adjacent characters. Defaults to `false`.
+    :arg version:
+    """
+
+    type: Any
+    ignored_scripts: Union[
+        Sequence[Literal["han", "hangul", "hiragana", "katakana"]], DefaultType
+    ]
+    output_unigrams: Union[bool, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        ignored_scripts: Union[
+            Sequence[Literal["han", "hangul", "hiragana", "katakana"]], DefaultType
+        ] = DEFAULT,
+        output_unigrams: Union[bool, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if ignored_scripts is not DEFAULT:
+            kwargs["ignored_scripts"] = ignored_scripts
+        if output_unigrams is not DEFAULT:
+            kwargs["output_unigrams"] = output_unigrams
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class CjkWidthTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class ClassicTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class ClassicTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg max_token_length:
+    :arg version:
+    """
+
+    type: Any
+    max_token_length: Union[int, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        max_token_length: Union[int, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if max_token_length is not DEFAULT:
+            kwargs["max_token_length"] = max_token_length
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
 class ClassificationInferenceOptions(AttrDict[Any]):
     """
     :arg num_top_classes: Specifies the number of top class predictions to
@@ -253,6 +544,60 @@ class ClassificationInferenceOptions(AttrDict[Any]):
             kwargs["results_field"] = results_field
         if top_classes_results_field is not DEFAULT:
             kwargs["top_classes_results_field"] = top_classes_results_field
+        super().__init__(kwargs)
+
+
+class CommonGramsTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg common_words: A list of tokens. The filter generates bigrams for
+        these tokens. Also accepts a single token, or a predefined stop
+        words list like `_english_`. Either this or the
+        `common_words_path` parameter is required.
+    :arg common_words_path: Path to a file containing a list of tokens.
+        The filter generates bigrams for these tokens. This path must be
+        absolute or relative to the `config` location. The file must be
+        UTF-8 encoded. Each token in the file must be separated by a line
+        break. Either this or the `common_words` parameter is required.
+    :arg ignore_case: If `true`, matches for common words matching are
+        case-insensitive. Defaults to `false`.
+    :arg query_mode: If `true`, the filter excludes the following tokens
+        from the output: - Unigrams for common words - Unigrams for terms
+        followed by common words Defaults to `false`. We recommend
+        enabling this parameter for search analyzers.
+    :arg version:
+    """
+
+    type: Any
+    common_words: Union[str, Sequence[str], DefaultType]
+    common_words_path: Union[str, DefaultType]
+    ignore_case: Union[bool, DefaultType]
+    query_mode: Union[bool, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        common_words: Union[str, Sequence[str], DefaultType] = DEFAULT,
+        common_words_path: Union[str, DefaultType] = DEFAULT,
+        ignore_case: Union[bool, DefaultType] = DEFAULT,
+        query_mode: Union[bool, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if common_words is not DEFAULT:
+            kwargs["common_words"] = common_words
+        if common_words_path is not DEFAULT:
+            kwargs["common_words_path"] = common_words_path
+        if ignore_case is not DEFAULT:
+            kwargs["ignore_case"] = ignore_case
+        if query_mode is not DEFAULT:
+            kwargs["query_mode"] = query_mode
+        if version is not DEFAULT:
+            kwargs["version"] = version
         super().__init__(kwargs)
 
 
@@ -313,6 +658,43 @@ class CommonTermsQuery(AttrDict[Any]):
         super().__init__(kwargs)
 
 
+class ConditionTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg filter: (required) Array of token filters. If a token matches the
+        predicate script in the `script` parameter, these filters are
+        applied to the token in the order provided.
+    :arg script: (required) Predicate script used to apply token filters.
+        If a token matches this script, the filters in the `filter`
+        parameter are applied to the token.
+    :arg version:
+    """
+
+    type: Any
+    filter: Union[Sequence[str], DefaultType]
+    script: Union["Script", Dict[str, Any], DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        filter: Union[Sequence[str], DefaultType] = DEFAULT,
+        script: Union["Script", Dict[str, Any], DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if filter is not DEFAULT:
+            kwargs["filter"] = filter
+        if script is not DEFAULT:
+            kwargs["script"] = script
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
 class CoordsGeoBounds(AttrDict[Any]):
     """
     :arg top: (required)
@@ -353,16 +735,274 @@ class CustomCategorizeTextAnalyzer(AttrDict[Any]):
     :arg filter:
     """
 
-    char_filter: Union[Sequence[str], DefaultType]
-    tokenizer: Union[str, DefaultType]
-    filter: Union[Sequence[str], DefaultType]
+    char_filter: Union[
+        Sequence[
+            Union[
+                str,
+                Union[
+                    "HtmlStripCharFilter",
+                    "MappingCharFilter",
+                    "PatternReplaceCharFilter",
+                    "IcuNormalizationCharFilter",
+                    "KuromojiIterationMarkCharFilter",
+                ],
+            ]
+        ],
+        Dict[str, Any],
+        DefaultType,
+    ]
+    tokenizer: Union[
+        str,
+        Union[
+            "CharGroupTokenizer",
+            "ClassicTokenizer",
+            "EdgeNGramTokenizer",
+            "KeywordTokenizer",
+            "LetterTokenizer",
+            "LowercaseTokenizer",
+            "NGramTokenizer",
+            "PathHierarchyTokenizer",
+            "PatternTokenizer",
+            "SimplePatternTokenizer",
+            "SimplePatternSplitTokenizer",
+            "StandardTokenizer",
+            "ThaiTokenizer",
+            "UaxEmailUrlTokenizer",
+            "WhitespaceTokenizer",
+            "IcuTokenizer",
+            "KuromojiTokenizer",
+            "NoriTokenizer",
+            "SmartcnTokenizer",
+            "SmartcnSentenceTokenizer",
+        ],
+        Dict[str, Any],
+        DefaultType,
+    ]
+    filter: Union[
+        Sequence[
+            Union[
+                str,
+                Union[
+                    "ApostropheTokenFilter",
+                    "ArabicStemTokenFilter",
+                    "ArabicNormalizationTokenFilter",
+                    "AsciiFoldingTokenFilter",
+                    "BengaliNormalizationTokenFilter",
+                    "BrazilianStemTokenFilter",
+                    "CjkBigramTokenFilter",
+                    "CjkWidthTokenFilter",
+                    "ClassicTokenFilter",
+                    "CommonGramsTokenFilter",
+                    "ConditionTokenFilter",
+                    "CzechStemTokenFilter",
+                    "DecimalDigitTokenFilter",
+                    "DelimitedPayloadTokenFilter",
+                    "DutchStemTokenFilter",
+                    "EdgeNGramTokenFilter",
+                    "ElisionTokenFilter",
+                    "FingerprintTokenFilter",
+                    "FlattenGraphTokenFilter",
+                    "FrenchStemTokenFilter",
+                    "GermanNormalizationTokenFilter",
+                    "GermanStemTokenFilter",
+                    "HindiNormalizationTokenFilter",
+                    "HunspellTokenFilter",
+                    "HyphenationDecompounderTokenFilter",
+                    "IndicNormalizationTokenFilter",
+                    "KeepTypesTokenFilter",
+                    "KeepWordsTokenFilter",
+                    "KeywordMarkerTokenFilter",
+                    "KeywordRepeatTokenFilter",
+                    "KStemTokenFilter",
+                    "LengthTokenFilter",
+                    "LimitTokenCountTokenFilter",
+                    "LowercaseTokenFilter",
+                    "MinHashTokenFilter",
+                    "MultiplexerTokenFilter",
+                    "NGramTokenFilter",
+                    "NoriPartOfSpeechTokenFilter",
+                    "PatternCaptureTokenFilter",
+                    "PatternReplaceTokenFilter",
+                    "PersianNormalizationTokenFilter",
+                    "PersianStemTokenFilter",
+                    "PorterStemTokenFilter",
+                    "PredicateTokenFilter",
+                    "RemoveDuplicatesTokenFilter",
+                    "ReverseTokenFilter",
+                    "RussianStemTokenFilter",
+                    "ScandinavianFoldingTokenFilter",
+                    "ScandinavianNormalizationTokenFilter",
+                    "SerbianNormalizationTokenFilter",
+                    "ShingleTokenFilter",
+                    "SnowballTokenFilter",
+                    "SoraniNormalizationTokenFilter",
+                    "StemmerOverrideTokenFilter",
+                    "StemmerTokenFilter",
+                    "StopTokenFilter",
+                    "SynonymGraphTokenFilter",
+                    "SynonymTokenFilter",
+                    "TrimTokenFilter",
+                    "TruncateTokenFilter",
+                    "UniqueTokenFilter",
+                    "UppercaseTokenFilter",
+                    "WordDelimiterGraphTokenFilter",
+                    "WordDelimiterTokenFilter",
+                    "JaStopTokenFilter",
+                    "KuromojiStemmerTokenFilter",
+                    "KuromojiReadingFormTokenFilter",
+                    "KuromojiPartOfSpeechTokenFilter",
+                    "IcuCollationTokenFilter",
+                    "IcuFoldingTokenFilter",
+                    "IcuNormalizationTokenFilter",
+                    "IcuTransformTokenFilter",
+                    "PhoneticTokenFilter",
+                    "PolishStemTokenFilter",
+                    "PolishStopTokenFilter",
+                    "DictionaryDecompounderTokenFilter",
+                    "SmartcnStopTokenFilter",
+                    "SmartcnWordTokenFilter",
+                ],
+            ]
+        ],
+        Dict[str, Any],
+        DefaultType,
+    ]
 
     def __init__(
         self,
         *,
-        char_filter: Union[Sequence[str], DefaultType] = DEFAULT,
-        tokenizer: Union[str, DefaultType] = DEFAULT,
-        filter: Union[Sequence[str], DefaultType] = DEFAULT,
+        char_filter: Union[
+            Sequence[
+                Union[
+                    str,
+                    Union[
+                        "HtmlStripCharFilter",
+                        "MappingCharFilter",
+                        "PatternReplaceCharFilter",
+                        "IcuNormalizationCharFilter",
+                        "KuromojiIterationMarkCharFilter",
+                    ],
+                ]
+            ],
+            Dict[str, Any],
+            DefaultType,
+        ] = DEFAULT,
+        tokenizer: Union[
+            str,
+            Union[
+                "CharGroupTokenizer",
+                "ClassicTokenizer",
+                "EdgeNGramTokenizer",
+                "KeywordTokenizer",
+                "LetterTokenizer",
+                "LowercaseTokenizer",
+                "NGramTokenizer",
+                "PathHierarchyTokenizer",
+                "PatternTokenizer",
+                "SimplePatternTokenizer",
+                "SimplePatternSplitTokenizer",
+                "StandardTokenizer",
+                "ThaiTokenizer",
+                "UaxEmailUrlTokenizer",
+                "WhitespaceTokenizer",
+                "IcuTokenizer",
+                "KuromojiTokenizer",
+                "NoriTokenizer",
+                "SmartcnTokenizer",
+                "SmartcnSentenceTokenizer",
+            ],
+            Dict[str, Any],
+            DefaultType,
+        ] = DEFAULT,
+        filter: Union[
+            Sequence[
+                Union[
+                    str,
+                    Union[
+                        "ApostropheTokenFilter",
+                        "ArabicStemTokenFilter",
+                        "ArabicNormalizationTokenFilter",
+                        "AsciiFoldingTokenFilter",
+                        "BengaliNormalizationTokenFilter",
+                        "BrazilianStemTokenFilter",
+                        "CjkBigramTokenFilter",
+                        "CjkWidthTokenFilter",
+                        "ClassicTokenFilter",
+                        "CommonGramsTokenFilter",
+                        "ConditionTokenFilter",
+                        "CzechStemTokenFilter",
+                        "DecimalDigitTokenFilter",
+                        "DelimitedPayloadTokenFilter",
+                        "DutchStemTokenFilter",
+                        "EdgeNGramTokenFilter",
+                        "ElisionTokenFilter",
+                        "FingerprintTokenFilter",
+                        "FlattenGraphTokenFilter",
+                        "FrenchStemTokenFilter",
+                        "GermanNormalizationTokenFilter",
+                        "GermanStemTokenFilter",
+                        "HindiNormalizationTokenFilter",
+                        "HunspellTokenFilter",
+                        "HyphenationDecompounderTokenFilter",
+                        "IndicNormalizationTokenFilter",
+                        "KeepTypesTokenFilter",
+                        "KeepWordsTokenFilter",
+                        "KeywordMarkerTokenFilter",
+                        "KeywordRepeatTokenFilter",
+                        "KStemTokenFilter",
+                        "LengthTokenFilter",
+                        "LimitTokenCountTokenFilter",
+                        "LowercaseTokenFilter",
+                        "MinHashTokenFilter",
+                        "MultiplexerTokenFilter",
+                        "NGramTokenFilter",
+                        "NoriPartOfSpeechTokenFilter",
+                        "PatternCaptureTokenFilter",
+                        "PatternReplaceTokenFilter",
+                        "PersianNormalizationTokenFilter",
+                        "PersianStemTokenFilter",
+                        "PorterStemTokenFilter",
+                        "PredicateTokenFilter",
+                        "RemoveDuplicatesTokenFilter",
+                        "ReverseTokenFilter",
+                        "RussianStemTokenFilter",
+                        "ScandinavianFoldingTokenFilter",
+                        "ScandinavianNormalizationTokenFilter",
+                        "SerbianNormalizationTokenFilter",
+                        "ShingleTokenFilter",
+                        "SnowballTokenFilter",
+                        "SoraniNormalizationTokenFilter",
+                        "StemmerOverrideTokenFilter",
+                        "StemmerTokenFilter",
+                        "StopTokenFilter",
+                        "SynonymGraphTokenFilter",
+                        "SynonymTokenFilter",
+                        "TrimTokenFilter",
+                        "TruncateTokenFilter",
+                        "UniqueTokenFilter",
+                        "UppercaseTokenFilter",
+                        "WordDelimiterGraphTokenFilter",
+                        "WordDelimiterTokenFilter",
+                        "JaStopTokenFilter",
+                        "KuromojiStemmerTokenFilter",
+                        "KuromojiReadingFormTokenFilter",
+                        "KuromojiPartOfSpeechTokenFilter",
+                        "IcuCollationTokenFilter",
+                        "IcuFoldingTokenFilter",
+                        "IcuNormalizationTokenFilter",
+                        "IcuTransformTokenFilter",
+                        "PhoneticTokenFilter",
+                        "PolishStemTokenFilter",
+                        "PolishStopTokenFilter",
+                        "DictionaryDecompounderTokenFilter",
+                        "SmartcnStopTokenFilter",
+                        "SmartcnWordTokenFilter",
+                    ],
+                ]
+            ],
+            Dict[str, Any],
+            DefaultType,
+        ] = DEFAULT,
         **kwargs: Any,
     ):
         if char_filter is not DEFAULT:
@@ -371,6 +1011,86 @@ class CustomCategorizeTextAnalyzer(AttrDict[Any]):
             kwargs["tokenizer"] = tokenizer
         if filter is not DEFAULT:
             kwargs["filter"] = filter
+        super().__init__(kwargs)
+
+
+class CzechStemTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class DecimalDigitTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class DelimitedPayloadTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg delimiter: Character used to separate tokens from payloads.
+        Defaults to `|`.
+    :arg encoding: Data type for the stored payload.
+    :arg version:
+    """
+
+    type: Any
+    delimiter: Union[str, DefaultType]
+    encoding: Union[Literal["int", "float", "identity"], DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        delimiter: Union[str, DefaultType] = DEFAULT,
+        encoding: Union[Literal["int", "float", "identity"], DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if delimiter is not DEFAULT:
+            kwargs["delimiter"] = delimiter
+        if encoding is not DEFAULT:
+            kwargs["encoding"] = encoding
+        if version is not DEFAULT:
+            kwargs["version"] = version
         super().__init__(kwargs)
 
 
@@ -552,6 +1272,70 @@ class DenseVectorIndexOptionsRescoreVector(AttrDict[Any]):
         super().__init__(kwargs)
 
 
+class DictionaryDecompounderTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg max_subword_size: Maximum subword character length. Longer
+        subword tokens are excluded from the output. Defaults to `15`.
+    :arg min_subword_size: Minimum subword character length. Shorter
+        subword tokens are excluded from the output. Defaults to `2`.
+    :arg min_word_size: Minimum word character length. Shorter word tokens
+        are excluded from the output. Defaults to `5`.
+    :arg only_longest_match: If `true`, only include the longest matching
+        subword. Defaults to `false`.
+    :arg word_list: A list of subwords to look for in the token stream. If
+        found, the subword is included in the token output. Either this
+        parameter or `word_list_path` must be specified.
+    :arg word_list_path: Path to a file that contains a list of subwords
+        to find in the token stream. If found, the subword is included in
+        the token output. This path must be absolute or relative to the
+        config location, and the file must be UTF-8 encoded. Each token in
+        the file must be separated by a line break. Either this parameter
+        or `word_list` must be specified.
+    :arg version:
+    """
+
+    type: Any
+    max_subword_size: Union[int, DefaultType]
+    min_subword_size: Union[int, DefaultType]
+    min_word_size: Union[int, DefaultType]
+    only_longest_match: Union[bool, DefaultType]
+    word_list: Union[Sequence[str], DefaultType]
+    word_list_path: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        max_subword_size: Union[int, DefaultType] = DEFAULT,
+        min_subword_size: Union[int, DefaultType] = DEFAULT,
+        min_word_size: Union[int, DefaultType] = DEFAULT,
+        only_longest_match: Union[bool, DefaultType] = DEFAULT,
+        word_list: Union[Sequence[str], DefaultType] = DEFAULT,
+        word_list_path: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if max_subword_size is not DEFAULT:
+            kwargs["max_subword_size"] = max_subword_size
+        if min_subword_size is not DEFAULT:
+            kwargs["min_subword_size"] = min_subword_size
+        if min_word_size is not DEFAULT:
+            kwargs["min_word_size"] = min_word_size
+        if only_longest_match is not DEFAULT:
+            kwargs["only_longest_match"] = only_longest_match
+        if word_list is not DEFAULT:
+            kwargs["word_list"] = word_list
+        if word_list_path is not DEFAULT:
+            kwargs["word_list_path"] = word_list_path
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
 class DocValuesConfig(AttrDict[Any]):
     """
     Configuration object for doc values when sub-parameters are needed.
@@ -582,6 +1366,182 @@ class DocValuesConfig(AttrDict[Any]):
             kwargs["multi_value"] = multi_value
         if nullability is not DEFAULT:
             kwargs["nullability"] = nullability
+        super().__init__(kwargs)
+
+
+class DutchStemTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class EdgeNGramTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg max_gram: Maximum character length of a gram. For custom token
+        filters, defaults to `2`. For the built-in edge_ngram filter,
+        defaults to `1`.
+    :arg min_gram: Minimum character length of a gram. Defaults to `1`.
+    :arg side: Indicates whether to truncate tokens from the `front` or
+        `back`. Defaults to `front`.
+    :arg preserve_original: Emits original token when set to `true`.
+        Defaults to `false`.
+    :arg version:
+    """
+
+    type: Any
+    max_gram: Union[int, DefaultType]
+    min_gram: Union[int, DefaultType]
+    side: Union[Literal["front", "back"], DefaultType]
+    preserve_original: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        max_gram: Union[int, DefaultType] = DEFAULT,
+        min_gram: Union[int, DefaultType] = DEFAULT,
+        side: Union[Literal["front", "back"], DefaultType] = DEFAULT,
+        preserve_original: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if max_gram is not DEFAULT:
+            kwargs["max_gram"] = max_gram
+        if min_gram is not DEFAULT:
+            kwargs["min_gram"] = min_gram
+        if side is not DEFAULT:
+            kwargs["side"] = side
+        if preserve_original is not DEFAULT:
+            kwargs["preserve_original"] = preserve_original
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class EdgeNGramTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg custom_token_chars:
+    :arg max_gram:
+    :arg min_gram:
+    :arg token_chars:
+    :arg version:
+    """
+
+    type: Any
+    custom_token_chars: Union[str, DefaultType]
+    max_gram: Union[int, DefaultType]
+    min_gram: Union[int, DefaultType]
+    token_chars: Union[
+        Sequence[
+            Literal["letter", "digit", "whitespace", "punctuation", "symbol", "custom"]
+        ],
+        DefaultType,
+    ]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        custom_token_chars: Union[str, DefaultType] = DEFAULT,
+        max_gram: Union[int, DefaultType] = DEFAULT,
+        min_gram: Union[int, DefaultType] = DEFAULT,
+        token_chars: Union[
+            Sequence[
+                Literal[
+                    "letter", "digit", "whitespace", "punctuation", "symbol", "custom"
+                ]
+            ],
+            DefaultType,
+        ] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if custom_token_chars is not DEFAULT:
+            kwargs["custom_token_chars"] = custom_token_chars
+        if max_gram is not DEFAULT:
+            kwargs["max_gram"] = max_gram
+        if min_gram is not DEFAULT:
+            kwargs["min_gram"] = min_gram
+        if token_chars is not DEFAULT:
+            kwargs["token_chars"] = token_chars
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class ElisionTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg articles: List of elisions to remove. To be removed, the elision
+        must be at the beginning of a token and be immediately followed by
+        an apostrophe. Both the elision and apostrophe are removed. Also
+        accepts a single elision. For custom `elision` filters, either
+        this parameter or `articles_path` must be specified.
+    :arg articles_path: Path to a file that contains a list of elisions to
+        remove. This path must be absolute or relative to the `config`
+        location, and the file must be UTF-8 encoded. Each elision in the
+        file must be separated by a line break. To be removed, the elision
+        must be at the beginning of a token and be immediately followed by
+        an apostrophe. Both the elision and apostrophe are removed. For
+        custom `elision` filters, either this parameter or `articles` must
+        be specified.
+    :arg articles_case: If `true`, elision matching is case insensitive.
+        If `false`, elision matching is case sensitive. Defaults to
+        `false`.
+    :arg version:
+    """
+
+    type: Any
+    articles: Union[str, Sequence[str], DefaultType]
+    articles_path: Union[str, DefaultType]
+    articles_case: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        articles: Union[str, Sequence[str], DefaultType] = DEFAULT,
+        articles_path: Union[str, DefaultType] = DEFAULT,
+        articles_case: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if articles is not DEFAULT:
+            kwargs["articles"] = articles
+        if articles_path is not DEFAULT:
+            kwargs["articles_path"] = articles_path
+        if articles_case is not DEFAULT:
+            kwargs["articles_case"] = articles_case
+        if version is not DEFAULT:
+            kwargs["version"] = version
         super().__init__(kwargs)
 
 
@@ -946,6 +1906,88 @@ class FielddataFrequencyFilter(AttrDict[Any]):
         super().__init__(kwargs)
 
 
+class FingerprintTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg max_output_size: Maximum character length, including whitespace,
+        of the output token. Defaults to `255`. Concatenated tokens longer
+        than this will result in no token output.
+    :arg separator: Character to use to concatenate the token stream
+        input. Defaults to a space.
+    :arg version:
+    """
+
+    type: Any
+    max_output_size: Union[int, DefaultType]
+    separator: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        max_output_size: Union[int, DefaultType] = DEFAULT,
+        separator: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if max_output_size is not DEFAULT:
+            kwargs["max_output_size"] = max_output_size
+        if separator is not DEFAULT:
+            kwargs["separator"] = separator
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class FlattenGraphTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class FrenchStemTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
 class FrequentItemSetsField(AttrDict[Any]):
     """
     :arg field: (required)
@@ -1261,6 +2303,52 @@ class GeoShapeFieldQuery(AttrDict[Any]):
             kwargs["indexed_shape"] = indexed_shape
         if relation is not DEFAULT:
             kwargs["relation"] = relation
+        super().__init__(kwargs)
+
+
+class GermanNormalizationTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class GermanStemTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
         super().__init__(kwargs)
 
 
@@ -1671,6 +2759,29 @@ class HighlightField(AttrDict[Any]):
         super().__init__(kwargs)
 
 
+class HindiNormalizationTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
 class HoltLinearModelSettings(AttrDict[Any]):
     """
     :arg alpha:
@@ -1734,6 +2845,436 @@ class HoltWintersModelSettings(AttrDict[Any]):
             kwargs["period"] = period
         if type is not DEFAULT:
             kwargs["type"] = type
+        super().__init__(kwargs)
+
+
+class HtmlStripCharFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg escaped_tags:
+    :arg version:
+    """
+
+    type: Any
+    escaped_tags: Union[Sequence[str], DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        escaped_tags: Union[Sequence[str], DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if escaped_tags is not DEFAULT:
+            kwargs["escaped_tags"] = escaped_tags
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class HunspellTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg locale: (required) Locale directory used to specify the `.aff`
+        and `.dic` files for a Hunspell dictionary.
+    :arg dedup: If `true`, duplicate tokens are removed from the filter’s
+        output. Defaults to `true`.
+    :arg dictionary: One or more `.dic` files (e.g, `en_US.dic`,
+        my_custom.dic) to use for the Hunspell dictionary. By default, the
+        `hunspell` filter uses all `.dic` files in the
+        `<$ES_PATH_CONF>/hunspell/<locale>` directory specified using the
+        `lang`, `language`, or `locale` parameter.
+    :arg longest_only: If `true`, only the longest stemmed version of each
+        token is included in the output. If `false`, all stemmed versions
+        of the token are included. Defaults to `false`.
+    :arg version:
+    """
+
+    type: Any
+    locale: Union[str, DefaultType]
+    dedup: Union[bool, DefaultType]
+    dictionary: Union[str, DefaultType]
+    longest_only: Union[bool, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        locale: Union[str, DefaultType] = DEFAULT,
+        dedup: Union[bool, DefaultType] = DEFAULT,
+        dictionary: Union[str, DefaultType] = DEFAULT,
+        longest_only: Union[bool, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if locale is not DEFAULT:
+            kwargs["locale"] = locale
+        if dedup is not DEFAULT:
+            kwargs["dedup"] = dedup
+        if dictionary is not DEFAULT:
+            kwargs["dictionary"] = dictionary
+        if longest_only is not DEFAULT:
+            kwargs["longest_only"] = longest_only
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class HyphenationDecompounderTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg hyphenation_patterns_path: (required) Path to an Apache FOP
+        (Formatting Objects Processor) XML hyphenation pattern file. This
+        path must be absolute or relative to the `config` location. Only
+        FOP v1.2 compatible files are supported.
+    :arg no_sub_matches: If `true`, do not match sub tokens in tokens that
+        are in the word list. Defaults to `false`.
+    :arg no_overlapping_matches: If `true`, do not allow overlapping
+        tokens. Defaults to `false`.
+    :arg max_subword_size: Maximum subword character length. Longer
+        subword tokens are excluded from the output. Defaults to `15`.
+    :arg min_subword_size: Minimum subword character length. Shorter
+        subword tokens are excluded from the output. Defaults to `2`.
+    :arg min_word_size: Minimum word character length. Shorter word tokens
+        are excluded from the output. Defaults to `5`.
+    :arg only_longest_match: If `true`, only include the longest matching
+        subword. Defaults to `false`.
+    :arg word_list: A list of subwords to look for in the token stream. If
+        found, the subword is included in the token output. Either this
+        parameter or `word_list_path` must be specified.
+    :arg word_list_path: Path to a file that contains a list of subwords
+        to find in the token stream. If found, the subword is included in
+        the token output. This path must be absolute or relative to the
+        config location, and the file must be UTF-8 encoded. Each token in
+        the file must be separated by a line break. Either this parameter
+        or `word_list` must be specified.
+    :arg version:
+    """
+
+    type: Any
+    hyphenation_patterns_path: Union[str, DefaultType]
+    no_sub_matches: Union[bool, DefaultType]
+    no_overlapping_matches: Union[bool, DefaultType]
+    max_subword_size: Union[int, DefaultType]
+    min_subword_size: Union[int, DefaultType]
+    min_word_size: Union[int, DefaultType]
+    only_longest_match: Union[bool, DefaultType]
+    word_list: Union[Sequence[str], DefaultType]
+    word_list_path: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        hyphenation_patterns_path: Union[str, DefaultType] = DEFAULT,
+        no_sub_matches: Union[bool, DefaultType] = DEFAULT,
+        no_overlapping_matches: Union[bool, DefaultType] = DEFAULT,
+        max_subword_size: Union[int, DefaultType] = DEFAULT,
+        min_subword_size: Union[int, DefaultType] = DEFAULT,
+        min_word_size: Union[int, DefaultType] = DEFAULT,
+        only_longest_match: Union[bool, DefaultType] = DEFAULT,
+        word_list: Union[Sequence[str], DefaultType] = DEFAULT,
+        word_list_path: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if hyphenation_patterns_path is not DEFAULT:
+            kwargs["hyphenation_patterns_path"] = hyphenation_patterns_path
+        if no_sub_matches is not DEFAULT:
+            kwargs["no_sub_matches"] = no_sub_matches
+        if no_overlapping_matches is not DEFAULT:
+            kwargs["no_overlapping_matches"] = no_overlapping_matches
+        if max_subword_size is not DEFAULT:
+            kwargs["max_subword_size"] = max_subword_size
+        if min_subword_size is not DEFAULT:
+            kwargs["min_subword_size"] = min_subword_size
+        if min_word_size is not DEFAULT:
+            kwargs["min_word_size"] = min_word_size
+        if only_longest_match is not DEFAULT:
+            kwargs["only_longest_match"] = only_longest_match
+        if word_list is not DEFAULT:
+            kwargs["word_list"] = word_list
+        if word_list_path is not DEFAULT:
+            kwargs["word_list_path"] = word_list_path
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class IcuCollationTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg alternate:
+    :arg caseFirst:
+    :arg caseLevel:
+    :arg country:
+    :arg decomposition:
+    :arg hiraganaQuaternaryMode:
+    :arg language:
+    :arg numeric:
+    :arg rules:
+    :arg strength:
+    :arg variableTop:
+    :arg variant:
+    :arg version:
+    """
+
+    type: Any
+    alternate: Union[Literal["shifted", "non-ignorable"], DefaultType]
+    caseFirst: Union[Literal["lower", "upper"], DefaultType]
+    caseLevel: Union[bool, DefaultType]
+    country: Union[str, DefaultType]
+    decomposition: Union[Literal["no", "identical"], DefaultType]
+    hiraganaQuaternaryMode: Union[bool, DefaultType]
+    language: Union[str, DefaultType]
+    numeric: Union[bool, DefaultType]
+    rules: Union[str, DefaultType]
+    strength: Union[
+        Literal["primary", "secondary", "tertiary", "quaternary", "identical"],
+        DefaultType,
+    ]
+    variableTop: Union[str, DefaultType]
+    variant: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        alternate: Union[Literal["shifted", "non-ignorable"], DefaultType] = DEFAULT,
+        caseFirst: Union[Literal["lower", "upper"], DefaultType] = DEFAULT,
+        caseLevel: Union[bool, DefaultType] = DEFAULT,
+        country: Union[str, DefaultType] = DEFAULT,
+        decomposition: Union[Literal["no", "identical"], DefaultType] = DEFAULT,
+        hiraganaQuaternaryMode: Union[bool, DefaultType] = DEFAULT,
+        language: Union[str, DefaultType] = DEFAULT,
+        numeric: Union[bool, DefaultType] = DEFAULT,
+        rules: Union[str, DefaultType] = DEFAULT,
+        strength: Union[
+            Literal["primary", "secondary", "tertiary", "quaternary", "identical"],
+            DefaultType,
+        ] = DEFAULT,
+        variableTop: Union[str, DefaultType] = DEFAULT,
+        variant: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if alternate is not DEFAULT:
+            kwargs["alternate"] = alternate
+        if caseFirst is not DEFAULT:
+            kwargs["caseFirst"] = caseFirst
+        if caseLevel is not DEFAULT:
+            kwargs["caseLevel"] = caseLevel
+        if country is not DEFAULT:
+            kwargs["country"] = country
+        if decomposition is not DEFAULT:
+            kwargs["decomposition"] = decomposition
+        if hiraganaQuaternaryMode is not DEFAULT:
+            kwargs["hiraganaQuaternaryMode"] = hiraganaQuaternaryMode
+        if language is not DEFAULT:
+            kwargs["language"] = language
+        if numeric is not DEFAULT:
+            kwargs["numeric"] = numeric
+        if rules is not DEFAULT:
+            kwargs["rules"] = rules
+        if strength is not DEFAULT:
+            kwargs["strength"] = strength
+        if variableTop is not DEFAULT:
+            kwargs["variableTop"] = variableTop
+        if variant is not DEFAULT:
+            kwargs["variant"] = variant
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class IcuFoldingTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg unicode_set_filter: (required)
+    :arg version:
+    """
+
+    type: Any
+    unicode_set_filter: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        unicode_set_filter: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if unicode_set_filter is not DEFAULT:
+            kwargs["unicode_set_filter"] = unicode_set_filter
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class IcuNormalizationCharFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg mode:
+    :arg name:
+    :arg unicode_set_filter:
+    :arg version:
+    """
+
+    type: Any
+    mode: Union[Literal["decompose", "compose"], DefaultType]
+    name: Union[Literal["nfc", "nfkc", "nfkc_cf"], DefaultType]
+    unicode_set_filter: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        mode: Union[Literal["decompose", "compose"], DefaultType] = DEFAULT,
+        name: Union[Literal["nfc", "nfkc", "nfkc_cf"], DefaultType] = DEFAULT,
+        unicode_set_filter: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if mode is not DEFAULT:
+            kwargs["mode"] = mode
+        if name is not DEFAULT:
+            kwargs["name"] = name
+        if unicode_set_filter is not DEFAULT:
+            kwargs["unicode_set_filter"] = unicode_set_filter
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class IcuNormalizationTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg name: (required)
+    :arg version:
+    """
+
+    type: Any
+    name: Union[Literal["nfc", "nfkc", "nfkc_cf"], DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        name: Union[Literal["nfc", "nfkc", "nfkc_cf"], DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if name is not DEFAULT:
+            kwargs["name"] = name
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class IcuTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg rule_files: (required)
+    :arg version:
+    """
+
+    type: Any
+    rule_files: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        rule_files: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if rule_files is not DEFAULT:
+            kwargs["rule_files"] = rule_files
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class IcuTransformTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg id: (required)
+    :arg dir:
+    :arg version:
+    """
+
+    type: Any
+    id: Union[str, DefaultType]
+    dir: Union[Literal["forward", "reverse"], DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        id: Union[str, DefaultType] = DEFAULT,
+        dir: Union[Literal["forward", "reverse"], DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if id is not DEFAULT:
+            kwargs["id"] = id
+        if dir is not DEFAULT:
+            kwargs["dir"] = dir
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class IndicNormalizationTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
         super().__init__(kwargs)
 
 
@@ -2466,6 +4007,509 @@ class IpRangeAggregationRange(AttrDict[Any]):
         super().__init__(kwargs)
 
 
+class JaStopTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg stopwords:
+    :arg version:
+    """
+
+    type: Any
+    stopwords: Union[
+        Literal[
+            "_arabic_",
+            "_armenian_",
+            "_basque_",
+            "_bengali_",
+            "_brazilian_",
+            "_bulgarian_",
+            "_catalan_",
+            "_czech_",
+            "_danish_",
+            "_dutch_",
+            "_english_",
+            "_estonian_",
+            "_finnish_",
+            "_french_",
+            "_galician_",
+            "_german_",
+            "_greek_",
+            "_hindi_",
+            "_hungarian_",
+            "_indonesian_",
+            "_irish_",
+            "_italian_",
+            "_latvian_",
+            "_lithuanian_",
+            "_norwegian_",
+            "_persian_",
+            "_portuguese_",
+            "_romanian_",
+            "_russian_",
+            "_serbian_",
+            "_sorani_",
+            "_spanish_",
+            "_swedish_",
+            "_thai_",
+            "_turkish_",
+            "_none_",
+        ],
+        Sequence[str],
+        DefaultType,
+    ]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        stopwords: Union[
+            Literal[
+                "_arabic_",
+                "_armenian_",
+                "_basque_",
+                "_bengali_",
+                "_brazilian_",
+                "_bulgarian_",
+                "_catalan_",
+                "_czech_",
+                "_danish_",
+                "_dutch_",
+                "_english_",
+                "_estonian_",
+                "_finnish_",
+                "_french_",
+                "_galician_",
+                "_german_",
+                "_greek_",
+                "_hindi_",
+                "_hungarian_",
+                "_indonesian_",
+                "_irish_",
+                "_italian_",
+                "_latvian_",
+                "_lithuanian_",
+                "_norwegian_",
+                "_persian_",
+                "_portuguese_",
+                "_romanian_",
+                "_russian_",
+                "_serbian_",
+                "_sorani_",
+                "_spanish_",
+                "_swedish_",
+                "_thai_",
+                "_turkish_",
+                "_none_",
+            ],
+            Sequence[str],
+            DefaultType,
+        ] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if stopwords is not DEFAULT:
+            kwargs["stopwords"] = stopwords
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class KStemTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class KeepTypesTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg types: (required) List of token types to keep or remove.
+    :arg mode: Indicates whether to keep or remove the specified token
+        types.
+    :arg version:
+    """
+
+    type: Any
+    types: Union[Sequence[str], DefaultType]
+    mode: Union[Literal["include", "exclude"], DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        types: Union[Sequence[str], DefaultType] = DEFAULT,
+        mode: Union[Literal["include", "exclude"], DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if types is not DEFAULT:
+            kwargs["types"] = types
+        if mode is not DEFAULT:
+            kwargs["mode"] = mode
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class KeepWordsTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg keep_words: List of words to keep. Only tokens that match words
+        in this list are included in the output. Either this parameter or
+        `keep_words_path` must be specified.
+    :arg keep_words_case: If `true`, lowercase all keep words. Defaults to
+        `false`.
+    :arg keep_words_path: Path to a file that contains a list of words to
+        keep. Only tokens that match words in this list are included in
+        the output. This path must be absolute or relative to the `config`
+        location, and the file must be UTF-8 encoded. Each word in the
+        file must be separated by a line break. Either this parameter or
+        `keep_words` must be specified.
+    :arg version:
+    """
+
+    type: Any
+    keep_words: Union[Sequence[str], DefaultType]
+    keep_words_case: Union[bool, DefaultType]
+    keep_words_path: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        keep_words: Union[Sequence[str], DefaultType] = DEFAULT,
+        keep_words_case: Union[bool, DefaultType] = DEFAULT,
+        keep_words_path: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if keep_words is not DEFAULT:
+            kwargs["keep_words"] = keep_words
+        if keep_words_case is not DEFAULT:
+            kwargs["keep_words_case"] = keep_words_case
+        if keep_words_path is not DEFAULT:
+            kwargs["keep_words_path"] = keep_words_path
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class KeywordMarkerTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg ignore_case: If `true`, matching for the `keywords` and
+        `keywords_path` parameters ignores letter case. Defaults to
+        `false`.
+    :arg keywords: Array of keywords. Tokens that match these keywords are
+        not stemmed. This parameter, `keywords_path`, or
+        `keywords_pattern` must be specified. You cannot specify this
+        parameter and `keywords_pattern`.
+    :arg keywords_path: Path to a file that contains a list of keywords.
+        Tokens that match these keywords are not stemmed. This path must
+        be absolute or relative to the `config` location, and the file
+        must be UTF-8 encoded. Each word in the file must be separated by
+        a line break. This parameter, `keywords`, or `keywords_pattern`
+        must be specified. You cannot specify this parameter and
+        `keywords_pattern`.
+    :arg keywords_pattern: Java regular expression used to match tokens.
+        Tokens that match this expression are marked as keywords and not
+        stemmed. This parameter, `keywords`, or `keywords_path` must be
+        specified. You cannot specify this parameter and `keywords` or
+        `keywords_pattern`.
+    :arg version:
+    """
+
+    type: Any
+    ignore_case: Union[bool, DefaultType]
+    keywords: Union[str, Sequence[str], DefaultType]
+    keywords_path: Union[str, DefaultType]
+    keywords_pattern: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        ignore_case: Union[bool, DefaultType] = DEFAULT,
+        keywords: Union[str, Sequence[str], DefaultType] = DEFAULT,
+        keywords_path: Union[str, DefaultType] = DEFAULT,
+        keywords_pattern: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if ignore_case is not DEFAULT:
+            kwargs["ignore_case"] = ignore_case
+        if keywords is not DEFAULT:
+            kwargs["keywords"] = keywords
+        if keywords_path is not DEFAULT:
+            kwargs["keywords_path"] = keywords_path
+        if keywords_pattern is not DEFAULT:
+            kwargs["keywords_pattern"] = keywords_pattern
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class KeywordRepeatTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class KeywordTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg buffer_size:  Defaults to `256` if omitted.
+    :arg version:
+    """
+
+    type: Any
+    buffer_size: Union[int, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        buffer_size: Union[int, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if buffer_size is not DEFAULT:
+            kwargs["buffer_size"] = buffer_size
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class KuromojiIterationMarkCharFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg normalize_kana: (required)
+    :arg normalize_kanji: (required)
+    :arg version:
+    """
+
+    type: Any
+    normalize_kana: Union[bool, DefaultType]
+    normalize_kanji: Union[bool, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        normalize_kana: Union[bool, DefaultType] = DEFAULT,
+        normalize_kanji: Union[bool, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if normalize_kana is not DEFAULT:
+            kwargs["normalize_kana"] = normalize_kana
+        if normalize_kanji is not DEFAULT:
+            kwargs["normalize_kanji"] = normalize_kanji
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class KuromojiPartOfSpeechTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg stoptags: (required)
+    :arg version:
+    """
+
+    type: Any
+    stoptags: Union[Sequence[str], DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        stoptags: Union[Sequence[str], DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if stoptags is not DEFAULT:
+            kwargs["stoptags"] = stoptags
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class KuromojiReadingFormTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg use_romaji: (required)
+    :arg version:
+    """
+
+    type: Any
+    use_romaji: Union[bool, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        use_romaji: Union[bool, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if use_romaji is not DEFAULT:
+            kwargs["use_romaji"] = use_romaji
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class KuromojiStemmerTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg minimum_length: (required)
+    :arg version:
+    """
+
+    type: Any
+    minimum_length: Union[int, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        minimum_length: Union[int, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if minimum_length is not DEFAULT:
+            kwargs["minimum_length"] = minimum_length
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class KuromojiTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg mode: (required)
+    :arg discard_punctuation:
+    :arg nbest_cost:
+    :arg nbest_examples:
+    :arg user_dictionary:
+    :arg user_dictionary_rules:
+    :arg discard_compound_token:
+    :arg lenient: If `true`, duplicate entries in the user dictionary are
+        removed. If `false`, duplicates cause an error.
+    :arg version:
+    """
+
+    type: Any
+    mode: Union[Literal["normal", "search", "extended"], DefaultType]
+    discard_punctuation: Union[bool, DefaultType]
+    nbest_cost: Union[int, DefaultType]
+    nbest_examples: Union[str, DefaultType]
+    user_dictionary: Union[str, DefaultType]
+    user_dictionary_rules: Union[Sequence[str], DefaultType]
+    discard_compound_token: Union[bool, DefaultType]
+    lenient: Union[bool, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        mode: Union[Literal["normal", "search", "extended"], DefaultType] = DEFAULT,
+        discard_punctuation: Union[bool, DefaultType] = DEFAULT,
+        nbest_cost: Union[int, DefaultType] = DEFAULT,
+        nbest_examples: Union[str, DefaultType] = DEFAULT,
+        user_dictionary: Union[str, DefaultType] = DEFAULT,
+        user_dictionary_rules: Union[Sequence[str], DefaultType] = DEFAULT,
+        discard_compound_token: Union[bool, DefaultType] = DEFAULT,
+        lenient: Union[bool, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if mode is not DEFAULT:
+            kwargs["mode"] = mode
+        if discard_punctuation is not DEFAULT:
+            kwargs["discard_punctuation"] = discard_punctuation
+        if nbest_cost is not DEFAULT:
+            kwargs["nbest_cost"] = nbest_cost
+        if nbest_examples is not DEFAULT:
+            kwargs["nbest_examples"] = nbest_examples
+        if user_dictionary is not DEFAULT:
+            kwargs["user_dictionary"] = user_dictionary
+        if user_dictionary_rules is not DEFAULT:
+            kwargs["user_dictionary_rules"] = user_dictionary_rules
+        if discard_compound_token is not DEFAULT:
+            kwargs["discard_compound_token"] = discard_compound_token
+        if lenient is not DEFAULT:
+            kwargs["lenient"] = lenient
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
 class LatLonGeoLocation(AttrDict[Any]):
     """
     :arg lat: (required) Latitude
@@ -2486,6 +4530,65 @@ class LatLonGeoLocation(AttrDict[Any]):
             kwargs["lat"] = lat
         if lon is not DEFAULT:
             kwargs["lon"] = lon
+        super().__init__(kwargs)
+
+
+class LengthTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg max: Maximum character length of a token. Longer tokens are
+        excluded from the output. Defaults to `Integer.MAX_VALUE`, which
+        is `2^31-1` or `2147483647`.
+    :arg min: Minimum character length of a token. Shorter tokens are
+        excluded from the output. Defaults to `0`.
+    :arg version:
+    """
+
+    type: Any
+    max: Union[int, DefaultType]
+    min: Union[int, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        max: Union[int, DefaultType] = DEFAULT,
+        min: Union[int, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if max is not DEFAULT:
+            kwargs["max"] = max
+        if min is not DEFAULT:
+            kwargs["min"] = min
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class LetterTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
         super().__init__(kwargs)
 
 
@@ -2546,6 +4649,43 @@ class LikeDocument(AttrDict[Any]):
         super().__init__(kwargs)
 
 
+class LimitTokenCountTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg consume_all_tokens: If `true`, the limit filter exhausts the
+        token stream, even if the `max_token_count` has already been
+        reached. Defaults to `false`.
+    :arg max_token_count: Maximum number of tokens to keep. Once this
+        limit is reached, any remaining tokens are excluded from the
+        output. Defaults to `1`.
+    :arg version:
+    """
+
+    type: Any
+    consume_all_tokens: Union[bool, DefaultType]
+    max_token_count: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        consume_all_tokens: Union[bool, DefaultType] = DEFAULT,
+        max_token_count: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if consume_all_tokens is not DEFAULT:
+            kwargs["consume_all_tokens"] = consume_all_tokens
+        if max_token_count is not DEFAULT:
+            kwargs["max_token_count"] = max_token_count
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
 class LookupQueryVectorBuilder(AttrDict[Any]):
     """
     :arg id: (required) The ID of the document to fetch the vector from
@@ -2577,6 +4717,90 @@ class LookupQueryVectorBuilder(AttrDict[Any]):
             kwargs["path"] = path
         if routing is not DEFAULT:
             kwargs["routing"] = routing
+        super().__init__(kwargs)
+
+
+class LowercaseTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg language: Language-specific lowercase token filter to use.
+    :arg version:
+    """
+
+    type: Any
+    language: Union[Literal["greek", "irish", "turkish"], DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        language: Union[Literal["greek", "irish", "turkish"], DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if language is not DEFAULT:
+            kwargs["language"] = language
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class LowercaseTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class MappingCharFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg mappings:
+    :arg mappings_path:
+    :arg version:
+    """
+
+    type: Any
+    mappings: Union[Sequence[str], DefaultType]
+    mappings_path: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        mappings: Union[Sequence[str], DefaultType] = DEFAULT,
+        mappings_path: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if mappings is not DEFAULT:
+            kwargs["mappings"] = mappings
+        if mappings_path is not DEFAULT:
+            kwargs["mappings_path"] = mappings_path
+        if version is not DEFAULT:
+            kwargs["version"] = version
         super().__init__(kwargs)
 
 
@@ -2886,6 +5110,57 @@ class MatchQuery(AttrDict[Any]):
         super().__init__(kwargs)
 
 
+class MinHashTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg bucket_count: Number of buckets to which hashes are assigned.
+        Defaults to `512`.
+    :arg hash_count: Number of ways to hash each token in the stream.
+        Defaults to `1`.
+    :arg hash_set_size: Number of hashes to keep from each bucket.
+        Defaults to `1`. Hashes are retained by ascending size, starting
+        with the bucket’s smallest hash first.
+    :arg with_rotation: If `true`, the filter fills empty buckets with the
+        value of the first non-empty bucket to its circular right if the
+        `hash_set_size` is `1`. If the `bucket_count` argument is greater
+        than 1, this parameter defaults to `true`. Otherwise, this
+        parameter defaults to `false`.
+    :arg version:
+    """
+
+    type: Any
+    bucket_count: Union[int, DefaultType]
+    hash_count: Union[int, DefaultType]
+    hash_set_size: Union[int, DefaultType]
+    with_rotation: Union[bool, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        bucket_count: Union[int, DefaultType] = DEFAULT,
+        hash_count: Union[int, DefaultType] = DEFAULT,
+        hash_set_size: Union[int, DefaultType] = DEFAULT,
+        with_rotation: Union[bool, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if bucket_count is not DEFAULT:
+            kwargs["bucket_count"] = bucket_count
+        if hash_count is not DEFAULT:
+            kwargs["hash_count"] = hash_count
+        if hash_set_size is not DEFAULT:
+            kwargs["hash_set_size"] = hash_set_size
+        if with_rotation is not DEFAULT:
+            kwargs["with_rotation"] = with_rotation
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
 class MultiTermLookup(AttrDict[Any]):
     """
     :arg field: A field from which to retrieve terms. It is required if
@@ -2917,6 +5192,41 @@ class MultiTermLookup(AttrDict[Any]):
         super().__init__(kwargs)
 
 
+class MultiplexerTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg filters: (required) A list of token filters to apply to incoming
+        tokens.
+    :arg preserve_original: If `true` (the default) then emit the original
+        token in addition to the filtered tokens.
+    :arg version:
+    """
+
+    type: Any
+    filters: Union[Sequence[str], DefaultType]
+    preserve_original: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        filters: Union[Sequence[str], DefaultType] = DEFAULT,
+        preserve_original: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if filters is not DEFAULT:
+            kwargs["filters"] = filters
+        if preserve_original is not DEFAULT:
+            kwargs["preserve_original"] = preserve_original
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
 class MutualInformationHeuristic(AttrDict[Any]):
     """
     :arg background_is_superset: Set to `false` if you defined a custom
@@ -2941,6 +5251,102 @@ class MutualInformationHeuristic(AttrDict[Any]):
             kwargs["background_is_superset"] = background_is_superset
         if include_negatives is not DEFAULT:
             kwargs["include_negatives"] = include_negatives
+        super().__init__(kwargs)
+
+
+class NGramTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg max_gram: Maximum length of characters in a gram. Defaults to
+        `2`.
+    :arg min_gram: Minimum length of characters in a gram. Defaults to
+        `1`.
+    :arg preserve_original: Emits original token when set to `true`.
+        Defaults to `false`.
+    :arg version:
+    """
+
+    type: Any
+    max_gram: Union[int, DefaultType]
+    min_gram: Union[int, DefaultType]
+    preserve_original: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        max_gram: Union[int, DefaultType] = DEFAULT,
+        min_gram: Union[int, DefaultType] = DEFAULT,
+        preserve_original: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if max_gram is not DEFAULT:
+            kwargs["max_gram"] = max_gram
+        if min_gram is not DEFAULT:
+            kwargs["min_gram"] = min_gram
+        if preserve_original is not DEFAULT:
+            kwargs["preserve_original"] = preserve_original
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class NGramTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg custom_token_chars:
+    :arg max_gram:
+    :arg min_gram:
+    :arg token_chars:
+    :arg version:
+    """
+
+    type: Any
+    custom_token_chars: Union[str, DefaultType]
+    max_gram: Union[int, DefaultType]
+    min_gram: Union[int, DefaultType]
+    token_chars: Union[
+        Sequence[
+            Literal["letter", "digit", "whitespace", "punctuation", "symbol", "custom"]
+        ],
+        DefaultType,
+    ]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        custom_token_chars: Union[str, DefaultType] = DEFAULT,
+        max_gram: Union[int, DefaultType] = DEFAULT,
+        min_gram: Union[int, DefaultType] = DEFAULT,
+        token_chars: Union[
+            Sequence[
+                Literal[
+                    "letter", "digit", "whitespace", "punctuation", "symbol", "custom"
+                ]
+            ],
+            DefaultType,
+        ] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if custom_token_chars is not DEFAULT:
+            kwargs["custom_token_chars"] = custom_token_chars
+        if max_gram is not DEFAULT:
+            kwargs["max_gram"] = max_gram
+        if min_gram is not DEFAULT:
+            kwargs["min_gram"] = min_gram
+        if token_chars is not DEFAULT:
+            kwargs["token_chars"] = token_chars
+        if version is not DEFAULT:
+            kwargs["version"] = version
         super().__init__(kwargs)
 
 
@@ -2974,6 +5380,79 @@ class NestedSortValue(AttrDict[Any]):
             kwargs["max_children"] = max_children
         if nested is not DEFAULT:
             kwargs["nested"] = nested
+        super().__init__(kwargs)
+
+
+class NoriPartOfSpeechTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg stoptags: An array of part-of-speech tags that should be removed.
+    :arg version:
+    """
+
+    type: Any
+    stoptags: Union[Sequence[str], DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        stoptags: Union[Sequence[str], DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if stoptags is not DEFAULT:
+            kwargs["stoptags"] = stoptags
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class NoriTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg decompound_mode:
+    :arg discard_punctuation:
+    :arg user_dictionary:
+    :arg user_dictionary_rules:
+    :arg version:
+    """
+
+    type: Any
+    decompound_mode: Union[Literal["discard", "none", "mixed"], DefaultType]
+    discard_punctuation: Union[bool, DefaultType]
+    user_dictionary: Union[str, DefaultType]
+    user_dictionary_rules: Union[Sequence[str], DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        decompound_mode: Union[
+            Literal["discard", "none", "mixed"], DefaultType
+        ] = DEFAULT,
+        discard_punctuation: Union[bool, DefaultType] = DEFAULT,
+        user_dictionary: Union[str, DefaultType] = DEFAULT,
+        user_dictionary_rules: Union[Sequence[str], DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if decompound_mode is not DEFAULT:
+            kwargs["decompound_mode"] = decompound_mode
+        if discard_punctuation is not DEFAULT:
+            kwargs["discard_punctuation"] = discard_punctuation
+        if user_dictionary is not DEFAULT:
+            kwargs["user_dictionary"] = user_dictionary
+        if user_dictionary_rules is not DEFAULT:
+            kwargs["user_dictionary_rules"] = user_dictionary_rules
+        if version is not DEFAULT:
+            kwargs["version"] = version
         super().__init__(kwargs)
 
 
@@ -3020,8 +5499,412 @@ class PValueHeuristic(AttrDict[Any]):
         super().__init__(kwargs)
 
 
+class PathHierarchyTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg buffer_size:
+    :arg delimiter:
+    :arg replacement:
+    :arg reverse:
+    :arg skip:
+    :arg version:
+    """
+
+    type: Any
+    buffer_size: Any
+    delimiter: Union[str, DefaultType]
+    replacement: Union[str, DefaultType]
+    reverse: Any
+    skip: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        buffer_size: Any = DEFAULT,
+        delimiter: Union[str, DefaultType] = DEFAULT,
+        replacement: Union[str, DefaultType] = DEFAULT,
+        reverse: Any = DEFAULT,
+        skip: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if buffer_size is not DEFAULT:
+            kwargs["buffer_size"] = buffer_size
+        if delimiter is not DEFAULT:
+            kwargs["delimiter"] = delimiter
+        if replacement is not DEFAULT:
+            kwargs["replacement"] = replacement
+        if reverse is not DEFAULT:
+            kwargs["reverse"] = reverse
+        if skip is not DEFAULT:
+            kwargs["skip"] = skip
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class PatternCaptureTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg patterns: (required) A list of regular expressions to match.
+    :arg preserve_original: If set to `true` (the default) it will emit
+        the original token.
+    :arg version:
+    """
+
+    type: Any
+    patterns: Union[Sequence[str], DefaultType]
+    preserve_original: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        patterns: Union[Sequence[str], DefaultType] = DEFAULT,
+        preserve_original: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if patterns is not DEFAULT:
+            kwargs["patterns"] = patterns
+        if preserve_original is not DEFAULT:
+            kwargs["preserve_original"] = preserve_original
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class PatternReplaceCharFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg pattern: (required)
+    :arg flags:
+    :arg replacement:
+    :arg version:
+    """
+
+    type: Any
+    pattern: Union[str, DefaultType]
+    flags: Union[str, DefaultType]
+    replacement: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        pattern: Union[str, DefaultType] = DEFAULT,
+        flags: Union[str, DefaultType] = DEFAULT,
+        replacement: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if pattern is not DEFAULT:
+            kwargs["pattern"] = pattern
+        if flags is not DEFAULT:
+            kwargs["flags"] = flags
+        if replacement is not DEFAULT:
+            kwargs["replacement"] = replacement
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class PatternReplaceTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg pattern: (required) Regular expression, written in Java’s regular
+        expression syntax. The filter replaces token substrings matching
+        this pattern with the substring in the `replacement` parameter.
+    :arg all: If `true`, all substrings matching the pattern parameter’s
+        regular expression are replaced. If `false`, the filter replaces
+        only the first matching substring in each token. Defaults to
+        `true`.
+    :arg flags:
+    :arg replacement: Replacement substring. Defaults to an empty
+        substring (`""`).
+    :arg version:
+    """
+
+    type: Any
+    pattern: Union[str, DefaultType]
+    all: Union[bool, DefaultType]
+    flags: Union[str, DefaultType]
+    replacement: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        pattern: Union[str, DefaultType] = DEFAULT,
+        all: Union[bool, DefaultType] = DEFAULT,
+        flags: Union[str, DefaultType] = DEFAULT,
+        replacement: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if pattern is not DEFAULT:
+            kwargs["pattern"] = pattern
+        if all is not DEFAULT:
+            kwargs["all"] = all
+        if flags is not DEFAULT:
+            kwargs["flags"] = flags
+        if replacement is not DEFAULT:
+            kwargs["replacement"] = replacement
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class PatternTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg flags:
+    :arg group:
+    :arg pattern:
+    :arg version:
+    """
+
+    type: Any
+    flags: Union[str, DefaultType]
+    group: Union[int, DefaultType]
+    pattern: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        flags: Union[str, DefaultType] = DEFAULT,
+        group: Union[int, DefaultType] = DEFAULT,
+        pattern: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if flags is not DEFAULT:
+            kwargs["flags"] = flags
+        if group is not DEFAULT:
+            kwargs["group"] = group
+        if pattern is not DEFAULT:
+            kwargs["pattern"] = pattern
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
 class PercentageScoreHeuristic(AttrDict[Any]):
     pass
+
+
+class PersianNormalizationTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class PersianStemTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class PhoneticTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg encoder: (required)
+    :arg languageset:
+    :arg max_code_len:
+    :arg name_type:
+    :arg replace:
+    :arg rule_type:
+    :arg version:
+    """
+
+    type: Any
+    encoder: Union[
+        Literal[
+            "metaphone",
+            "double_metaphone",
+            "soundex",
+            "refined_soundex",
+            "caverphone1",
+            "caverphone2",
+            "cologne",
+            "nysiis",
+            "koelnerphonetik",
+            "haasephonetik",
+            "beider_morse",
+            "daitch_mokotoff",
+        ],
+        DefaultType,
+    ]
+    languageset: Union[
+        Literal[
+            "any",
+            "common",
+            "cyrillic",
+            "english",
+            "french",
+            "german",
+            "hebrew",
+            "hungarian",
+            "polish",
+            "romanian",
+            "russian",
+            "spanish",
+        ],
+        Sequence[
+            Literal[
+                "any",
+                "common",
+                "cyrillic",
+                "english",
+                "french",
+                "german",
+                "hebrew",
+                "hungarian",
+                "polish",
+                "romanian",
+                "russian",
+                "spanish",
+            ]
+        ],
+        DefaultType,
+    ]
+    max_code_len: Union[int, DefaultType]
+    name_type: Union[Literal["generic", "ashkenazi", "sephardic"], DefaultType]
+    replace: Union[bool, DefaultType]
+    rule_type: Union[Literal["approx", "exact"], DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        encoder: Union[
+            Literal[
+                "metaphone",
+                "double_metaphone",
+                "soundex",
+                "refined_soundex",
+                "caverphone1",
+                "caverphone2",
+                "cologne",
+                "nysiis",
+                "koelnerphonetik",
+                "haasephonetik",
+                "beider_morse",
+                "daitch_mokotoff",
+            ],
+            DefaultType,
+        ] = DEFAULT,
+        languageset: Union[
+            Literal[
+                "any",
+                "common",
+                "cyrillic",
+                "english",
+                "french",
+                "german",
+                "hebrew",
+                "hungarian",
+                "polish",
+                "romanian",
+                "russian",
+                "spanish",
+            ],
+            Sequence[
+                Literal[
+                    "any",
+                    "common",
+                    "cyrillic",
+                    "english",
+                    "french",
+                    "german",
+                    "hebrew",
+                    "hungarian",
+                    "polish",
+                    "romanian",
+                    "russian",
+                    "spanish",
+                ]
+            ],
+            DefaultType,
+        ] = DEFAULT,
+        max_code_len: Union[int, DefaultType] = DEFAULT,
+        name_type: Union[
+            Literal["generic", "ashkenazi", "sephardic"], DefaultType
+        ] = DEFAULT,
+        replace: Union[bool, DefaultType] = DEFAULT,
+        rule_type: Union[Literal["approx", "exact"], DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if encoder is not DEFAULT:
+            kwargs["encoder"] = encoder
+        if languageset is not DEFAULT:
+            kwargs["languageset"] = languageset
+        if max_code_len is not DEFAULT:
+            kwargs["max_code_len"] = max_code_len
+        if name_type is not DEFAULT:
+            kwargs["name_type"] = name_type
+        if replace is not DEFAULT:
+            kwargs["replace"] = replace
+        if rule_type is not DEFAULT:
+            kwargs["rule_type"] = rule_type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
 
 
 class PinnedDoc(AttrDict[Any]):
@@ -3044,6 +5927,221 @@ class PinnedDoc(AttrDict[Any]):
             kwargs["_id"] = _id
         if _index is not DEFAULT:
             kwargs["_index"] = _index
+        super().__init__(kwargs)
+
+
+class PolishStemTokenFilter(AttrDict[Any]):
+    """
+    Stems Polish words with the Stempel stemmer, provided by the
+    `analysis-stempel` plugin. The token filter is not configurable.
+
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class PolishStopTokenFilter(AttrDict[Any]):
+    """
+    Removes Polish stop words, along with any custom stop words, provided
+    by the `analysis-stempel` plugin.
+
+    :arg type: (required)
+    :arg stopwords: The stop words to remove. This filter supports only
+        the `_polish_` predefined list. Use `_none_` for no stop words, or
+        an array of stop words that can include `_polish_` to add the
+        predefined list to custom stop words. Defaults to `_polish_`.
+        Defaults to `_polish_` if omitted.
+    :arg stopwords_path: The path to a file that contains a list of stop
+        words to remove. This path must be absolute or relative to the
+        `config` location, and the file must be UTF-8 encoded. Each stop
+        word in the file must be separated by a line break.
+    :arg ignore_case: If `true`, stop word matching is case insensitive.
+    :arg remove_trailing: If `true`, the last token of a stream is removed
+        if it's a stop word. Defaults to `True` if omitted.
+    :arg version:
+    """
+
+    type: Any
+    stopwords: Union[
+        Literal[
+            "_arabic_",
+            "_armenian_",
+            "_basque_",
+            "_bengali_",
+            "_brazilian_",
+            "_bulgarian_",
+            "_catalan_",
+            "_czech_",
+            "_danish_",
+            "_dutch_",
+            "_english_",
+            "_estonian_",
+            "_finnish_",
+            "_french_",
+            "_galician_",
+            "_german_",
+            "_greek_",
+            "_hindi_",
+            "_hungarian_",
+            "_indonesian_",
+            "_irish_",
+            "_italian_",
+            "_latvian_",
+            "_lithuanian_",
+            "_norwegian_",
+            "_persian_",
+            "_portuguese_",
+            "_romanian_",
+            "_russian_",
+            "_serbian_",
+            "_sorani_",
+            "_spanish_",
+            "_swedish_",
+            "_thai_",
+            "_turkish_",
+            "_none_",
+        ],
+        Sequence[str],
+        DefaultType,
+    ]
+    stopwords_path: Union[str, DefaultType]
+    ignore_case: Union[bool, DefaultType]
+    remove_trailing: Union[bool, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        stopwords: Union[
+            Literal[
+                "_arabic_",
+                "_armenian_",
+                "_basque_",
+                "_bengali_",
+                "_brazilian_",
+                "_bulgarian_",
+                "_catalan_",
+                "_czech_",
+                "_danish_",
+                "_dutch_",
+                "_english_",
+                "_estonian_",
+                "_finnish_",
+                "_french_",
+                "_galician_",
+                "_german_",
+                "_greek_",
+                "_hindi_",
+                "_hungarian_",
+                "_indonesian_",
+                "_irish_",
+                "_italian_",
+                "_latvian_",
+                "_lithuanian_",
+                "_norwegian_",
+                "_persian_",
+                "_portuguese_",
+                "_romanian_",
+                "_russian_",
+                "_serbian_",
+                "_sorani_",
+                "_spanish_",
+                "_swedish_",
+                "_thai_",
+                "_turkish_",
+                "_none_",
+            ],
+            Sequence[str],
+            DefaultType,
+        ] = DEFAULT,
+        stopwords_path: Union[str, DefaultType] = DEFAULT,
+        ignore_case: Union[bool, DefaultType] = DEFAULT,
+        remove_trailing: Union[bool, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if stopwords is not DEFAULT:
+            kwargs["stopwords"] = stopwords
+        if stopwords_path is not DEFAULT:
+            kwargs["stopwords_path"] = stopwords_path
+        if ignore_case is not DEFAULT:
+            kwargs["ignore_case"] = ignore_case
+        if remove_trailing is not DEFAULT:
+            kwargs["remove_trailing"] = remove_trailing
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class PorterStemTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class PredicateTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg script: (required) Script containing a condition used to filter
+        incoming tokens. Only tokens that match this script are included
+        in the output.
+    :arg version:
+    """
+
+    type: Any
+    script: Union["Script", Dict[str, Any], DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        script: Union["Script", Dict[str, Any], DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if script is not DEFAULT:
+            kwargs["script"] = script
+        if version is not DEFAULT:
+            kwargs["version"] = version
         super().__init__(kwargs)
 
 
@@ -3265,6 +6363,29 @@ class RegressionInferenceOptions(AttrDict[Any]):
         super().__init__(kwargs)
 
 
+class RemoveDuplicatesTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
 class RescoreVector(AttrDict[Any]):
     """
     :arg oversample: (required) Applies the specified oversample factor to
@@ -3278,6 +6399,98 @@ class RescoreVector(AttrDict[Any]):
     ):
         if oversample is not DEFAULT:
             kwargs["oversample"] = oversample
+        super().__init__(kwargs)
+
+
+class ReverseTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class RussianStemTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class ScandinavianFoldingTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class ScandinavianNormalizationTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
         super().__init__(kwargs)
 
 
@@ -3450,6 +6663,29 @@ class SemanticTextIndexOptions(AttrDict[Any]):
         super().__init__(kwargs)
 
 
+class SerbianNormalizationTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
 class ShapeFieldQuery(AttrDict[Any]):
     """
     :arg indexed_shape: Queries using a pre-indexed shape.
@@ -3481,6 +6717,454 @@ class ShapeFieldQuery(AttrDict[Any]):
             kwargs["relation"] = relation
         if shape is not DEFAULT:
             kwargs["shape"] = shape
+        super().__init__(kwargs)
+
+
+class ShingleTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg filler_token: String used in shingles as a replacement for empty
+        positions that do not contain a token. This filler token is only
+        used in shingles, not original unigrams. Defaults to an underscore
+        (`_`).
+    :arg max_shingle_size: Maximum number of tokens to concatenate when
+        creating shingles. Defaults to `2`.
+    :arg min_shingle_size: Minimum number of tokens to concatenate when
+        creating shingles. Defaults to `2`.
+    :arg output_unigrams: If `true`, the output includes the original
+        input tokens. If `false`, the output only includes shingles; the
+        original input tokens are removed. Defaults to `true`.
+    :arg output_unigrams_if_no_shingles: If `true`, the output includes
+        the original input tokens only if no shingles are produced; if
+        shingles are produced, the output only includes shingles. Defaults
+        to `false`.
+    :arg token_separator: Separator used to concatenate adjacent tokens to
+        form a shingle. Defaults to a space (`" "`).
+    :arg version:
+    """
+
+    type: Any
+    filler_token: Union[str, DefaultType]
+    max_shingle_size: Any
+    min_shingle_size: Any
+    output_unigrams: Union[bool, DefaultType]
+    output_unigrams_if_no_shingles: Union[bool, DefaultType]
+    token_separator: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        filler_token: Union[str, DefaultType] = DEFAULT,
+        max_shingle_size: Any = DEFAULT,
+        min_shingle_size: Any = DEFAULT,
+        output_unigrams: Union[bool, DefaultType] = DEFAULT,
+        output_unigrams_if_no_shingles: Union[bool, DefaultType] = DEFAULT,
+        token_separator: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if filler_token is not DEFAULT:
+            kwargs["filler_token"] = filler_token
+        if max_shingle_size is not DEFAULT:
+            kwargs["max_shingle_size"] = max_shingle_size
+        if min_shingle_size is not DEFAULT:
+            kwargs["min_shingle_size"] = min_shingle_size
+        if output_unigrams is not DEFAULT:
+            kwargs["output_unigrams"] = output_unigrams
+        if output_unigrams_if_no_shingles is not DEFAULT:
+            kwargs["output_unigrams_if_no_shingles"] = output_unigrams_if_no_shingles
+        if token_separator is not DEFAULT:
+            kwargs["token_separator"] = token_separator
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class SimplePatternSplitTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg pattern:
+    :arg version:
+    """
+
+    type: Any
+    pattern: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        pattern: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if pattern is not DEFAULT:
+            kwargs["pattern"] = pattern
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class SimplePatternTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg pattern:
+    :arg version:
+    """
+
+    type: Any
+    pattern: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        pattern: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if pattern is not DEFAULT:
+            kwargs["pattern"] = pattern
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class SmartcnSentenceTokenizer(AttrDict[Any]):
+    """
+    Legacy alias of the `smartcn_tokenizer` tokenizer, kept for backward
+    compatibility. Use `smartcn_tokenizer` instead.
+
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class SmartcnStopTokenFilter(AttrDict[Any]):
+    """
+    Removes the stop words that the `smartcn` analyzer uses, along with
+    any custom stop words, provided by the `analysis-smartcn` plugin.
+
+    :arg type: (required)
+    :arg stopwords: The stop words to remove. This filter supports only
+        the `_smartcn_` predefined list. Use `_none_` for no stop words,
+        or an array of stop words that can include `_smartcn_` to add the
+        predefined list to custom stop words. Defaults to `_smartcn_`.
+        Defaults to `_smartcn_` if omitted.
+    :arg stopwords_path: The path to a file that contains a list of stop
+        words to remove. This path must be absolute or relative to the
+        `config` location, and the file must be UTF-8 encoded. Each stop
+        word in the file must be separated by a line break.
+    :arg ignore_case: If `true`, stop word matching is case insensitive.
+    :arg remove_trailing: If `true`, the last token of a stream is removed
+        if it's a stop word. Defaults to `True` if omitted.
+    :arg version:
+    """
+
+    type: Any
+    stopwords: Union[
+        Literal[
+            "_arabic_",
+            "_armenian_",
+            "_basque_",
+            "_bengali_",
+            "_brazilian_",
+            "_bulgarian_",
+            "_catalan_",
+            "_czech_",
+            "_danish_",
+            "_dutch_",
+            "_english_",
+            "_estonian_",
+            "_finnish_",
+            "_french_",
+            "_galician_",
+            "_german_",
+            "_greek_",
+            "_hindi_",
+            "_hungarian_",
+            "_indonesian_",
+            "_irish_",
+            "_italian_",
+            "_latvian_",
+            "_lithuanian_",
+            "_norwegian_",
+            "_persian_",
+            "_portuguese_",
+            "_romanian_",
+            "_russian_",
+            "_serbian_",
+            "_sorani_",
+            "_spanish_",
+            "_swedish_",
+            "_thai_",
+            "_turkish_",
+            "_none_",
+        ],
+        Sequence[str],
+        DefaultType,
+    ]
+    stopwords_path: Union[str, DefaultType]
+    ignore_case: Union[bool, DefaultType]
+    remove_trailing: Union[bool, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        stopwords: Union[
+            Literal[
+                "_arabic_",
+                "_armenian_",
+                "_basque_",
+                "_bengali_",
+                "_brazilian_",
+                "_bulgarian_",
+                "_catalan_",
+                "_czech_",
+                "_danish_",
+                "_dutch_",
+                "_english_",
+                "_estonian_",
+                "_finnish_",
+                "_french_",
+                "_galician_",
+                "_german_",
+                "_greek_",
+                "_hindi_",
+                "_hungarian_",
+                "_indonesian_",
+                "_irish_",
+                "_italian_",
+                "_latvian_",
+                "_lithuanian_",
+                "_norwegian_",
+                "_persian_",
+                "_portuguese_",
+                "_romanian_",
+                "_russian_",
+                "_serbian_",
+                "_sorani_",
+                "_spanish_",
+                "_swedish_",
+                "_thai_",
+                "_turkish_",
+                "_none_",
+            ],
+            Sequence[str],
+            DefaultType,
+        ] = DEFAULT,
+        stopwords_path: Union[str, DefaultType] = DEFAULT,
+        ignore_case: Union[bool, DefaultType] = DEFAULT,
+        remove_trailing: Union[bool, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if stopwords is not DEFAULT:
+            kwargs["stopwords"] = stopwords
+        if stopwords_path is not DEFAULT:
+            kwargs["stopwords_path"] = stopwords_path
+        if ignore_case is not DEFAULT:
+            kwargs["ignore_case"] = ignore_case
+        if remove_trailing is not DEFAULT:
+            kwargs["remove_trailing"] = remove_trailing
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class SmartcnTokenizer(AttrDict[Any]):
+    """
+    Splits Simplified Chinese text into sentences and then into words,
+    provided by the `analysis-smartcn` plugin. The tokenizer is not
+    configurable.
+
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class SmartcnWordTokenFilter(AttrDict[Any]):
+    """
+    Legacy no-op token filter that returns tokens unchanged, kept for
+    backward compatibility.
+
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class SnowballTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg language: Controls the language used by the stemmer.
+    :arg version:
+    """
+
+    type: Any
+    language: Union[
+        Literal[
+            "Arabic",
+            "Armenian",
+            "Basque",
+            "Catalan",
+            "Danish",
+            "Dutch",
+            "English",
+            "Estonian",
+            "Finnish",
+            "French",
+            "German",
+            "German2",
+            "Hungarian",
+            "Italian",
+            "Irish",
+            "Kp",
+            "Lithuanian",
+            "Lovins",
+            "Norwegian",
+            "Porter",
+            "Portuguese",
+            "Romanian",
+            "Russian",
+            "Serbian",
+            "Spanish",
+            "Swedish",
+            "Turkish",
+        ],
+        DefaultType,
+    ]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        language: Union[
+            Literal[
+                "Arabic",
+                "Armenian",
+                "Basque",
+                "Catalan",
+                "Danish",
+                "Dutch",
+                "English",
+                "Estonian",
+                "Finnish",
+                "French",
+                "German",
+                "German2",
+                "Hungarian",
+                "Italian",
+                "Irish",
+                "Kp",
+                "Lithuanian",
+                "Lovins",
+                "Norwegian",
+                "Porter",
+                "Portuguese",
+                "Romanian",
+                "Russian",
+                "Serbian",
+                "Spanish",
+                "Swedish",
+                "Turkish",
+            ],
+            DefaultType,
+        ] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if language is not DEFAULT:
+            kwargs["language"] = language
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class SoraniNormalizationTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
         super().__init__(kwargs)
 
 
@@ -4047,6 +7731,228 @@ class SparseVectorIndexOptions(AttrDict[Any]):
         super().__init__(kwargs)
 
 
+class StandardTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg max_token_length:
+    :arg version:
+    """
+
+    type: Any
+    max_token_length: Union[int, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        max_token_length: Union[int, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if max_token_length is not DEFAULT:
+            kwargs["max_token_length"] = max_token_length
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class StemmerOverrideTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg rules: A list of mapping rules to use.
+    :arg rules_path: A path (either relative to `config` location, or
+        absolute) to a list of mappings.
+    :arg version:
+    """
+
+    type: Any
+    rules: Union[Sequence[str], DefaultType]
+    rules_path: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        rules: Union[Sequence[str], DefaultType] = DEFAULT,
+        rules_path: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if rules is not DEFAULT:
+            kwargs["rules"] = rules
+        if rules_path is not DEFAULT:
+            kwargs["rules_path"] = rules_path
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class StemmerTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg language:
+    :arg version:
+    """
+
+    type: Any
+    language: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        language: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if language is not DEFAULT:
+            kwargs["language"] = language
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class StopTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg ignore_case: If `true`, stop word matching is case insensitive.
+        For example, if `true`, a stop word of the matches and removes
+        `The`, `THE`, or `the`. Defaults to `false`.
+    :arg remove_trailing: If `true`, the last token of a stream is removed
+        if it’s a stop word. Defaults to `true`.
+    :arg stopwords: Language value, such as `_arabic_` or `_thai_`.
+        Defaults to `_english_`.
+    :arg stopwords_path: Path to a file that contains a list of stop words
+        to remove. This path must be absolute or relative to the `config`
+        location, and the file must be UTF-8 encoded. Each stop word in
+        the file must be separated by a line break.
+    :arg version:
+    """
+
+    type: Any
+    ignore_case: Union[bool, DefaultType]
+    remove_trailing: Union[bool, DefaultType]
+    stopwords: Union[
+        Literal[
+            "_arabic_",
+            "_armenian_",
+            "_basque_",
+            "_bengali_",
+            "_brazilian_",
+            "_bulgarian_",
+            "_catalan_",
+            "_czech_",
+            "_danish_",
+            "_dutch_",
+            "_english_",
+            "_estonian_",
+            "_finnish_",
+            "_french_",
+            "_galician_",
+            "_german_",
+            "_greek_",
+            "_hindi_",
+            "_hungarian_",
+            "_indonesian_",
+            "_irish_",
+            "_italian_",
+            "_latvian_",
+            "_lithuanian_",
+            "_norwegian_",
+            "_persian_",
+            "_portuguese_",
+            "_romanian_",
+            "_russian_",
+            "_serbian_",
+            "_sorani_",
+            "_spanish_",
+            "_swedish_",
+            "_thai_",
+            "_turkish_",
+            "_none_",
+        ],
+        Sequence[str],
+        DefaultType,
+    ]
+    stopwords_path: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        ignore_case: Union[bool, DefaultType] = DEFAULT,
+        remove_trailing: Union[bool, DefaultType] = DEFAULT,
+        stopwords: Union[
+            Literal[
+                "_arabic_",
+                "_armenian_",
+                "_basque_",
+                "_bengali_",
+                "_brazilian_",
+                "_bulgarian_",
+                "_catalan_",
+                "_czech_",
+                "_danish_",
+                "_dutch_",
+                "_english_",
+                "_estonian_",
+                "_finnish_",
+                "_french_",
+                "_galician_",
+                "_german_",
+                "_greek_",
+                "_hindi_",
+                "_hungarian_",
+                "_indonesian_",
+                "_irish_",
+                "_italian_",
+                "_latvian_",
+                "_lithuanian_",
+                "_norwegian_",
+                "_persian_",
+                "_portuguese_",
+                "_romanian_",
+                "_russian_",
+                "_serbian_",
+                "_sorani_",
+                "_spanish_",
+                "_swedish_",
+                "_thai_",
+                "_turkish_",
+                "_none_",
+            ],
+            Sequence[str],
+            DefaultType,
+        ] = DEFAULT,
+        stopwords_path: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if ignore_case is not DEFAULT:
+            kwargs["ignore_case"] = ignore_case
+        if remove_trailing is not DEFAULT:
+            kwargs["remove_trailing"] = remove_trailing
+        if stopwords is not DEFAULT:
+            kwargs["stopwords"] = stopwords
+        if stopwords_path is not DEFAULT:
+            kwargs["stopwords_path"] = stopwords_path
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
 class SuggestContext(AttrDict[Any]):
     """
     :arg name: (required)
@@ -4077,6 +7983,152 @@ class SuggestContext(AttrDict[Any]):
             kwargs["path"] = str(path)
         if precision is not DEFAULT:
             kwargs["precision"] = precision
+        super().__init__(kwargs)
+
+
+class SynonymGraphTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg expand: Expands definitions for equivalent synonym rules.
+        Defaults to `true`.
+    :arg format: Sets the synonym rules format.
+    :arg lenient: If `true` ignores errors while parsing the synonym
+        rules. It is important to note that only those synonym rules which
+        cannot get parsed are ignored. Defaults to the value of the
+        `updateable` setting.
+    :arg synonyms: Used to define inline synonyms.
+    :arg synonyms_path: Used to provide a synonym file. This path must be
+        absolute or relative to the `config` location.
+    :arg synonyms_set: Provide one or more synonym sets created through
+        the Synonyms Management APIs. Maximum 100 sets per filter.
+    :arg tokenizer: Controls the tokenizers that will be used to tokenize
+        the synonym, this parameter is for backwards compatibility for
+        indices that created before 6.0.
+    :arg updateable: If `true` allows reloading search analyzers to pick
+        up changes to synonym files. Only to be used for search analyzers.
+        Defaults to `false`.
+    :arg version:
+    """
+
+    type: Any
+    expand: Union[bool, DefaultType]
+    format: Union[Literal["solr", "wordnet"], DefaultType]
+    lenient: Union[bool, DefaultType]
+    synonyms: Union[Sequence[str], DefaultType]
+    synonyms_path: Union[str, DefaultType]
+    synonyms_set: Union[str, Sequence[str], DefaultType]
+    tokenizer: Union[str, DefaultType]
+    updateable: Union[bool, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        expand: Union[bool, DefaultType] = DEFAULT,
+        format: Union[Literal["solr", "wordnet"], DefaultType] = DEFAULT,
+        lenient: Union[bool, DefaultType] = DEFAULT,
+        synonyms: Union[Sequence[str], DefaultType] = DEFAULT,
+        synonyms_path: Union[str, DefaultType] = DEFAULT,
+        synonyms_set: Union[str, Sequence[str], DefaultType] = DEFAULT,
+        tokenizer: Union[str, DefaultType] = DEFAULT,
+        updateable: Union[bool, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if expand is not DEFAULT:
+            kwargs["expand"] = expand
+        if format is not DEFAULT:
+            kwargs["format"] = format
+        if lenient is not DEFAULT:
+            kwargs["lenient"] = lenient
+        if synonyms is not DEFAULT:
+            kwargs["synonyms"] = synonyms
+        if synonyms_path is not DEFAULT:
+            kwargs["synonyms_path"] = synonyms_path
+        if synonyms_set is not DEFAULT:
+            kwargs["synonyms_set"] = synonyms_set
+        if tokenizer is not DEFAULT:
+            kwargs["tokenizer"] = tokenizer
+        if updateable is not DEFAULT:
+            kwargs["updateable"] = updateable
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class SynonymTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg expand: Expands definitions for equivalent synonym rules.
+        Defaults to `true`.
+    :arg format: Sets the synonym rules format.
+    :arg lenient: If `true` ignores errors while parsing the synonym
+        rules. It is important to note that only those synonym rules which
+        cannot get parsed are ignored. Defaults to the value of the
+        `updateable` setting.
+    :arg synonyms: Used to define inline synonyms.
+    :arg synonyms_path: Used to provide a synonym file. This path must be
+        absolute or relative to the `config` location.
+    :arg synonyms_set: Provide one or more synonym sets created through
+        the Synonyms Management APIs. Maximum 100 sets per filter.
+    :arg tokenizer: Controls the tokenizers that will be used to tokenize
+        the synonym, this parameter is for backwards compatibility for
+        indices that created before 6.0.
+    :arg updateable: If `true` allows reloading search analyzers to pick
+        up changes to synonym files. Only to be used for search analyzers.
+        Defaults to `false`.
+    :arg version:
+    """
+
+    type: Any
+    expand: Union[bool, DefaultType]
+    format: Union[Literal["solr", "wordnet"], DefaultType]
+    lenient: Union[bool, DefaultType]
+    synonyms: Union[Sequence[str], DefaultType]
+    synonyms_path: Union[str, DefaultType]
+    synonyms_set: Union[str, Sequence[str], DefaultType]
+    tokenizer: Union[str, DefaultType]
+    updateable: Union[bool, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        expand: Union[bool, DefaultType] = DEFAULT,
+        format: Union[Literal["solr", "wordnet"], DefaultType] = DEFAULT,
+        lenient: Union[bool, DefaultType] = DEFAULT,
+        synonyms: Union[Sequence[str], DefaultType] = DEFAULT,
+        synonyms_path: Union[str, DefaultType] = DEFAULT,
+        synonyms_set: Union[str, Sequence[str], DefaultType] = DEFAULT,
+        tokenizer: Union[str, DefaultType] = DEFAULT,
+        updateable: Union[bool, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if expand is not DEFAULT:
+            kwargs["expand"] = expand
+        if format is not DEFAULT:
+            kwargs["format"] = format
+        if lenient is not DEFAULT:
+            kwargs["lenient"] = lenient
+        if synonyms is not DEFAULT:
+            kwargs["synonyms"] = synonyms
+        if synonyms_path is not DEFAULT:
+            kwargs["synonyms_path"] = synonyms_path
+        if synonyms_set is not DEFAULT:
+            kwargs["synonyms_set"] = synonyms_set
+        if tokenizer is not DEFAULT:
+            kwargs["tokenizer"] = tokenizer
+        if updateable is not DEFAULT:
+            kwargs["updateable"] = updateable
+        if version is not DEFAULT:
+            kwargs["version"] = version
         super().__init__(kwargs)
 
 
@@ -4386,6 +8438,29 @@ class TextIndexPrefixes(AttrDict[Any]):
         super().__init__(kwargs)
 
 
+class ThaiTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
 class TokenPruningConfig(AttrDict[Any]):
     """
     :arg tokens_freq_ratio_threshold: Tokens whose frequency is more than
@@ -4547,6 +8622,138 @@ class TopRightBottomLeftGeoBounds(AttrDict[Any]):
         super().__init__(kwargs)
 
 
+class TrimTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class TruncateTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg length: Character limit for each token. Tokens exceeding this
+        limit are truncated. Defaults to `10`.
+    :arg version:
+    """
+
+    type: Any
+    length: Union[int, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        length: Union[int, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if length is not DEFAULT:
+            kwargs["length"] = length
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class UaxEmailUrlTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg max_token_length:
+    :arg version:
+    """
+
+    type: Any
+    max_token_length: Union[int, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        max_token_length: Union[int, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if max_token_length is not DEFAULT:
+            kwargs["max_token_length"] = max_token_length
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class UniqueTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg only_on_same_position: If `true`, only remove duplicate tokens in
+        the same position. Defaults to `false`.
+    :arg version:
+    """
+
+    type: Any
+    only_on_same_position: Union[bool, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        only_on_same_position: Union[bool, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if only_on_same_position is not DEFAULT:
+            kwargs["only_on_same_position"] = only_on_same_position
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class UppercaseTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg version:
+    """
+
+    type: Any
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
 class WeightedAverageValue(AttrDict[Any]):
     """
     :arg field: The field from which to extract the values or weights.
@@ -4616,6 +8823,34 @@ class WeightedTokensQuery(AttrDict[Any]):
         super().__init__(kwargs)
 
 
+class WhitespaceTokenizer(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg max_token_length:
+    :arg version:
+    """
+
+    type: Any
+    max_token_length: Union[int, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        max_token_length: Union[int, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if max_token_length is not DEFAULT:
+            kwargs["max_token_length"] = max_token_length
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
 class WildcardQuery(AttrDict[Any]):
     """
     :arg case_insensitive: Allows case insensitive matching of the pattern
@@ -4678,6 +8913,251 @@ class WktGeoBounds(AttrDict[Any]):
     def __init__(self, *, wkt: Union[str, DefaultType] = DEFAULT, **kwargs: Any):
         if wkt is not DEFAULT:
             kwargs["wkt"] = wkt
+        super().__init__(kwargs)
+
+
+class WordDelimiterGraphTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg adjust_offsets: If `true`, the filter adjusts the offsets of
+        split or catenated tokens to better reflect their actual position
+        in the token stream. Defaults to `true`.
+    :arg ignore_keywords: If `true`, the filter skips tokens with a
+        keyword attribute of true. Defaults to `false`.
+    :arg catenate_all: If `true`, the filter produces catenated tokens for
+        chains of alphanumeric characters separated by non-alphabetic
+        delimiters. Defaults to `false`.
+    :arg catenate_numbers: If `true`, the filter produces catenated tokens
+        for chains of numeric characters separated by non-alphabetic
+        delimiters. Defaults to `false`.
+    :arg catenate_words: If `true`, the filter produces catenated tokens
+        for chains of alphabetical characters separated by non-alphabetic
+        delimiters. Defaults to `false`.
+    :arg generate_number_parts: If `true`, the filter includes tokens
+        consisting of only numeric characters in the output. If `false`,
+        the filter excludes these tokens from the output. Defaults to
+        `true`.
+    :arg generate_word_parts: If `true`, the filter includes tokens
+        consisting of only alphabetical characters in the output. If
+        `false`, the filter excludes these tokens from the output.
+        Defaults to `true`.
+    :arg preserve_original: If `true`, the filter includes the original
+        version of any split tokens in the output. This original version
+        includes non-alphanumeric delimiters. Defaults to `false`.
+    :arg protected_words: Array of tokens the filter won’t split.
+    :arg protected_words_path: Path to a file that contains a list of
+        tokens the filter won’t split. This path must be absolute or
+        relative to the `config` location, and the file must be UTF-8
+        encoded. Each token in the file must be separated by a line break.
+    :arg split_on_case_change: If `true`, the filter splits tokens at
+        letter case transitions. For example: camelCase -> [ camel, Case
+        ]. Defaults to `true`.
+    :arg split_on_numerics: If `true`, the filter splits tokens at letter-
+        number transitions. For example: j2se -> [ j, 2, se ]. Defaults to
+        `true`.
+    :arg stem_english_possessive: If `true`, the filter removes the
+        English possessive (`'s`) from the end of each token. For example:
+        O'Neil's -> [ O, Neil ]. Defaults to `true`.
+    :arg type_table: Array of custom type mappings for characters. This
+        allows you to map non-alphanumeric characters as numeric or
+        alphanumeric to avoid splitting on those characters.
+    :arg type_table_path: Path to a file that contains custom type
+        mappings for characters. This allows you to map non-alphanumeric
+        characters as numeric or alphanumeric to avoid splitting on those
+        characters.
+    :arg version:
+    """
+
+    type: Any
+    adjust_offsets: Union[bool, DefaultType]
+    ignore_keywords: Union[bool, DefaultType]
+    catenate_all: Union[bool, DefaultType]
+    catenate_numbers: Union[bool, DefaultType]
+    catenate_words: Union[bool, DefaultType]
+    generate_number_parts: Union[bool, DefaultType]
+    generate_word_parts: Union[bool, DefaultType]
+    preserve_original: Any
+    protected_words: Union[Sequence[str], DefaultType]
+    protected_words_path: Union[str, DefaultType]
+    split_on_case_change: Union[bool, DefaultType]
+    split_on_numerics: Union[bool, DefaultType]
+    stem_english_possessive: Union[bool, DefaultType]
+    type_table: Union[Sequence[str], DefaultType]
+    type_table_path: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        adjust_offsets: Union[bool, DefaultType] = DEFAULT,
+        ignore_keywords: Union[bool, DefaultType] = DEFAULT,
+        catenate_all: Union[bool, DefaultType] = DEFAULT,
+        catenate_numbers: Union[bool, DefaultType] = DEFAULT,
+        catenate_words: Union[bool, DefaultType] = DEFAULT,
+        generate_number_parts: Union[bool, DefaultType] = DEFAULT,
+        generate_word_parts: Union[bool, DefaultType] = DEFAULT,
+        preserve_original: Any = DEFAULT,
+        protected_words: Union[Sequence[str], DefaultType] = DEFAULT,
+        protected_words_path: Union[str, DefaultType] = DEFAULT,
+        split_on_case_change: Union[bool, DefaultType] = DEFAULT,
+        split_on_numerics: Union[bool, DefaultType] = DEFAULT,
+        stem_english_possessive: Union[bool, DefaultType] = DEFAULT,
+        type_table: Union[Sequence[str], DefaultType] = DEFAULT,
+        type_table_path: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if adjust_offsets is not DEFAULT:
+            kwargs["adjust_offsets"] = adjust_offsets
+        if ignore_keywords is not DEFAULT:
+            kwargs["ignore_keywords"] = ignore_keywords
+        if catenate_all is not DEFAULT:
+            kwargs["catenate_all"] = catenate_all
+        if catenate_numbers is not DEFAULT:
+            kwargs["catenate_numbers"] = catenate_numbers
+        if catenate_words is not DEFAULT:
+            kwargs["catenate_words"] = catenate_words
+        if generate_number_parts is not DEFAULT:
+            kwargs["generate_number_parts"] = generate_number_parts
+        if generate_word_parts is not DEFAULT:
+            kwargs["generate_word_parts"] = generate_word_parts
+        if preserve_original is not DEFAULT:
+            kwargs["preserve_original"] = preserve_original
+        if protected_words is not DEFAULT:
+            kwargs["protected_words"] = protected_words
+        if protected_words_path is not DEFAULT:
+            kwargs["protected_words_path"] = protected_words_path
+        if split_on_case_change is not DEFAULT:
+            kwargs["split_on_case_change"] = split_on_case_change
+        if split_on_numerics is not DEFAULT:
+            kwargs["split_on_numerics"] = split_on_numerics
+        if stem_english_possessive is not DEFAULT:
+            kwargs["stem_english_possessive"] = stem_english_possessive
+        if type_table is not DEFAULT:
+            kwargs["type_table"] = type_table
+        if type_table_path is not DEFAULT:
+            kwargs["type_table_path"] = type_table_path
+        if version is not DEFAULT:
+            kwargs["version"] = version
+        super().__init__(kwargs)
+
+
+class WordDelimiterTokenFilter(AttrDict[Any]):
+    """
+    :arg type: (required)
+    :arg catenate_all: If `true`, the filter produces catenated tokens for
+        chains of alphanumeric characters separated by non-alphabetic
+        delimiters. Defaults to `false`.
+    :arg catenate_numbers: If `true`, the filter produces catenated tokens
+        for chains of numeric characters separated by non-alphabetic
+        delimiters. Defaults to `false`.
+    :arg catenate_words: If `true`, the filter produces catenated tokens
+        for chains of alphabetical characters separated by non-alphabetic
+        delimiters. Defaults to `false`.
+    :arg generate_number_parts: If `true`, the filter includes tokens
+        consisting of only numeric characters in the output. If `false`,
+        the filter excludes these tokens from the output. Defaults to
+        `true`.
+    :arg generate_word_parts: If `true`, the filter includes tokens
+        consisting of only alphabetical characters in the output. If
+        `false`, the filter excludes these tokens from the output.
+        Defaults to `true`.
+    :arg preserve_original: If `true`, the filter includes the original
+        version of any split tokens in the output. This original version
+        includes non-alphanumeric delimiters. Defaults to `false`.
+    :arg protected_words: Array of tokens the filter won’t split.
+    :arg protected_words_path: Path to a file that contains a list of
+        tokens the filter won’t split. This path must be absolute or
+        relative to the `config` location, and the file must be UTF-8
+        encoded. Each token in the file must be separated by a line break.
+    :arg split_on_case_change: If `true`, the filter splits tokens at
+        letter case transitions. For example: camelCase -> [ camel, Case
+        ]. Defaults to `true`.
+    :arg split_on_numerics: If `true`, the filter splits tokens at letter-
+        number transitions. For example: j2se -> [ j, 2, se ]. Defaults to
+        `true`.
+    :arg stem_english_possessive: If `true`, the filter removes the
+        English possessive (`'s`) from the end of each token. For example:
+        O'Neil's -> [ O, Neil ]. Defaults to `true`.
+    :arg type_table: Array of custom type mappings for characters. This
+        allows you to map non-alphanumeric characters as numeric or
+        alphanumeric to avoid splitting on those characters.
+    :arg type_table_path: Path to a file that contains custom type
+        mappings for characters. This allows you to map non-alphanumeric
+        characters as numeric or alphanumeric to avoid splitting on those
+        characters.
+    :arg version:
+    """
+
+    type: Any
+    catenate_all: Union[bool, DefaultType]
+    catenate_numbers: Union[bool, DefaultType]
+    catenate_words: Union[bool, DefaultType]
+    generate_number_parts: Union[bool, DefaultType]
+    generate_word_parts: Union[bool, DefaultType]
+    preserve_original: Any
+    protected_words: Union[Sequence[str], DefaultType]
+    protected_words_path: Union[str, DefaultType]
+    split_on_case_change: Union[bool, DefaultType]
+    split_on_numerics: Union[bool, DefaultType]
+    stem_english_possessive: Union[bool, DefaultType]
+    type_table: Union[Sequence[str], DefaultType]
+    type_table_path: Union[str, DefaultType]
+    version: Union[str, DefaultType]
+
+    def __init__(
+        self,
+        *,
+        type: Any = DEFAULT,
+        catenate_all: Union[bool, DefaultType] = DEFAULT,
+        catenate_numbers: Union[bool, DefaultType] = DEFAULT,
+        catenate_words: Union[bool, DefaultType] = DEFAULT,
+        generate_number_parts: Union[bool, DefaultType] = DEFAULT,
+        generate_word_parts: Union[bool, DefaultType] = DEFAULT,
+        preserve_original: Any = DEFAULT,
+        protected_words: Union[Sequence[str], DefaultType] = DEFAULT,
+        protected_words_path: Union[str, DefaultType] = DEFAULT,
+        split_on_case_change: Union[bool, DefaultType] = DEFAULT,
+        split_on_numerics: Union[bool, DefaultType] = DEFAULT,
+        stem_english_possessive: Union[bool, DefaultType] = DEFAULT,
+        type_table: Union[Sequence[str], DefaultType] = DEFAULT,
+        type_table_path: Union[str, DefaultType] = DEFAULT,
+        version: Union[str, DefaultType] = DEFAULT,
+        **kwargs: Any,
+    ):
+        if type is not DEFAULT:
+            kwargs["type"] = type
+        if catenate_all is not DEFAULT:
+            kwargs["catenate_all"] = catenate_all
+        if catenate_numbers is not DEFAULT:
+            kwargs["catenate_numbers"] = catenate_numbers
+        if catenate_words is not DEFAULT:
+            kwargs["catenate_words"] = catenate_words
+        if generate_number_parts is not DEFAULT:
+            kwargs["generate_number_parts"] = generate_number_parts
+        if generate_word_parts is not DEFAULT:
+            kwargs["generate_word_parts"] = generate_word_parts
+        if preserve_original is not DEFAULT:
+            kwargs["preserve_original"] = preserve_original
+        if protected_words is not DEFAULT:
+            kwargs["protected_words"] = protected_words
+        if protected_words_path is not DEFAULT:
+            kwargs["protected_words_path"] = protected_words_path
+        if split_on_case_change is not DEFAULT:
+            kwargs["split_on_case_change"] = split_on_case_change
+        if split_on_numerics is not DEFAULT:
+            kwargs["split_on_numerics"] = split_on_numerics
+        if stem_english_possessive is not DEFAULT:
+            kwargs["stem_english_possessive"] = stem_english_possessive
+        if type_table is not DEFAULT:
+            kwargs["type_table"] = type_table
+        if type_table_path is not DEFAULT:
+            kwargs["type_table_path"] = type_table_path
+        if version is not DEFAULT:
+            kwargs["version"] = version
         super().__init__(kwargs)
 
 
