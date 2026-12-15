@@ -184,6 +184,22 @@ def test_pyarrow_loads():
     }
 
 
+@pytest.mark.skipif(pa is None, reason="Test requires pyarrow to be available")
+def test_pyarrow_loads_error_truncates_data():
+    serializer = PyArrowSerializer()
+
+    with pytest.raises(SerializationError) as e:
+        serializer.loads(b"short")
+    assert e.value.message == "Unable to deserialize as Arrow stream: b'short'"
+
+    data = b"x" * 100 + b"y" * 1000
+    with pytest.raises(SerializationError) as e:
+        serializer.loads(data)
+    assert e.value.message == (
+        f"Unable to deserialize as Arrow stream: {b'x' * 100!r}... (1100 bytes in total)"
+    )
+
+
 def test_json_raises_serialization_error_on_dump_error(json_serializer):
     with pytest.raises(SerializationError):
         json_serializer.dumps(object())
