@@ -222,10 +222,19 @@ def test_serializes_numpy_nan_to_nan():
         float("-inf"),
         np.float32("nan"),
         np.array([1.0, np.nan], dtype=np.float32),
+        np.array([1.0, np.nan], dtype=object),
         {"a": [float("nan")]},
+        Decimal("NaN"),
+        Decimal("Infinity"),
+        Decimal("-Infinity"),
     ):
         with pytest.raises(SerializationError):
             serializer.dumps({"d": value})
+    assert serializer.dumps({"d": Decimal("1.5")}) == b'{"d":1.5}'
+    assert (
+        serializer.dumps({"d": np.array([1.0, 2.0], dtype=object)})
+        == b'{"d":[1.0,2.0]}'
+    )
     assert serializer.loads(serializer.dumps({"d": None})) == {"d": None}
 
 
