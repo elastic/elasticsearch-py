@@ -118,6 +118,40 @@ async def main():
 You can run this example by saving it to `main.py` and executing `ELASTICSEARCH_URL=http://localhost:9200 uvicorn main:app`.
 
 
+### Creating a client per request: memory growth and how to avoid it [_client_per_request_memory_growth]
+
+Some applications create a new `AsyncElasticsearch` client for every incoming HTTP request and
+close it once the request finishes (as reported in [#2478](https://github.com/elastic/elasticsearch-py/issues/2478)).
+Even when every client is properly closed this pattern makes the process memory usage climb and
+plateau, because each client creates a fresh `aiohttp` session, connector, SSL context and often a
+fresh `ProactorEventLoop`/selector transport whose sockets sit in `TIME_WAIT`. All of these are
+released *eventually*, but only after event-loop shutdown and cyclic garbage collection, which
+means steady-state memory is set by how fast the loop creates them, not by how fast it reclaims
+them.
+
+The recommended pattern is a single long-lived client for the lifetime of the process (or at
+least one per worker), reusing its connection pool:
+
+```python
+# One client reused for all requests
+es = AsyncElasticsearch(ELASTICSEARCH_URL)
+
+async def endpoint(request):
+    return await es.search(index="logs", query={"match_all": {}})
+
+async def shutdown():
+    await es.close()
+```
+
+If you must create short-lived clients (for example with per-request credentials):
+
+- always exit through `async with` or `await client.close()` so the `aiohttp` sessions are closed
+  explicitly — an unclosed session is reported by `aiohttp` as *Unclosed client session* and
+  retains its connector and SSL state;
+- prefer Python 3.13+ where event-loop cycles are collected more eagerly;
+- expect a plateau rather than unbounded growth; if memory still climbs without bound, please
+  share a `memray` trace on [#2478](https://github.com/elastic/elasticsearch-py/issues/2478).
+
 ## Async Helpers [_async_helpers]
 
 Async variants of all helpers are available in `elasticsearch.helpers` and are all prefixed with `async_*`. You’ll notice that these APIs are identical to the ones in the sync [*Client helpers*](/reference/client-helpers.md) documentation.
