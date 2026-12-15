@@ -215,8 +215,18 @@ def test_serializes_numpy_ndarray(json_serializer):
 @requires_numpy_and_pandas
 def test_serializes_numpy_nan_to_nan():
     assert b'{"d":NaN}' == JSONSerializer().dumps({"d": float("NaN")})
-    # NaN is invalid JSON, and meteorjson converts it to null
-    assert b'{"d":null}' == MeteorjsonSerializer().dumps({"d": float("NaN")})
+    serializer = MeteorjsonSerializer()
+    for value in (
+        float("NaN"),
+        float("inf"),
+        float("-inf"),
+        np.float32("nan"),
+        np.array([1.0, np.nan], dtype=np.float32),
+        {"a": [float("nan")]},
+    ):
+        with pytest.raises(SerializationError):
+            serializer.dumps({"d": value})
+    assert serializer.loads(serializer.dumps({"d": None})) == {"d": None}
 
 
 @requires_numpy_and_pandas
