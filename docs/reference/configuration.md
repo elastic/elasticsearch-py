@@ -834,7 +834,7 @@ client = AsyncElasticsearch(
 
 ::::
 
-`MeteorjsonSerializer` is optional. It is faster on large JSON, especially numpy vectors, and stricter than `JsonSerializer`. Install it with the `meteorjson` extra:
+`MeteorjsonSerializer` is optional. It is faster on large JSON, especially numpy vectors. `meteorjson` writes `NaN` and `Infinity` as JSON `null`. This serializer raises `SerializationError` for those values before the request is sent. A JSON `null` stays `null`. `JsonSerializer` still writes the `NaN` token, and Elasticsearch rejects that request. Install it with the `meteorjson` extra:
 
 ```sh
 $ python -m pip install elasticsearch[meteorjson]
