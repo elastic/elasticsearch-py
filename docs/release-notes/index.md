@@ -18,6 +18,16 @@ To check for security updates, go to [Security announcements for the Elastic sta
 % *
 
 % ### Fixes [elasticsearch-python-client-next-fixes]
+## 9.6.2 (2026-12-15)
+
+Breaking changes
+
+* Removed `OrjsonSerializer` and the `orjson` extra. `JsonSerializer` stays the default. Requires `elastic-transport` 9.6.1 ([#3669](https://github.com/elastic/elasticsearch-py/pull/3669)). See the [breaking changes page](breaking-changes.md).
+
+Enhancements
+
+* Added optional `MeteorjsonSerializer` via `elasticsearch[meteorjson]` ([#3669](https://github.com/elastic/elasticsearch-py/pull/3669))
+
 ## 9.6.1 (2026-12-10)
 
 Breaking changes
