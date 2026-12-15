@@ -450,6 +450,9 @@ class IndicesClient(NamespacedClient):
           At that point, Elasticsearch will try to allocate any replicas and may decide to relocate the primary shard to another node.</p>
           <p><strong>Wait for active shards</strong></p>
           <p>Because the clone operation creates a new index to clone the shards to, the wait for active shards setting on index creation applies to the clone index action as well.</p>
+          <p><strong>Security requirements for aliases</strong></p>
+          <p>If the request body defines <code>aliases</code>, you need the <code>manage</code> index privilege on each of those aliases and on the target index.
+          Your permissions on each alias must be a subset of your permissions on the target index.</p>
 
 
         `<https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-clone>`_
@@ -3683,7 +3686,7 @@ class IndicesClient(NamespacedClient):
         self,
         *,
         name: t.Union[str, t.Sequence[str]],
-        data_retention: t.Optional[t.Union[str, t.Literal[-1], t.Literal[0]]] = None,
+        data_retention: t.Optional[str] = None,
         downsampling: t.Optional[t.Sequence[t.Mapping[str, t.Any]]] = None,
         downsampling_method: t.Optional[
             t.Union[str, t.Literal["aggregate", "last_value"]]
@@ -5301,6 +5304,11 @@ class IndicesClient(NamespacedClient):
           <p><strong>Roll over an index alias with one index</strong></p>
           <p>If you roll over an index alias that points to only one index, the API creates a new index for the alias and removes the original index from the alias.</p>
           <p>NOTE: A rollover creates a new index and is subject to the <code>wait_for_active_shards</code> setting.</p>
+          <p><strong>Security requirements for the new index and its aliases</strong></p>
+          <p>If the request specifies the name of the new index, you also need the <code>create_index</code> index privilege on that name.
+          If the request body defines <code>aliases</code>, you need the <code>manage</code> index privilege on each of those aliases, on the rollover target, and on the name of the new index when the request specifies one.
+          Your permissions on each alias must be a subset of your permissions on the rollover target.
+          If the request body defines <code>aliases</code>, the request is rejected if the rollover target is restricted by document level security or field level security.</p>
           <p><strong>Increment index names for an alias</strong></p>
           <p>When you roll over an index alias, you can specify a name for the new index.
           If you don't specify a name and the current index ends with <code>-</code> and a number, such as <code>my-index-000001</code> or <code>my-index-3</code>, the new index name increments that number.
@@ -5634,6 +5642,9 @@ class IndicesClient(NamespacedClient):
           <li>The index must not contain more than 2,147,483,519 documents in total across all shards that will be shrunk into a single shard on the target index as this is the maximum number of docs that can fit into a single shard.</li>
           <li>The node handling the shrink process must have sufficient free disk space to accommodate a second copy of the existing index.</li>
           </ul>
+          <p><strong>Security requirements for aliases</strong></p>
+          <p>If the request body defines <code>aliases</code>, you need the <code>manage</code> index privilege on each of those aliases and on the target index.
+          Your permissions on each alias must be a subset of your permissions on the target index.</p>
 
 
         `<https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-shrink>`_
@@ -5983,6 +5994,9 @@ class IndicesClient(NamespacedClient):
           <li>The number of primary shards in the target index must be a divisor of the source index's <code>index.number_of_routing_shards</code>.</li>
           <li>The node handling the split process must have sufficient free disk space to accommodate a second copy of the existing index.</li>
           </ul>
+          <p><strong>Security requirements for aliases</strong></p>
+          <p>If the request body defines <code>aliases</code>, you need the <code>manage</code> index privilege on each of those aliases and on the target index.
+          Your permissions on each alias must be a subset of your permissions on the target index.</p>
 
 
         `<https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-split>`_
