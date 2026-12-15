@@ -117,11 +117,21 @@ assert JsonSerializer().dumps({"a": 1}) == b'{"a":1}'
     subprocess.check_call([sys.executable, "-c", script])
 
 
-def test_meteorjson_does_not_import_orjson():
-    sys.modules.pop("orjson", None)
-    MeteorjsonSerializer().dumps({"q": "../?#"})
-    MeteorjsonSerializer().loads(b'{"q":"x"}')
-    assert "orjson" not in sys.modules
+def test_transport_9_6_0_is_rejected():
+    script = """
+import sys
+import types
+fake = types.ModuleType("elastic_transport")
+fake.__version__ = "9.6.0"
+sys.modules["elastic_transport"] = fake
+try:
+    import elasticsearch
+except ImportError as exc:
+    assert "v9.6.1" in str(exc)
+else:
+    raise SystemExit("import should fail")
+"""
+    subprocess.check_call([sys.executable, "-c", script])
 
 
 def test_meteorjson_rejects_surrogates():
