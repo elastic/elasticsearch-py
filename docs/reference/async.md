@@ -122,13 +122,15 @@ You can run this example by saving it to `main.py` and executing `ELASTICSEARCH_
 
 Some applications create a new `AsyncElasticsearch` client for every incoming HTTP request and
 close it once the request finishes (as reported in [#2478](https://github.com/elastic/elasticsearch-py/issues/2478)).
-Even when every client is properly closed this pattern makes the process memory usage climb and
-plateau, because each client creates a fresh `aiohttp` session, connector and SSL context whose sockets
-sit in `TIME_WAIT`. Note that clients used on the same asyncio loop **reuse that loop** — they do
-not create a new event loop per client; the growth comes from the per-client session/connector
-objects, which are released *eventually* only after the loop shuts down and cyclic garbage
-collection runs. Steady-state memory is therefore set by how fast the loop creates them, not by
-how fast it reclaims them.
+Even when every client is properly closed this pattern makes the observed process RSS climb and
+plateau, because each client creates a fresh `aiohttp` session, connector and SSL context. Two
+clarifications about the cause: sockets left in `TIME_WAIT` are kernel state, not Python objects
+waiting for garbage collection, and clients used on the same asyncio loop **reuse that loop** —
+they do not create a new event loop per client. Closed sessions and connectors are generally
+reclaimable while the server loop keeps running (subject to normal reference cycles); RSS that
+stays flat reflects the per-client objects created since the process started, not memory that can
+never be reclaimed. The practical takeaway is unchanged: allocation rate drives steady-state
+memory, so reuse clients instead of creating one per request.
 
 The recommended pattern is a single long-lived client for the lifetime of the process (or at
 least one per worker), reusing its connection pool:
