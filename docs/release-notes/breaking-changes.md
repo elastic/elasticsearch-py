@@ -17,7 +17,7 @@ Breaking changes can impact your Elastic applications, potentially disrupting no
 ## 9.6.2 [elasticsearch-python-client-962-breaking-changes]
 
 ::::{dropdown} `OrjsonSerializer` was removed
-`OrjsonSerializer` and the `orjson` extra are removed. orjson has no upstream fix. Confirmed affected releases are 3.13.0, 3.12.x, 3.11.x, and back to at least 3.10.6. The default serializer is still `JsonSerializer`. `MeteorjsonSerializer` is the optional fast serializer (`elasticsearch[meteorjson]`). This release requires `elastic-transport` 9.6.1.
+`OrjsonSerializer` and the `orjson` extra are removed. orjson has no upstream fix (CVE-2026-111182, CVE-2026-111186, CVE-2026-111189, CVE-2026-120505, CVE-2026-120506). Confirmed affected releases are 3.13.0, 3.12.x, 3.11.x, and back to at least 3.10.6. The default serializer is still `JsonSerializer`. `MeteorjsonSerializer` is the optional fast serializer (`elasticsearch[meteorjson]`). This release requires `elastic-transport` 9.6.1.
 
 **Impact**<br> Code that imports `OrjsonSerializer`, or installs `elasticsearch[orjson]`, fails. Requests that used the default serializer are unchanged.
 **Action**<br> Drop the `orjson` extra. Use `JsonSerializer`, or install `elasticsearch[meteorjson]` and pass `MeteorjsonSerializer()`.
