@@ -35,6 +35,14 @@ from elasticsearch import AsyncElasticsearch
 
 
 @pytest.fixture
+def anyio_backend():
+    """Restrict @pytest.mark.anyio runs to asyncio: these tests exercise
+    aiohttp sessions, which only exist on the asyncio backend (review
+    comment on PR #3676)."""
+    return "asyncio"
+
+
+@pytest.fixture
 def es():
     """A client against a local address; no request is ever performed here."""
     client = AsyncElasticsearch("http://localhost:19200")

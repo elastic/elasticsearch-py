@@ -123,11 +123,12 @@ You can run this example by saving it to `main.py` and executing `ELASTICSEARCH_
 Some applications create a new `AsyncElasticsearch` client for every incoming HTTP request and
 close it once the request finishes (as reported in [#2478](https://github.com/elastic/elasticsearch-py/issues/2478)).
 Even when every client is properly closed this pattern makes the process memory usage climb and
-plateau, because each client creates a fresh `aiohttp` session, connector, SSL context and often a
-fresh `ProactorEventLoop`/selector transport whose sockets sit in `TIME_WAIT`. All of these are
-released *eventually*, but only after event-loop shutdown and cyclic garbage collection, which
-means steady-state memory is set by how fast the loop creates them, not by how fast it reclaims
-them.
+plateau, because each client creates a fresh `aiohttp` session, connector and SSL context whose sockets
+sit in `TIME_WAIT`. Note that clients used on the same asyncio loop **reuse that loop** — they do
+not create a new event loop per client; the growth comes from the per-client session/connector
+objects, which are released *eventually* only after the loop shuts down and cyclic garbage
+collection runs. Steady-state memory is therefore set by how fast the loop creates them, not by
+how fast it reclaims them.
 
 The recommended pattern is a single long-lived client for the lifetime of the process (or at
 least one per worker), reusing its connection pool:
