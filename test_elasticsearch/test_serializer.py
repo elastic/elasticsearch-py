@@ -83,7 +83,10 @@ def test_meteorjson_passes_numpy_option(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(meteorjson, "dumps", dumps)
     assert MeteorjsonSerializer().dumps({"a": 1}) == b"{}"
     assert seen["option"] == meteorjson.OPT_SERIALIZE_NUMPY
-    assert seen["default"].__func__ is JSONSerializer.default
+    assert seen["default"].__func__ is MeteorjsonSerializer.default
+    assert seen["default"](Decimal("1.5")) == 1.5
+    with pytest.raises(ValueError):
+        seen["default"](Decimal("NaN"))
 
 
 @pytest.mark.parametrize("value", ["", "../", "?#", "a/b", "hello\n"])
