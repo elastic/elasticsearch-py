@@ -22,6 +22,10 @@ from elasticsearch.helpers.vectorstore import (
     DenseVectorStrategy,
     SparseVectorStrategy,
 )
+from elasticsearch.helpers.vectorstore._async.strategies import (
+    AsyncDenseVectorScriptScoreStrategy,
+)
+from elasticsearch.helpers.vectorstore._utils import DistanceMetric
 
 
 def test_sparse_vector_strategy_raises_errors():
@@ -88,3 +92,31 @@ def test_dense_vector_script_score_strategy_raises_error():
             num_candidates=20,
             filter=[],
         )
+
+
+def test_dense_vector_script_score_max_inner_product_script():
+    for strategy_cls in (
+        DenseVectorScriptScoreStrategy,
+        AsyncDenseVectorScriptScoreStrategy,
+    ):
+        body = strategy_cls(distance=DistanceMetric.MAX_INNER_PRODUCT).es_query(
+            query=None,
+            query_vector=[1.0, 0.0],
+            text_field="text_field",
+            vector_field="vector_field",
+            k=10,
+            num_candidates=20,
+            filter=[],
+        )
+        source = body["query"]["script_score"]["script"]["source"]
+        assert (
+            "double value = dotProduct(params.query_vector, 'vector_field');"
+            in source
+        )
+        assert "if (value < 0)" in source
+        assert "return 1 / (1 + -1 * value);" in source
+        assert "return value + 1;" in source
+        # dotProduct is a Painless function, not a declared variable
+        for line in source.splitlines():
+            if "dotProduct" in line:
+                assert "dotProduct(" in line
