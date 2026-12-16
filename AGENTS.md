@@ -42,4 +42,4 @@ All API methods on the client are auto-generated from the Elasticsearch specific
 
 If something you learned will be useful to any contributor, update `AGENTS.md`. Keep instructions concise.
 
-Task-specific agent skills belong in `.claude/skills/`.
+Task-specific agent skills belong in `.claude/skills/`. Libra reads review skills from `.agents/skills/<name>/SKILL.md` on the default branch.
