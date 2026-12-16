@@ -15,6 +15,7 @@
 #  specific language governing permissions and limitations
 #  under the License.
 
+import math
 import uuid
 from datetime import date, datetime
 from decimal import Decimal
@@ -42,19 +43,19 @@ __all__ = [
 ]
 
 try:
-    from elastic_transport import OrjsonSerializer as _OrjsonSerializer
-
-    __all__.append("OrjsonSerializer")
-except ImportError:
-    _OrjsonSerializer = None  # type: ignore[assignment,misc]
-
-
-try:
     import pyarrow as pa
 
     __all__.append("PyArrowSerializer")
 except ImportError:
     pa = None  # type: ignore[assignment]
+
+try:
+    import meteorjson
+except ImportError:
+    meteorjson = None  # type: ignore[assignment]
+
+if meteorjson is not None:
+    __all__.append("MeteorjsonSerializer")
 
 
 class JsonSerializer(_JsonSerializer):
@@ -88,11 +89,43 @@ class JsonSerializer(_JsonSerializer):
         raise TypeError(f"Unable to serialize {data!r} (type: {type(data)})")
 
 
-if _OrjsonSerializer is not None:
+def _reject_nonfinite(data: Any) -> None:
+    # meteorjson writes null for NaN and Infinity.
+    if isinstance(data, float):
+        if not math.isfinite(data):
+            raise ValueError("Out of range float values are not JSON compliant")
+        return
+    if isinstance(data, dict):
+        for value in data.values():
+            _reject_nonfinite(value)
+        return
+    if isinstance(data, (list, tuple)):
+        for item in data:
+            _reject_nonfinite(item)
+        return
+    if getattr(getattr(data, "dtype", None), "kind", None) == "f":
+        import numpy as np
 
-    class OrjsonSerializer(JsonSerializer, _OrjsonSerializer):
+        if not np.isfinite(data).all():
+            raise ValueError("Out of range float values are not JSON compliant")
+
+
+if meteorjson is not None:
+
+    class MeteorjsonSerializer(JsonSerializer):
         def default(self, data: Any) -> Any:
-            return JsonSerializer.default(self, data)
+            value = super().default(data)
+            _reject_nonfinite(value)
+            return value
+
+        def json_dumps(self, data: Any) -> bytes:
+            _reject_nonfinite(data)
+            return meteorjson.dumps(
+                data, default=self.default, option=meteorjson.OPT_SERIALIZE_NUMPY
+            )
+
+        def json_loads(self, data: bytes) -> Any:
+            return meteorjson.loads(data)
 
 
 class NdjsonSerializer(JsonSerializer, _NdjsonSerializer):

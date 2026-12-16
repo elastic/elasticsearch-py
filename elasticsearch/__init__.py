@@ -28,11 +28,11 @@ from ._version import __versionstr__
 
 # Ensure that a compatible version of elastic-transport is installed.
 _version_groups = tuple(int(x) for x in re.search(r"^(\d+)\.(\d+)\.(\d+)", _elastic_transport_version).groups())  # type: ignore[union-attr]
-if _version_groups < (9, 1, 0) or _version_groups > (10, 0, 0):
+if _version_groups < (9, 6, 1) or _version_groups > (10, 0, 0):
     raise ImportError(
         "An incompatible version of elastic-transport is installed. Must be between "
-        "v9.1.0 and v10.0.0. Install the correct version with the following command: "
-        "$ python -m pip install 'elastic-transport>=9.1, <10'"
+        "v9.6.1 and v10.0.0. Install the correct version with the following command: "
+        "$ python -m pip install 'elastic-transport>=9.6.1, <10'"
     )
 
 _version_groups = re.search(r"^(\d+)\.(\d+)\.(\d+)", __versionstr__).groups()  # type: ignore[assignment, union-attr]
@@ -64,9 +64,9 @@ from .exceptions import (
 from .serializer import JSONSerializer, JsonSerializer
 
 try:
-    from .serializer import OrjsonSerializer
+    from .serializer import MeteorjsonSerializer
 except ImportError:
-    OrjsonSerializer = None  # type: ignore[assignment,misc]
+    MeteorjsonSerializer = None  # type: ignore[assignment,misc]
 
 # Only raise one warning per deprecation message so as not
 # to spam up the user if the same action is done multiple times.
@@ -91,8 +91,8 @@ __all__ = [
     "UnsupportedProductError",
     "ElasticsearchWarning",
 ]
-if OrjsonSerializer is not None:
-    __all__.append("OrjsonSerializer")
+if MeteorjsonSerializer is not None:
+    __all__.append("MeteorjsonSerializer")
 
 fixup_module_metadata(__name__, globals())
 del fixup_module_metadata

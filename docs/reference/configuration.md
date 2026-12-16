@@ -834,7 +834,11 @@ client = AsyncElasticsearch(
 
 ::::
 
-If the `orjson` package is installed, you can use the faster ``OrjsonSerializer`` for the default mimetype (``application/json``):
+`MeteorjsonSerializer` is optional. It is faster on large JSON, especially numpy vectors. `meteorjson` writes `NaN` and `Infinity` as JSON `null`. This serializer raises `SerializationError` for those values before the request is sent. A JSON `null` stays `null`. `JsonSerializer` still writes the `NaN` token, and Elasticsearch rejects that request. Install it with the `meteorjson` extra:
+
+```sh
+$ python -m pip install elasticsearch[meteorjson]
+```
 
 ::::{tab-set}
 :group: sync_or_async
@@ -842,11 +846,11 @@ If the `orjson` package is installed, you can use the faster ``OrjsonSerializer`
 :::{tab-item} Standard Python
 :sync: sync
 ```python
-from elasticsearch import Elasticsearch, OrjsonSerializer
+from elasticsearch import Elasticsearch, MeteorjsonSerializer
 
 es = Elasticsearch(
     ...,
-    serializer=OrjsonSerializer()
+    serializer=MeteorjsonSerializer()
 )
 ```
 :::
@@ -854,22 +858,16 @@ es = Elasticsearch(
 :::{tab-item} Async Python
 :sync: async
 ```python
-from elasticsearch import AsyncElasticsearch, OrjsonSerializer
+from elasticsearch import AsyncElasticsearch, MeteorjsonSerializer
 
 es = AsyncElasticsearch(
     ...,
-    serializer=OrjsonSerializer()
+    serializer=MeteorjsonSerializer()
 )
 ```
 :::
 
 ::::
-
-orjson is particularly fast when serializing vectors as it has native numpy support. This will be the default in a future release. You can install orjson with the `orjson` extra:
-
-```sh
-$ python -m pip install elasticsearch[orjson]
-```
 
 
 ## Nodes [nodes]
