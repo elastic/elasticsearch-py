@@ -72,13 +72,46 @@ class MetaField:
 class InstrumentedExpression:
     """Proxy object for a ES|QL expression."""
 
-    def __init__(self, expr: str):
+    # Operator precedences, from loosest to tightest binding. An operand
+    # that binds less tightly than the operator it is combined with must
+    # be parenthesized, or the rendered ES|QL would regroup it.
+    _PRECEDENCE_COMPARISON = 1
+    _PRECEDENCE_ADDITIVE = 2
+    _PRECEDENCE_MULTIPLICATIVE = 3
+    _PRECEDENCE_ATOM = 4
+
+    def __init__(self, expr: str, precedence: int = _PRECEDENCE_ATOM):
         self._expr = expr
+        self._precedence = precedence
 
     def _render_value(self, value: Any) -> str:
         if isinstance(value, InstrumentedExpression):
             return str(value)
         return json.dumps(value)
+
+    def _render_operand(
+        self, value: Any, precedence: int, *, right: bool = False
+    ) -> str:
+        if isinstance(value, InstrumentedExpression):
+            # The right operand of a left-associative operator also needs
+            # parentheses at equal precedence: a - (b - c) is not a - b - c.
+            if value._precedence < precedence or (
+                right and value._precedence == precedence
+            ):
+                return f"({value._expr})"
+            return value._expr
+        return json.dumps(value)
+
+    def _binary(
+        self, operator: str, value: Any, precedence: int, *, reflected: bool = False
+    ) -> "InstrumentedExpression":
+        if reflected:
+            left = self._render_operand(value, precedence)
+            right = self._render_operand(self, precedence, right=True)
+        else:
+            left = self._render_operand(self, precedence)
+            right = self._render_operand(value, precedence, right=True)
+        return InstrumentedExpression(f"{left} {operator} {right}", precedence)
 
     def __str__(self) -> str:
         return self._expr
@@ -93,52 +126,52 @@ class InstrumentedExpression:
         return InstrumentedExpression(f"-({self._expr})")
 
     def __eq__(self, value: Any) -> "InstrumentedExpression":  # type: ignore[override]
-        return InstrumentedExpression(f"{self._expr} == {self._render_value(value)}")
+        return self._binary("==", value, self._PRECEDENCE_COMPARISON)
 
     def __ne__(self, value: Any) -> "InstrumentedExpression":  # type: ignore[override]
-        return InstrumentedExpression(f"{self._expr} != {self._render_value(value)}")
+        return self._binary("!=", value, self._PRECEDENCE_COMPARISON)
 
     def __lt__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._expr} < {self._render_value(value)}")
+        return self._binary("<", value, self._PRECEDENCE_COMPARISON)
 
     def __gt__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._expr} > {self._render_value(value)}")
+        return self._binary(">", value, self._PRECEDENCE_COMPARISON)
 
     def __le__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._expr} <= {self._render_value(value)}")
+        return self._binary("<=", value, self._PRECEDENCE_COMPARISON)
 
     def __ge__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._expr} >= {self._render_value(value)}")
+        return self._binary(">=", value, self._PRECEDENCE_COMPARISON)
 
     def __add__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._expr} + {self._render_value(value)}")
+        return self._binary("+", value, self._PRECEDENCE_ADDITIVE)
 
     def __radd__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._render_value(value)} + {self._expr}")
+        return self._binary("+", value, self._PRECEDENCE_ADDITIVE, reflected=True)
 
     def __sub__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._expr} - {self._render_value(value)}")
+        return self._binary("-", value, self._PRECEDENCE_ADDITIVE)
 
     def __rsub__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._render_value(value)} - {self._expr}")
+        return self._binary("-", value, self._PRECEDENCE_ADDITIVE, reflected=True)
 
     def __mul__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._expr} * {self._render_value(value)}")
+        return self._binary("*", value, self._PRECEDENCE_MULTIPLICATIVE)
 
     def __rmul__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._render_value(value)} * {self._expr}")
+        return self._binary("*", value, self._PRECEDENCE_MULTIPLICATIVE, reflected=True)
 
     def __truediv__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._expr} / {self._render_value(value)}")
+        return self._binary("/", value, self._PRECEDENCE_MULTIPLICATIVE)
 
     def __rtruediv__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._render_value(value)} / {self._expr}")
+        return self._binary("/", value, self._PRECEDENCE_MULTIPLICATIVE, reflected=True)
 
     def __mod__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._expr} % {self._render_value(value)}")
+        return self._binary("%", value, self._PRECEDENCE_MULTIPLICATIVE)
 
     def __rmod__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._render_value(value)} % {self._expr}")
+        return self._binary("%", value, self._PRECEDENCE_MULTIPLICATIVE, reflected=True)
 
     def is_null(self) -> "InstrumentedExpression":
         """Compare the expression against NULL."""
