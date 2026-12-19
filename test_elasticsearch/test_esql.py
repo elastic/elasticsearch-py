@@ -1207,3 +1207,25 @@ def test_parameters():
 
     query = ESQL.from_("employees").where(E("name") == E("?"))
     assert query.render() == "FROM employees\n| WHERE name == ?"
+
+
+def test_arithmetic_precedence_parentheses():
+    # Nested arithmetic must keep the grouping the Python operators imply,
+    # or the rendered ES|QL silently computes a different value.
+    assert str((E("a") + E("b")) * E("c")) == "(a + b) * c"
+    assert str(E("a") * (E("b") + E("c"))) == "a * (b + c)"
+    assert str(E("price") * (1 + E("tax"))) == "price * (1 + tax)"
+    assert str(E("a") - (E("b") - E("c"))) == "a - (b - c)"
+    assert str(E("a") / (E("b") * E("c"))) == "a / (b * c)"
+    assert str(E("a") % (E("b") + E("c"))) == "a % (b + c)"
+    assert str(2 * (E("a") + E("b"))) == "2 * (a + b)"
+    assert str(10 - (E("a") - E("b"))) == "10 - (a - b)"
+
+    # Expressions that already group correctly stay unparenthesized.
+    assert str(E("a") + E("b") * E("c")) == "a + b * c"
+    assert str(E("a") * E("b") + E("c")) == "a * b + c"
+    assert str(E("a") - E("b") - E("c")) == "a - b - c"
+    assert str(-(E("a") + E("b"))) == "-(a + b)"
+
+    query = ESQL.row(price=100, tax=0.5).eval(total=E("price") * (1 + E("tax")))
+    assert query.render().splitlines()[-1] == "| EVAL total = price * (1 + tax)"
