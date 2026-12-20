@@ -669,3 +669,64 @@ def test_knn_query() -> None:
             "num_candidates": 10,
         }
     }
+
+
+def test_inverted_bool_should_with_minimum_should_match_one() -> None:
+    tags = [
+        query.Q("term", tag="a"),
+        query.Q("term", tag="b"),
+        query.Q("term", tag="c"),
+    ]
+    q = query.Q("bool", should=tags, minimum_should_match=1)
+
+    assert (~q).to_dict() == {
+        "bool": {
+            "must_not": [
+                {"term": {"tag": "a"}},
+                {"term": {"tag": "b"}},
+                {"term": {"tag": "c"}},
+            ]
+        }
+    }
+
+
+def test_inverted_bool_should_with_minimum_should_match_two() -> None:
+    tags = [
+        query.Q("term", tag="a"),
+        query.Q("term", tag="b"),
+        query.Q("term", tag="c"),
+    ]
+    q = query.Q("bool", should=tags, minimum_should_match=2)
+
+    assert (~q).to_dict() == {
+        "bool": {
+            "minimum_should_match": 2,
+            "should": [
+                {"bool": {"must_not": [{"term": {"tag": "a"}}]}},
+                {"bool": {"must_not": [{"term": {"tag": "b"}}]}},
+                {"bool": {"must_not": [{"term": {"tag": "c"}}]}},
+            ],
+        }
+    }
+
+
+def test_inverted_bool_should_with_all_clauses_required() -> None:
+    tags = [query.Q("term", tag="a"), query.Q("term", tag="b")]
+    q = query.Q("bool", should=tags, minimum_should_match=2)
+
+    assert (~q).to_dict() == {
+        "bool": {
+            "minimum_should_match": 1,
+            "should": [
+                {"bool": {"must_not": [{"term": {"tag": "a"}}]}},
+                {"bool": {"must_not": [{"term": {"tag": "b"}}]}},
+            ],
+        }
+    }
+
+
+def test_inverted_bool_should_with_more_clauses_than_have() -> None:
+    tags = [query.Q("term", tag="a"), query.Q("term", tag="b")]
+    q = query.Q("bool", should=tags, minimum_should_match=3)
+
+    assert (~q).to_dict() == {"match_all": {}}
