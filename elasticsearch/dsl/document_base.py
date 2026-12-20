@@ -72,13 +72,39 @@ class MetaField:
 class InstrumentedExpression:
     """Proxy object for a ES|QL expression."""
 
-    def __init__(self, expr: str):
+    _ADDITIVE = 1
+    _MULTIPLICATIVE = 2
+    _ATOMIC = 3
+
+    def __init__(self, expr: str, precedence: int = _ATOMIC):
         self._expr = expr
+        self._precedence = precedence
 
     def _render_value(self, value: Any) -> str:
         if isinstance(value, InstrumentedExpression):
             return str(value)
         return json.dumps(value)
+
+    def _render_operand(
+        self, value: Any, precedence: int, *, right: bool = False
+    ) -> str:
+        if not isinstance(value, InstrumentedExpression):
+            return json.dumps(value)
+        if value._precedence < precedence or (
+            right and value._precedence == precedence
+        ):
+            return f"({value._expr})"
+        return str(value)
+
+    def _binary(
+        self, value: Any, operator: str, precedence: int, *, reflected: bool = False
+    ) -> "InstrumentedExpression":
+        left, right = (value, self) if reflected else (self, value)
+        return InstrumentedExpression(
+            f"{self._render_operand(left, precedence)} {operator}"
+            f" {self._render_operand(right, precedence, right=True)}",
+            precedence,
+        )
 
     def __str__(self) -> str:
         return self._expr
@@ -111,34 +137,34 @@ class InstrumentedExpression:
         return InstrumentedExpression(f"{self._expr} >= {self._render_value(value)}")
 
     def __add__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._expr} + {self._render_value(value)}")
+        return self._binary(value, "+", self._ADDITIVE)
 
     def __radd__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._render_value(value)} + {self._expr}")
+        return self._binary(value, "+", self._ADDITIVE, reflected=True)
 
     def __sub__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._expr} - {self._render_value(value)}")
+        return self._binary(value, "-", self._ADDITIVE)
 
     def __rsub__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._render_value(value)} - {self._expr}")
+        return self._binary(value, "-", self._ADDITIVE, reflected=True)
 
     def __mul__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._expr} * {self._render_value(value)}")
+        return self._binary(value, "*", self._MULTIPLICATIVE)
 
     def __rmul__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._render_value(value)} * {self._expr}")
+        return self._binary(value, "*", self._MULTIPLICATIVE, reflected=True)
 
     def __truediv__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._expr} / {self._render_value(value)}")
+        return self._binary(value, "/", self._MULTIPLICATIVE)
 
     def __rtruediv__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._render_value(value)} / {self._expr}")
+        return self._binary(value, "/", self._MULTIPLICATIVE, reflected=True)
 
     def __mod__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._expr} % {self._render_value(value)}")
+        return self._binary(value, "%", self._MULTIPLICATIVE)
 
     def __rmod__(self, value: Any) -> "InstrumentedExpression":
-        return InstrumentedExpression(f"{self._render_value(value)} % {self._expr}")
+        return self._binary(value, "%", self._MULTIPLICATIVE, reflected=True)
 
     def is_null(self) -> "InstrumentedExpression":
         """Compare the expression against NULL."""
