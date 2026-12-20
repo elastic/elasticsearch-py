@@ -36,6 +36,22 @@ class DistanceMetric(str, Enum):
     MAX_INNER_PRODUCT = "MAX_INNER_PRODUCT"
 
 
+def is_index_already_exists_error(error: BaseException) -> bool:
+    """Whether ``error`` is the 400 that ``indices.create`` returns when another
+    caller created the index first.
+
+    That response carries a ``resource_already_exists_exception`` error type;
+    callers that only need the index to exist can treat the race as success.
+    """
+    body = getattr(error, "body", None)
+    if not isinstance(body, dict):
+        return False
+    err = body.get("error")
+    return (
+        isinstance(err, dict) and err.get("type") == "resource_already_exists_exception"
+    )
+
+
 def maximal_marginal_relevance(
     query_embedding: List[float],
     embedding_list: List[List[float]],
