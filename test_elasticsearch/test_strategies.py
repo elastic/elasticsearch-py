@@ -20,6 +20,7 @@ import pytest
 from elasticsearch.helpers.vectorstore import (
     DenseVectorScriptScoreStrategy,
     DenseVectorStrategy,
+    DistanceMetric,
     SparseVectorStrategy,
 )
 
@@ -88,3 +89,22 @@ def test_dense_vector_script_score_strategy_raises_error():
             num_candidates=20,
             filter=[],
         )
+
+
+def test_dense_vector_script_score_max_inner_product_script():
+    strategy = DenseVectorScriptScoreStrategy(distance=DistanceMetric.MAX_INNER_PRODUCT)
+    body = strategy.es_query(
+        query=None,
+        query_vector=[1.0, 0.0],
+        text_field="text_field",
+        vector_field="vector_field",
+        k=10,
+        num_candidates=20,
+        filter=[],
+    )
+    source = body["query"]["script_score"]["script"]["source"]
+    assert "double value = dotProduct(params.query_vector, 'vector_field');" in source
+    assert "if (value < 0)" in source
+    assert "return 1 / (1 - value);" in source
+    assert "return value + 1;" in source
+    assert "dotProduct < 0" not in source
