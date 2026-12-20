@@ -1207,3 +1207,19 @@ def test_parameters():
 
     query = ESQL.from_("employees").where(E("name") == E("?"))
     assert query.render() == "FROM employees\n| WHERE name == ?"
+
+
+def test_arithmetic_parentheses():
+    def eval_expr(expr):
+        return ESQL.row(a=2, b=3, c=4).eval(x=expr).render().splitlines()[-1]
+
+    assert eval_expr((E("a") + E("b")) * E("c")) == "| EVAL x = (a + b) * c"
+    assert eval_expr(E("a") * (E("b") + E("c"))) == "| EVAL x = a * (b + c)"
+    assert eval_expr(E("a") - (E("b") - E("c"))) == "| EVAL x = a - (b - c)"
+    assert eval_expr(E("a") / (E("b") * E("c"))) == "| EVAL x = a / (b * c)"
+    # Higher-precedence operands keep their unparenthesized form.
+    assert eval_expr(E("a") + E("b") * E("c")) == "| EVAL x = a + b * c"
+    assert eval_expr(-(E("a") + E("b"))) == "| EVAL x = -(a + b)"
+    # Reflected operands.
+    assert eval_expr(2 + E("a") * E("b")) == "| EVAL x = 2 + a * b"
+    assert eval_expr(2 * (E("a") + E("b"))) == "| EVAL x = 2 * (a + b)"
