@@ -1651,11 +1651,26 @@ class Sort(ESQLBase):
         self._columns = columns
 
     def _render_internal(self) -> str:
-        sorts = [
-            " ".join([self._format_id(term) for term in str(col).split(" ")])
-            for col in self._columns
-        ]
-        return f'SORT {", ".join([f"{sort}" for sort in sorts])}'
+        sorts = []
+        for col in self._columns:
+            match = re.fullmatch(
+                r"(?P<expr>.+?)(?:\s+(?P<direction>ASC|DESC))?(?:\s+NULLS\s+(?P<nulls>FIRST|LAST))?",
+                str(col).strip(),
+                re.IGNORECASE,
+            )
+            assert match is not None, f"Invalid sort expression: {col}"
+            expr = match.group("expr")
+            # A plain name may need quoting, anything else is an ES|QL expression
+            # and must be left as written.
+            parts = [
+                self._format_id(expr) if re.fullmatch(r"[^\s(),]+", expr) else expr
+            ]
+            if match.group("direction"):
+                parts.append(match.group("direction"))
+            if match.group("nulls"):
+                parts.extend(["NULLS", match.group("nulls")])
+            sorts.append(" ".join(parts))
+        return f"SORT {', '.join(sorts)}"
 
 
 class Stats(ESQLBase):

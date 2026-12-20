@@ -878,6 +878,15 @@ def test_sort():
     )
 
 
+def test_sort_expression():
+    query = ESQL.from_("employees").sort("ABS(salary) DESC", "my-field ASC")
+    assert (
+        query.render()
+        == """FROM employees
+| SORT ABS(salary) DESC, `my-field` ASC"""
+    )
+
+
 def test_stats():
     query = (
         ESQL.from_("employees")
