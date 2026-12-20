@@ -47,6 +47,33 @@ class TestTransformError:
             str(e) == "ApiError(500, 'InternalServerError', 'something error message')"
         )
 
+    def test_transform_error_parse_with_list_resource_id(self):
+        e = ApiError(
+            message="NotFoundError",
+            meta=ApiResponseMeta(
+                status=404, http_version="1.1", headers={}, duration=0.0, node=None
+            ),
+            body={
+                "error": {
+                    "root_cause": [
+                        {
+                            "type": "index_not_found_exception",
+                            "reason": "no such index [idx-a, idx-b]",
+                            "resource.type": "index_or_alias",
+                            "resource.id": ["idx-a", "idx-b"],
+                        }
+                    ],
+                    "type": "index_not_found_exception",
+                    "reason": "no such index [idx-a, idx-b]",
+                }
+            },
+        )
+
+        assert str(e) == (
+            "ApiError(404, 'NotFoundError', "
+            "'no such index [idx-a, idx-b]', idx-a, idx-b, index_or_alias)"
+        )
+
     def test_transform_invalid_media_type_error(self):
         e = ApiError(
             message="InvalidMediaType",
