@@ -20,3 +20,4 @@ toc:
       - file: dsl_examples.md
       - file: dsl_migrating.md
   - file: client-helpers.md
+  - file: vector-store.md
