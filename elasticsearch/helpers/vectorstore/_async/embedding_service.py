@@ -23,6 +23,8 @@ from ...._version import __versionstr__ as lib_version
 
 
 class AsyncEmbeddingService(ABC):
+    """Interface for an async service that turns text into embedding vectors."""
+
     @abstractmethod
     async def embed_documents(self, texts: List[str]) -> List[List[float]]:
         """Generate embeddings for a list of documents.

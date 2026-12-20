@@ -24,6 +24,13 @@ from ....helpers.vectorstore._utils import DistanceMetric
 
 
 class AsyncRetrievalStrategy(ABC):
+    """Base class for async retrieval strategies.
+
+    A retrieval strategy provides the Elasticsearch query body used to search
+    an :class:`AsyncVectorStore` and the index mappings and settings needed to
+    create its backing index.
+    """
+
     @abstractmethod
     def es_query(
         self,
@@ -417,6 +424,12 @@ class AsyncDenseVectorScriptScoreStrategy(AsyncRetrievalStrategy):
 
 
 class AsyncBM25Strategy(AsyncRetrievalStrategy):
+    """Async full-text retrieval using the BM25 ``match`` query.
+
+    :param k1: BM25 ``k1`` parameter controlling term-frequency saturation.
+    :param b: BM25 ``b`` parameter controlling document-length normalization.
+    """
+
     def __init__(
         self,
         k1: Optional[float] = None,
