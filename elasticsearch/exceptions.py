@@ -63,15 +63,14 @@ class ApiError(_ApiError):
                     root_cause = self.body["error"]["root_cause"][0]
                     caused_by = self.body["error"].get("caused_by", {})
                     cause = ", ".join(
-                        filter(
-                            None,
-                            [
-                                repr(root_cause["reason"]),
-                                root_cause.get("resource.id"),
-                                root_cause.get("resource.type"),
-                                caused_by.get("reason"),
-                            ],
+                        str(part)
+                        for part in (
+                            repr(root_cause["reason"]),
+                            root_cause.get("resource.id"),
+                            root_cause.get("resource.type"),
+                            caused_by.get("reason"),
                         )
+                        if part
                     )
 
                 else:
