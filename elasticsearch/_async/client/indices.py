@@ -5692,6 +5692,8 @@ class IndicesClient(NamespacedClient):
                 __body["aliases"] = aliases
             if settings is not None:
                 __body["settings"] = settings
+        if not __body:
+            __body = None  # type: ignore[assignment]
         __headers = {"accept": "application/json", "content-type": "application/json"}
         return await self.perform_request(  # type: ignore[return-value]
             "PUT",
@@ -6383,7 +6385,7 @@ class IndicesClient(NamespacedClient):
         :param lenient: If `true`, format-based query failures (such as providing text
             to a numeric field) in the query string will be ignored.
         :param q: Query in the Lucene query string syntax.
-        :param query: Query in the Lucene query string syntax.
+        :param query: The query to validate, written in Query DSL.
         :param rewrite: If `true`, returns a more detailed explanation showing the actual
             Lucene query that will be executed.
         :param route_slice: The slice identifier used to route the operation to a specific

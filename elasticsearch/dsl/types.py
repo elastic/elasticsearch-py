@@ -10848,6 +10848,26 @@ class NonStationary(AttrDict[Any]):
     trend: str
 
 
+class PaginatedSearchFailure(AttrDict[Any]):
+    """
+    A search failure of a delete by query, reindex or update by query
+    request.  The `index`, `node` and `shard` properties are absent when
+    the failure has no shard information.
+
+    :arg reason: (required)
+    :arg status: (required) The HTTP status code of the failure.
+    :arg index:
+    :arg node:
+    :arg shard:
+    """
+
+    reason: "ErrorCause"
+    status: int
+    index: str
+    node: str
+    shard: int
+
+
 class ParentAggregate(AttrDict[Any]):
     """
     :arg doc_count: (required)
