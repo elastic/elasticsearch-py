@@ -21,7 +21,7 @@ As a result, when you know which namespace and function you need, you can call t
 
 How can you figure out the namespace?
 
-* The [Elasticsearch API docs](https://www.elastic.co/docs/api/doc/elasticsearch/) can help, even though the tags it uses do not fully map to namespaces.
+* The [Elasticsearch API docs](https://www.elastic.co/docs/api/elasticsearch) can help, even though the tags it uses do not fully map to namespaces.
 * You can also use the client documentation, by:
   * browsing the [Elasticsearch API Reference](https://elasticsearch-py.readthedocs.io/en/stable/api.html) page, or
   * searching for your endpoint using [Read the Docs](https://elasticsearch-py.readthedocs.io/) search, which is powered by Elasticsearch!
