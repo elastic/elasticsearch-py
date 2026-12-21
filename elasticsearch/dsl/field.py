@@ -1579,11 +1579,13 @@ class DenseVector(Field):
         Documents are ranked by their vector field's similarity to the
         query vector. The `_score` of each document will be derived from
         the similarity, in a way that ensures scores are positive and that
-        a larger score corresponds to a higher ranking.  Defaults to
-        `l2_norm` when `element_type` is `bit` otherwise defaults to
-        `cosine`.  `bit` vectors only support `l2_norm` as their
-        similarity metric.  This parameter can only be specified when
-        `index` is `true`.
+        a larger score corresponds to a higher ranking.  Defaults to:  -
+        `l2_norm` when `element_type` is `bit`. - `dot_product` when
+        `element_type` is `byte` and the index type is `bbq_disk`. -
+        `cosine` otherwise.  `bit` vectors only support `l2_norm` as their
+        similarity metric. `byte` vectors with the `bbq_disk` index type
+        do not support `cosine`.  This parameter can only be specified
+        when `index` is `true`.
     :arg meta: Metadata about the field.
     :arg properties:
     :arg ignore_above:
