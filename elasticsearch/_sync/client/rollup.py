@@ -491,6 +491,8 @@ class RollupClient(NamespacedClient):
                 __body["query"] = query
             if size is not None:
                 __body["size"] = size
+        if not __body:
+            __body = None  # type: ignore[assignment]
         __headers = {"accept": "application/json", "content-type": "application/json"}
         return self.perform_request(  # type: ignore[return-value]
             "POST",
