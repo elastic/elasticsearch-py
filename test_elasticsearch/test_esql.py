@@ -916,6 +916,32 @@ def test_sort_after_keep_uses_retained_expression():
     )
 
 
+def test_sort_inline_stats_unnamed_column():
+    query = ESQL.from_("employees").inline_stats("COUNT(*)").sort("COUNT(*) DESC")
+    assert (
+        query.render()
+        == """FROM employees
+| INLINE STATS COUNT(*)
+| SORT `COUNT(*)` DESC"""
+    )
+
+
+def test_sort_keep_literal_aggregate_column():
+    query = (
+        ESQL.from_("employees")
+        .stats("SUM([1,2])")
+        .keep("SUM([1,2])")
+        .sort("SUM([1,2]) DESC")
+    )
+    assert (
+        query.render()
+        == """FROM employees
+| STATS SUM([1,2])
+| KEEP `SUM([1,2])`
+| SORT `SUM([1,2])` DESC"""
+    )
+
+
 def test_stats():
     query = (
         ESQL.from_("employees")
