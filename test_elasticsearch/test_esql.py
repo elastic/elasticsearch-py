@@ -888,7 +888,9 @@ def test_sort_expression():
 
 
 def test_sort_unnamed_stats_column():
-    query = ESQL.from_("employees").stats("COUNT(*)").by("department").sort("COUNT(*) DESC")
+    query = (
+        ESQL.from_("employees").stats("COUNT(*)").by("department").sort("COUNT(*) DESC")
+    )
     assert (
         query.render()
         == """FROM employees
@@ -939,6 +941,42 @@ def test_sort_keep_literal_aggregate_column():
 | STATS SUM([1,2])
 | KEEP `SUM([1,2])`
 | SORT `SUM([1,2])` DESC"""
+    )
+
+
+def test_sort_after_drop_keeps_remaining_stats_column():
+    query = (
+        ESQL.from_("employees")
+        .stats("COUNT(*)")
+        .by("salary")
+        .drop("salary")
+        .sort("COUNT(*) DESC")
+    )
+    assert (
+        query.render()
+        == """FROM employees
+| STATS COUNT(*)
+        BY salary
+| DROP salary
+| SORT `COUNT(*)` DESC"""
+    )
+
+
+def test_sort_after_rename_keeps_stats_column():
+    query = (
+        ESQL.from_("employees")
+        .stats("COUNT(*)")
+        .by("salary")
+        .rename(salary="pay")
+        .sort("COUNT(*) DESC")
+    )
+    assert (
+        query.render()
+        == """FROM employees
+| STATS COUNT(*)
+        BY salary
+| RENAME salary AS pay
+| SORT `COUNT(*)` DESC"""
     )
 
 
