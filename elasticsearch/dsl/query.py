@@ -298,7 +298,22 @@ class Bool(Query):
             negations.append(q)
 
         if self.should and self._min_should_match:
-            negations.append(Bool(must_not=self.should[:]))
+            msm = self._min_should_match
+            if isinstance(msm, int) and msm > 1:
+                if msm > len(self.should):
+                    # "at least msm of n" can never match, so its negation
+                    # matches everything.
+                    return MatchAll()
+                # "at least msm of n clauses" negates to "at least
+                # n - msm + 1 of the negated clauses", not "none of them".
+                negations.append(
+                    Bool(
+                        should=[Bool(must_not=[q]) for q in self.should],
+                        minimum_should_match=len(self.should) - msm + 1,
+                    )
+                )
+            else:
+                negations.append(Bool(must_not=self.should[:]))
 
         if len(negations) == 1:
             return negations[0]
