@@ -730,3 +730,21 @@ def test_inverted_bool_should_with_more_clauses_than_have() -> None:
     q = query.Q("bool", should=tags, minimum_should_match=3)
 
     assert (~q).to_dict() == {"match_all": {}}
+
+
+def test_inverted_bool_should_keeps_nested_bool_semantics() -> None:
+    a = query.Q("term", tag="a")
+    b = query.Q("term", tag="b")
+    c = query.Q("term", tag="c")
+    inner = query.Q("bool", must=[a], should=[b], minimum_should_match="50%")
+    outer = query.Q("bool", should=[inner, c], minimum_should_match=2)
+
+    assert (~outer).to_dict() == {
+        "bool": {
+            "minimum_should_match": 1,
+            "should": [
+                {"bool": {"must_not": [inner.to_dict()]}},
+                {"bool": {"must_not": [c.to_dict()]}},
+            ],
+        }
+    }

@@ -308,7 +308,7 @@ class Bool(Query):
                 # n - msm + 1 of the negated clauses", not "none of them".
                 negations.append(
                     Bool(
-                        should=[~q for q in self.should],
+                        should=[Bool(must_not=[q]) for q in self.should],
                         minimum_should_match=len(self.should) - msm + 1,
                     )
                 )
