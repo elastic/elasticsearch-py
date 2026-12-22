@@ -898,6 +898,24 @@ def test_sort_unnamed_stats_column():
     )
 
 
+def test_sort_after_keep_uses_retained_expression():
+    query = (
+        ESQL.from_("employees")
+        .stats(n="COUNT(*)")
+        .by("ABS(salary)", "salary")
+        .keep("salary")
+        .sort("ABS(salary) DESC")
+    )
+    assert (
+        query.render()
+        == """FROM employees
+| STATS n = COUNT(*)
+        BY ABS(salary), salary
+| KEEP salary
+| SORT ABS(salary) DESC"""
+    )
+
+
 def test_stats():
     query = (
         ESQL.from_("employees")

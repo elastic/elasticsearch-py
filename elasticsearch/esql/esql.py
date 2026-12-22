@@ -15,6 +15,7 @@
 #  specific language governing permissions and limitations
 #  under the License.
 
+import fnmatch
 import json
 import re
 from abc import ABC, abstractmethod
@@ -1652,6 +1653,7 @@ class Sort(ESQLBase):
 
     def _render_internal(self) -> str:
         sorts = []
+        visible_columns = _visible_column_names(self._parent)
         for col in self._columns:
             match = re.fullmatch(
                 r"(?P<expr>.+?)(?:\s+(?P<direction>ASC|DESC))?(?:\s+NULLS\s+(?P<nulls>FIRST|LAST))?",
@@ -1663,7 +1665,7 @@ class Sort(ESQLBase):
             # A plain name may need quoting, anything else is an ES|QL expression
             # and must be left as written. Unnamed STATS columns such as
             # ``COUNT(*)`` are column references and must remain quoted.
-            known_column = self._is_stats_output_column(expr)
+            known_column = visible_columns is not None and expr in visible_columns
             parts = [
                 self._format_id(expr)
                 if known_column or re.fullmatch(r"[^\s(),]+", expr)
@@ -1676,13 +1678,46 @@ class Sort(ESQLBase):
             sorts.append(" ".join(parts))
         return f"SORT {', '.join(sorts)}"
 
-    def _is_stats_output_column(self, name: str) -> bool:
-        parent = self._parent
-        while parent is not None:
-            if isinstance(parent, Stats) and name in parent._output_column_names():
-                return True
-            parent = parent._parent
-        return False
+
+def _visible_column_names(node: Optional["ESQLBase"]) -> Optional[set]:
+    """Return columns introduced by a preceding STATS, after later scope changes."""
+    commands = []
+    while node is not None:
+        commands.append(node)
+        node = node._parent
+
+    columns: Optional[set] = None
+    for cmd in reversed(commands):
+        if isinstance(cmd, InlineStats):
+            if columns is not None:
+                columns |= cmd._output_column_names()
+        elif isinstance(cmd, Stats):
+            columns = cmd._output_column_names()
+        elif isinstance(cmd, Keep):
+            if columns is not None:
+                columns = {
+                    name
+                    for name in columns
+                    if any(fnmatch.fnmatchcase(name, str(pattern)) for pattern in cmd._columns)
+                }
+        elif isinstance(cmd, Drop):
+            if columns is not None:
+                for pattern in cmd._columns:
+                    columns = {
+                        name
+                        for name in columns
+                        if not fnmatch.fnmatchcase(name, str(pattern))
+                    }
+        elif isinstance(cmd, Rename):
+            if columns is not None:
+                columns = {str(cmd._columns.get(name, name)) for name in columns}
+        elif isinstance(cmd, Eval):
+            if columns is not None:
+                if isinstance(cmd._columns, dict):
+                    columns |= {str(name) for name in cmd._columns}
+                else:
+                    columns |= {str(expr) for expr in cmd._columns}
+    return columns
 
 
 class Stats(ESQLBase):
