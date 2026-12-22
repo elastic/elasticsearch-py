@@ -878,6 +878,108 @@ def test_sort():
     )
 
 
+def test_sort_expression():
+    query = ESQL.from_("employees").sort("ABS(salary) DESC", "my-field ASC")
+    assert (
+        query.render()
+        == """FROM employees
+| SORT ABS(salary) DESC, `my-field` ASC"""
+    )
+
+
+def test_sort_unnamed_stats_column():
+    query = (
+        ESQL.from_("employees").stats("COUNT(*)").by("department").sort("COUNT(*) DESC")
+    )
+    assert (
+        query.render()
+        == """FROM employees
+| STATS COUNT(*)
+        BY department
+| SORT `COUNT(*)` DESC"""
+    )
+
+
+def test_sort_after_keep_uses_retained_expression():
+    query = (
+        ESQL.from_("employees")
+        .stats(n="COUNT(*)")
+        .by("ABS(salary)", "salary")
+        .keep("salary")
+        .sort("ABS(salary) DESC")
+    )
+    assert (
+        query.render()
+        == """FROM employees
+| STATS n = COUNT(*)
+        BY ABS(salary), salary
+| KEEP salary
+| SORT ABS(salary) DESC"""
+    )
+
+
+def test_sort_inline_stats_unnamed_column():
+    query = ESQL.from_("employees").inline_stats("COUNT(*)").sort("COUNT(*) DESC")
+    assert (
+        query.render()
+        == """FROM employees
+| INLINE STATS COUNT(*)
+| SORT `COUNT(*)` DESC"""
+    )
+
+
+def test_sort_keep_literal_aggregate_column():
+    query = (
+        ESQL.from_("employees")
+        .stats("SUM([1,2])")
+        .keep("SUM([1,2])")
+        .sort("SUM([1,2]) DESC")
+    )
+    assert (
+        query.render()
+        == """FROM employees
+| STATS SUM([1,2])
+| KEEP `SUM([1,2])`
+| SORT `SUM([1,2])` DESC"""
+    )
+
+
+def test_sort_after_drop_keeps_remaining_stats_column():
+    query = (
+        ESQL.from_("employees")
+        .stats("COUNT(*)")
+        .by("salary")
+        .drop("salary")
+        .sort("COUNT(*) DESC")
+    )
+    assert (
+        query.render()
+        == """FROM employees
+| STATS COUNT(*)
+        BY salary
+| DROP salary
+| SORT `COUNT(*)` DESC"""
+    )
+
+
+def test_sort_after_rename_keeps_stats_column():
+    query = (
+        ESQL.from_("employees")
+        .stats("COUNT(*)")
+        .by("salary")
+        .rename(salary="pay")
+        .sort("COUNT(*) DESC")
+    )
+    assert (
+        query.render()
+        == """FROM employees
+| STATS COUNT(*)
+        BY salary
+| RENAME salary AS pay
+| SORT `COUNT(*)` DESC"""
+    )
+
+
 def test_stats():
     query = (
         ESQL.from_("employees")

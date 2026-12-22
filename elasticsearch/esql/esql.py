@@ -1651,11 +1651,73 @@ class Sort(ESQLBase):
         self._columns = columns
 
     def _render_internal(self) -> str:
-        sorts = [
-            " ".join([self._format_id(term) for term in str(col).split(" ")])
-            for col in self._columns
-        ]
-        return f'SORT {", ".join([f"{sort}" for sort in sorts])}'
+        sorts = []
+        visible_columns = _visible_column_names(self._parent)
+        for col in self._columns:
+            match = re.fullmatch(
+                r"(?P<expr>.+?)(?:\s+(?P<direction>ASC|DESC))?(?:\s+NULLS\s+(?P<nulls>FIRST|LAST))?",
+                str(col).strip(),
+                re.IGNORECASE,
+            )
+            assert match is not None, f"Invalid sort expression: {col}"
+            expr = match.group("expr")
+            # A plain name may need quoting, anything else is an ES|QL expression
+            # and must be left as written. Unnamed STATS columns such as
+            # ``COUNT(*)`` are column references and must remain quoted.
+            known_column = expr in visible_columns
+            parts = [
+                self._format_id(expr)
+                if known_column or re.fullmatch(r"[^\s(),]+", expr)
+                else expr
+            ]
+            if match.group("direction"):
+                parts.append(match.group("direction"))
+            if match.group("nulls"):
+                parts.extend(["NULLS", match.group("nulls")])
+            sorts.append(" ".join(parts))
+        return f"SORT {', '.join(sorts)}"
+
+
+def _matches_keep_pattern(name: str, pattern: str) -> bool:
+    if "*" not in pattern:
+        return name == pattern
+    return re.fullmatch(".*".join(re.escape(part) for part in pattern.split("*")), name) is not None
+
+
+def _visible_column_names(node: Optional["ESQLBase"]) -> set:
+    """Return columns known to be produced by STATS/INLINE STATS, after scope changes."""
+    commands = []
+    while node is not None:
+        commands.append(node)
+        node = node._parent
+
+    columns: set = set()
+    for cmd in reversed(commands):
+        if isinstance(cmd, InlineStats):
+            columns |= cmd._output_column_names()
+        elif isinstance(cmd, Stats):
+            columns = set(cmd._output_column_names())
+        elif isinstance(cmd, Keep):
+            columns = {
+                name
+                for name in columns
+                if any(_matches_keep_pattern(name, str(pattern)) for pattern in cmd._columns)
+            }
+        elif isinstance(cmd, Drop):
+            for pattern in cmd._columns:
+                columns = {
+                    name
+                    for name in columns
+                    if not _matches_keep_pattern(name, str(pattern))
+                }
+        elif isinstance(cmd, Rename):
+            columns = {str(cmd._columns.get(name, name)) for name in columns}
+        elif isinstance(cmd, Eval):
+            if isinstance(cmd._columns, dict):
+                columns |= {str(name) for name in cmd._columns}
+            else:
+                columns |= {str(expr) for expr in cmd._columns}
+    return columns
 
 
 class Stats(ESQLBase):
@@ -1691,6 +1753,15 @@ class Stats(ESQLBase):
         """
         self._grouping_expressions = grouping_expressions
         return self
+
+    def _output_column_names(self) -> set:
+        if isinstance(self._expressions, dict):
+            names = {str(name) for name in self._expressions}
+        else:
+            names = {str(expr) for expr in self._expressions}
+        if self._grouping_expressions:
+            names.update(str(expr) for expr in self._grouping_expressions)
+        return names
 
     def _render_internal(self) -> str:
         if isinstance(self._expressions, dict):
