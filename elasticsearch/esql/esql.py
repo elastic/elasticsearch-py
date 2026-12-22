@@ -1661,9 +1661,13 @@ class Sort(ESQLBase):
             assert match is not None, f"Invalid sort expression: {col}"
             expr = match.group("expr")
             # A plain name may need quoting, anything else is an ES|QL expression
-            # and must be left as written.
+            # and must be left as written. Unnamed STATS columns such as
+            # ``COUNT(*)`` are column references and must remain quoted.
+            known_column = self._is_stats_output_column(expr)
             parts = [
-                self._format_id(expr) if re.fullmatch(r"[^\s(),]+", expr) else expr
+                self._format_id(expr)
+                if known_column or re.fullmatch(r"[^\s(),]+", expr)
+                else expr
             ]
             if match.group("direction"):
                 parts.append(match.group("direction"))
@@ -1671,6 +1675,14 @@ class Sort(ESQLBase):
                 parts.extend(["NULLS", match.group("nulls")])
             sorts.append(" ".join(parts))
         return f"SORT {', '.join(sorts)}"
+
+    def _is_stats_output_column(self, name: str) -> bool:
+        parent = self._parent
+        while parent is not None:
+            if isinstance(parent, Stats) and name in parent._output_column_names():
+                return True
+            parent = parent._parent
+        return False
 
 
 class Stats(ESQLBase):
@@ -1706,6 +1718,15 @@ class Stats(ESQLBase):
         """
         self._grouping_expressions = grouping_expressions
         return self
+
+    def _output_column_names(self) -> set:
+        if isinstance(self._expressions, dict):
+            names = {str(name) for name in self._expressions}
+        else:
+            names = {str(expr) for expr in self._expressions}
+        if self._grouping_expressions:
+            names.update(str(expr) for expr in self._grouping_expressions)
+        return names
 
     def _render_internal(self) -> str:
         if isinstance(self._expressions, dict):

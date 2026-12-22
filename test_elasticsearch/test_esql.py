@@ -887,6 +887,17 @@ def test_sort_expression():
     )
 
 
+def test_sort_unnamed_stats_column():
+    query = ESQL.from_("employees").stats("COUNT(*)").by("department").sort("COUNT(*) DESC")
+    assert (
+        query.render()
+        == """FROM employees
+| STATS COUNT(*)
+        BY department
+| SORT `COUNT(*)` DESC"""
+    )
+
+
 def test_stats():
     query = (
         ESQL.from_("employees")
