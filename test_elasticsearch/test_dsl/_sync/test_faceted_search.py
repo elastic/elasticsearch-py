@@ -19,8 +19,10 @@ from datetime import datetime
 
 import pytest
 
+from elasticsearch.dsl import Date, Document
 from elasticsearch.dsl.faceted_search import (
     DateHistogramFacet,
+    FacetedResponse,
     FacetedSearch,
     TermsFacet,
 )
@@ -146,6 +148,44 @@ def test_date_histogram_facet_with_1970_01_01_date() -> None:
     dhf = DateHistogramFacet()
     assert dhf.get_value({"key": None}) == datetime(1970, 1, 1, 0, 0)  # type: ignore[arg-type]
     assert dhf.get_value({"key": 0}) == datetime(1970, 1, 1, 0, 0)  # type: ignore[arg-type]
+
+
+def test_date_histogram_facet_on_default_tz_field_marks_naive_filter_selected() -> None:
+    class Post(Document):
+        published = Date(default_timezone="UTC")
+
+    class PostSearch(FacetedSearch):
+        doc_types = [Post]
+        facets = {
+            "published": DateHistogramFacet(
+                field="published", calendar_interval="month"
+            ),
+        }
+
+    fs = PostSearch(filters={"published": datetime(2024, 1, 1)})
+    response = FacetedResponse(
+        fs._s,
+        {
+            "hits": {"total": {"value": 0, "relation": "eq"}, "hits": []},
+            "aggregations": {
+                "_filter_published": {
+                    "doc_count": 2,
+                    "published": {
+                        "buckets": [
+                            {"key": 1701388800000, "doc_count": 1},
+                            {"key": 1704067200000, "doc_count": 1},
+                        ]
+                    },
+                }
+            },
+        },
+    )
+    response._faceted_search = fs
+
+    assert [selected for _, _, selected in response.facets.published] == [
+        False,
+        True,
+    ]
 
 
 @pytest.mark.parametrize(
