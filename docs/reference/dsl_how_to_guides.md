@@ -1688,6 +1688,8 @@ class Post(AsyncDocument):
 
 In that case any `datetime` object passed in (or parsed from Elasticsearch) will be treated as if it were in `UTC` timezone.
 
+Epoch milliseconds, such as a `_source` value of `1704067200000` or a date histogram bucket key, always describe a UTC instant. When `default_timezone` is set, the `Date` field returns them as timezone-aware `datetime` objects in UTC, whichever timezone you configured, so they compare and sort correctly with the other values of the field. Without `default_timezone`, they are returned as naive `datetime` objects in UTC.
+
 
 #### Custom field names
 

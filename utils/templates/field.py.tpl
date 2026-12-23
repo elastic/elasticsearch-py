@@ -395,6 +395,11 @@ class {{ k.name }}({{ k.parent }}):
             return data
         if isinstance(data, int):
             # Divide by a float to preserve milliseconds on the datetime.
+            if self._default_timezone is not None:
+                # Epoch milliseconds are a UTC instant. Returning them in UTC
+                # keeps them comparable with values in the default timezone,
+                # with no DST ambiguity and no overflow near the date limits.
+                return datetime.fromtimestamp(data / 1000.0, tz=tz.UTC)
             return datetime.utcfromtimestamp(data / 1000.0)
 
         raise ValidationException(f"Could not parse date from the value ({data!r})")        

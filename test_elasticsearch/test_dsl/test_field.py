@@ -17,8 +17,8 @@
 
 import base64
 import ipaddress
-from datetime import date, datetime, time
-from typing import cast
+from datetime import date, datetime, time, timedelta, tzinfo
+from typing import Optional, cast
 
 import pytest
 from dateutil import tz
@@ -87,6 +87,95 @@ def test_date_field_can_have_default_tz() -> None:
 
     assert now_with_tz.tzinfo == tz.gettz("UTC")
     assert now.isoformat() + "+00:00" == now_with_tz.isoformat()
+
+
+def test_date_field_default_tz_for_epoch_milliseconds() -> None:
+    f = field.Date(default_timezone="UTC")
+
+    epoch = cast(datetime, f._deserialize(1704067200123))
+    iso = cast(datetime, f._deserialize("2024-01-01T00:00:00.123"))
+
+    assert epoch.utcoffset() == timedelta(0)
+    assert epoch == iso
+    assert epoch.microsecond == 123000
+    assert sorted([iso, epoch]) == [iso, epoch]
+
+    zero = cast(datetime, f._deserialize(0))
+    assert zero == datetime(1970, 1, 1, tzinfo=tz.UTC)
+
+    negative = cast(datetime, f._deserialize(-877))
+    assert negative.timestamp() == pytest.approx(-0.877)
+    assert negative.utcoffset() == timedelta(0)
+
+
+def test_date_field_non_utc_default_tz_returns_epoch_milliseconds_in_utc() -> None:
+    f = field.Date(default_timezone="Europe/Berlin")
+
+    epoch = cast(datetime, f._deserialize(1704067200123))
+    iso = cast(datetime, f._deserialize("2024-01-01T01:00:00.123"))
+
+    assert epoch == datetime(2024, 1, 1, 0, 0, 0, 123000, tzinfo=tz.UTC)
+    assert epoch.utcoffset() == timedelta(0)
+    assert epoch == iso
+    assert sorted([iso, epoch]) == [iso, epoch]
+
+
+def test_date_field_default_tz_keeps_epoch_milliseconds_ordered_across_dst() -> None:
+    f = field.Date(default_timezone="America/New_York")
+
+    # 05:59 and 06:00 UTC on 2023-11-05 fall either side of the New York
+    # fall-back transition, so both have the local wall time 01:xx.
+    before = cast(datetime, f._deserialize(1699163940000))
+    after = cast(datetime, f._deserialize(1699164000000))
+
+    assert before < after
+    assert after - before == timedelta(minutes=1)
+    assert sorted([after, before]) == [before, after]
+
+
+@pytest.mark.parametrize(
+    "default_timezone, millis, expected",
+    [
+        (
+            "Europe/Berlin",
+            253402300799000,
+            datetime(9999, 12, 31, 23, 59, 59, tzinfo=tz.UTC),
+        ),
+        (
+            "America/New_York",
+            -62135596800000,
+            datetime(1, 1, 1, tzinfo=tz.UTC),
+        ),
+    ],
+)
+def test_date_field_default_tz_handles_epoch_milliseconds_at_date_limits(
+    default_timezone: str, millis: int, expected: datetime
+) -> None:
+    f = field.Date(default_timezone=default_timezone)
+
+    assert f._deserialize(millis) == expected
+
+
+def test_date_field_custom_tzinfo_default_tz_for_epoch_milliseconds() -> None:
+    class PlusTwo(tzinfo):
+        def utcoffset(self, dt: Optional[datetime]) -> timedelta:
+            return timedelta(hours=2)
+
+        def dst(self, dt: Optional[datetime]) -> None:
+            return None
+
+    f = field.Date(default_timezone=PlusTwo())
+
+    epoch = cast(datetime, f._deserialize(1704067200123))
+    iso = cast(datetime, f._deserialize("2024-01-01T02:00:00.123"))
+
+    assert epoch == iso
+
+
+def test_date_field_without_default_tz_keeps_naive_epoch_milliseconds() -> None:
+    f = field.Date()
+
+    assert f._deserialize(1704067200123) == datetime(2024, 1, 1, 0, 0, 0, 123000)
 
 
 def test_custom_field_car_wrap_other_field() -> None:

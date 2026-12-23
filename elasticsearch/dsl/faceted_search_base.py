@@ -15,7 +15,7 @@
 #  specific language governing permissions and limitations
 #  under the License.
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import (
     TYPE_CHECKING,
     Any,
@@ -52,6 +52,13 @@ __all__ = [
     "RangeFacet",
     "NestedFacet",
 ]
+
+
+def _as_utc_aware(value: Any) -> Any:
+    # Elasticsearch reads a datetime with no timezone as UTC.
+    if isinstance(value, datetime) and value.tzinfo is None:
+        return value.replace(tzinfo=timezone.utc)
+    return value
 
 
 class Facet(Generic[_R]):
@@ -103,6 +110,11 @@ class Facet(Generic[_R]):
         """
         Is a filter active on the given key.
         """
+        if isinstance(key, datetime):
+            # A Date field with default_timezone gives aware keys, while filter
+            # values are often naive, so compare instants instead of objects.
+            key = _as_utc_aware(key)
+            return any(_as_utc_aware(v) == key for v in filter_values)
         return key in filter_values
 
     def get_value(self, bucket: "BucketData[_R]") -> Any:
