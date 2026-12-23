@@ -1371,6 +1371,8 @@ class Date(Field):
             return data
         if isinstance(data, int):
             # Divide by a float to preserve milliseconds on the datetime.
+            if self._default_timezone is not None:
+                return datetime.fromtimestamp(data / 1000.0, tz=self._default_timezone)
             return datetime.utcfromtimestamp(data / 1000.0)
 
         raise ValidationException(f"Could not parse date from the value ({data!r})")

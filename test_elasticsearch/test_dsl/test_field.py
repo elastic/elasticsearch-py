@@ -89,6 +89,31 @@ def test_date_field_can_have_default_tz() -> None:
     assert now.isoformat() + "+00:00" == now_with_tz.isoformat()
 
 
+def test_date_field_default_tz_for_epoch_milliseconds() -> None:
+    f = field.Date(default_timezone="UTC")
+
+    epoch = cast(datetime, f._deserialize(1704067200123))
+    iso = cast(datetime, f._deserialize("2024-01-01T00:00:00.123"))
+
+    assert epoch.tzinfo == tz.gettz("UTC")
+    assert epoch == iso
+    assert epoch.microsecond == 123000
+    assert sorted([iso, epoch]) == [iso, epoch]
+
+    zero = cast(datetime, f._deserialize(0))
+    assert zero == datetime(1970, 1, 1, tzinfo=tz.gettz("UTC"))
+
+    negative = cast(datetime, f._deserialize(-877))
+    assert negative.timestamp() == pytest.approx(-0.877)
+    assert negative.tzinfo == tz.gettz("UTC")
+
+
+def test_date_field_without_default_tz_keeps_naive_epoch_milliseconds() -> None:
+    f = field.Date()
+
+    assert f._deserialize(1704067200123) == datetime(2024, 1, 1, 0, 0, 0, 123000)
+
+
 def test_custom_field_car_wrap_other_field() -> None:
     class MyField(field.CustomField):
         @property
