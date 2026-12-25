@@ -88,6 +88,11 @@ def test_date_field_can_have_default_tz() -> None:
     assert now_with_tz.tzinfo == tz.gettz("UTC")
     assert now.isoformat() + "+00:00" == now_with_tz.isoformat()
 
+    epoch_dt = cast(datetime, f._deserialize(1704067200123))
+    iso_dt = cast(datetime, f._deserialize("2024-01-01T00:00:00.123"))
+    assert epoch_dt.tzinfo is not None
+    assert epoch_dt == iso_dt
+
 
 def test_custom_field_car_wrap_other_field() -> None:
     class MyField(field.CustomField):
