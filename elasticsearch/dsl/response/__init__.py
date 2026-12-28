@@ -371,7 +371,9 @@ class UpdateByQueryResponse(AttrDict[Any], Generic[_R]):
     _search: "UpdateByQueryBase[_R]"
 
     batches: int
-    failures: Sequence[Union["types.BulkIndexByScrollFailure", "types.ShardFailure"]]
+    failures: Sequence[
+        Union["types.BulkIndexByScrollFailure", "types.PaginatedSearchFailure"]
+    ]
     noops: int
     deleted: int
     requests_per_second: float
