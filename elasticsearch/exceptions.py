@@ -62,21 +62,26 @@ class ApiError(_ApiError):
                 if isinstance(self.body["error"], dict):
                     root_cause = self.body["error"]["root_cause"][0]
                     caused_by = self.body["error"].get("caused_by", {})
+                    # resource.id is a list when a request names several
+                    # missing indices, so stringify non-string parts
+                    # instead of assuming every part is already a string.
+                    parts = [
+                        repr(root_cause["reason"]),
+                        root_cause.get("resource.id"),
+                        root_cause.get("resource.type"),
+                        caused_by.get("reason"),
+                    ]
                     cause = ", ".join(
-                        filter(
-                            None,
-                            [
-                                repr(root_cause["reason"]),
-                                root_cause.get("resource.id"),
-                                root_cause.get("resource.type"),
-                                caused_by.get("reason"),
-                            ],
-                        )
+                        ", ".join(str(item) for item in part)
+                        if isinstance(part, (list, tuple))
+                        else str(part)
+                        for part in parts
+                        if part
                     )
 
                 else:
                     cause = repr(self.body["error"])
-        except LookupError:
+        except (LookupError, TypeError, AttributeError):
             pass
         msg = ", ".join(filter(None, [str(self.status_code), repr(self.error), cause]))
         return f"{self.__class__.__name__}({msg})"
