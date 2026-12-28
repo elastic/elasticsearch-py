@@ -76,3 +76,28 @@ class TestTransformError:
             "Accept version must be either version 8 or 7, but found 9. "
             "Accept=application/vnd.elasticsearch+json; compatible-with=9)"
         )
+
+    def test_transform_error_parse_with_list_resource_id(self):
+        # Searching several missing indices returns resource.id as a list;
+        # str() must not raise (OpenTelemetry calls it on caught errors).
+        e = ApiError(
+            message="NotFound",
+            meta=error_meta,
+            body={
+                "error": {
+                    "root_cause": [
+                        {
+                            "type": "index_not_found_exception",
+                            "reason": "no such index",
+                            "resource.type": "index_expression",
+                            "resource.id": ["idx1", "idx2"],
+                        }
+                    ]
+                }
+            },
+        )
+
+        assert str(e) == (
+            "ApiError(500, 'NotFound', 'no such index', idx1, idx2, "
+            "index_expression)"
+        )
