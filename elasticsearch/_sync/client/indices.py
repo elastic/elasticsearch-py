@@ -5213,8 +5213,11 @@ class IndicesClient(NamespacedClient):
             a concrete (non-wildcarded) index, alias, or data stream that is missing,
             closed, or otherwise unavailable. If `true`, unavailable concrete targets
             are silently ignored.
-        :param mode: Filter indices by index mode - standard, lookup, time_series, etc.
-            Comma-separated list of IndexMode. Empty means no filter.
+        :param mode: Filter indices by a comma-separated list of index modes, such as
+            `standard`, `lookup`, or `time_series`. Omit `mode` to disable filtering.
+            When an index-mode filter is applied, remote clusters that do not support
+            it are skipped and listed in the response's `skipped_clusters` field. On
+            Elastic Stack, this behavior starts in 9.7.0.
         :param project_routing: Specifies a subset of projects to target using project
             metadata tags in a subset of Lucene query syntax. Allowed Lucene queries:
             the _alias tag and a single value (possibly wildcarded). Examples: _alias:my-project
@@ -5692,6 +5695,8 @@ class IndicesClient(NamespacedClient):
                 __body["aliases"] = aliases
             if settings is not None:
                 __body["settings"] = settings
+        if not __body:
+            __body = None  # type: ignore[assignment]
         __headers = {"accept": "application/json", "content-type": "application/json"}
         return self.perform_request(  # type: ignore[return-value]
             "PUT",
@@ -6383,7 +6388,7 @@ class IndicesClient(NamespacedClient):
         :param lenient: If `true`, format-based query failures (such as providing text
             to a numeric field) in the query string will be ignored.
         :param q: Query in the Lucene query string syntax.
-        :param query: Query in the Lucene query string syntax.
+        :param query: The query to validate, written in Query DSL.
         :param rewrite: If `true`, returns a more detailed explanation showing the actual
             Lucene query that will be executed.
         :param route_slice: The slice identifier used to route the operation to a specific
