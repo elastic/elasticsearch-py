@@ -33,6 +33,18 @@ When using the [manual Python OpenTelemetry instrumentation](https://opentelemet
 * [Automatic instrumentation with OpenTelemetry for Python applications](https://www.elastic.co/blog/auto-instrumentation-of-python-applications-opentelemetry)
 
 
+### Capturing the {{es}} cluster name [opentelemetry-cluster-name]
+
+The client automatically records the {{es}} cluster name as the `db.namespace` span attribute whenever {{es}} includes it in its response headers. No client-side configuration is required.
+
+The source of the cluster name depends on your deployment:
+
+* **Elastic Cloud**: The cluster's canonical, globally unique ID, from the `X-Found-Handling-Cluster` proxy header.
+* **Self-managed {{es}} (v9.6+)**: The configured `cluster.name`, from the `Elastic-Cluster-Name` header. To enable this header, set `http.headers.cluster_name.enabled: true` in your cluster settings.
+
+If both headers are present, `X-Found-Handling-Cluster` takes precedence. If neither is present, the attribute is not set.
+
+
 ## Comparison with community instrumentation [_comparison_with_community_instrumentation]
 
 The [commmunity OpenTelemetry Elasticsearch instrumentation](https://opentelemetry-python-contrib.readthedocs.io/en/latest/instrumentation/elasticsearch/elasticsearch.html) also instruments the client and sends OpenTelemetry traces, but was developed before the OpenTelemetry Semantic Conventions for {{es}}, so the traces attributes are inconsistent with other OpenTelemetry Elasticsearch client instrumentations. To avoid tracing the same requests twice, make sure to use only one instrumentation, either by uninstalling the opentelemetry-instrumentation-elasticsearch Python package or by [disabling the native instrumentation](#opentelemetry-config-enable).
