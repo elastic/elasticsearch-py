@@ -1853,7 +1853,7 @@ async def example():
 
 ::::
 
-The [Update API](https://www.elastic.co/docs/api/doc/elasticsearch/v8/group/endpoint-document) can also be used via the `update` method. By default any keyword arguments, beyond the parameters of the API, will be considered fields with new values. Those fields will be updated on the local copy of the document and then sent over as partial document to be updated:
+The [Update API](https://www.elastic.co/docs/api/elasticsearch/v8/group/endpoint-document) can also be used via the `update` method. By default any keyword arguments, beyond the parameters of the API, will be considered fields with new values. Those fields will be updated on the local copy of the document and then sent over as partial document to be updated:
 
 ::::{tab-set}
 :group: sync_or_async
@@ -2220,7 +2220,7 @@ my_analyzer = analyzer('my_analyzer',
 
 Each analysis object needs to have a name (`my_analyzer` and `trigram` in our example) and tokenizers, token filters and char filters also need to specify type (`nGram` in our example).
 
-Once you have an instance of a custom `analyzer` you can also call the [analyze API](https://www.elastic.co/docs/api/doc/elasticsearch/v8/group/endpoint-indices) on it by using the `simulate` method:
+Once you have an instance of a custom `analyzer` you can also call the [analyze API](https://www.elastic.co/docs/api/elasticsearch/v8/group/endpoint-indices) on it by using the `simulate` method:
 
 ::::{tab-set}
 :group: sync_or_async
@@ -2838,7 +2838,7 @@ async def example():
 
 ### The `Update By Query` object [_the_update_by_query_object]
 
-The `Update By Query` object enables the use of the [_update_by_query](https://www.elastic.co/docs/api/doc/elasticsearch/v8/operation/operation-update-by-query) endpoint to perform an update on documents that match a search query.
+The `Update By Query` object enables the use of the [_update_by_query](https://www.elastic.co/docs/api/elasticsearch/v8/operation/operation-update-by-query) endpoint to perform an update on documents that match a search query.
 
 The object is implemented as a modification of the `Search` object, containing a subset of its query methods, as well as a script method, which is used to make updates.
 
