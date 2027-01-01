@@ -39,6 +39,23 @@ __all__ = [
 ]
 
 
+def _stringify_error_detail(value: Any) -> str | None:
+    """Format one error-body detail for ``ApiError.__str__``.
+
+    ``resource.id`` is a string when a single index is missing but a
+    list when a request names several missing indices; joining the list
+    directly raises ``TypeError``. Lists are rendered comma-separated
+    and any other non-string value with ``str()``.
+    """
+    if value is None:
+        return None
+    if isinstance(value, str):
+        return value
+    if isinstance(value, list):
+        return ", ".join(str(item) for item in value)
+    return str(value)
+
+
 class ApiError(_ApiError):
     @property
     def status_code(self) -> int:
@@ -67,9 +84,11 @@ class ApiError(_ApiError):
                             None,
                             [
                                 repr(root_cause["reason"]),
-                                root_cause.get("resource.id"),
-                                root_cause.get("resource.type"),
-                                caused_by.get("reason"),
+                                _stringify_error_detail(root_cause.get("resource.id")),
+                                _stringify_error_detail(
+                                    root_cause.get("resource.type")
+                                ),
+                                _stringify_error_detail(caused_by.get("reason")),
                             ],
                         )
                     )
